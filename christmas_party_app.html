@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
   <style>
     :root {
       --bg-cocoa-dark: #25130e;
@@ -170,9 +171,9 @@
       border: none;
       background: transparent;
       color: #f9e8ce;
-      padding: 8px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: clamp(13px, 0.98vw, 15.5px);
+      font-size: clamp(13.5px, 1vw, 16px);
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -214,6 +215,7 @@
     }
     .icon-btn:hover { background: rgba(255, 212, 82, 0.22); border-color: var(--butter-gold); }
     .icon-btn.active { background: var(--butter-gold); color: var(--ink-brown); border-color: #fff3c4; }
+    .icon-btn.connected { background: var(--holly-green); color: #fff; border-color: #82e0aa; }
 
     .main { flex: 1; padding: 18px 24px 26px; }
     .tab-panel { display: none; animation: fadeSlide 0.24s ease; }
@@ -421,9 +423,7 @@
       width: 100%;
       box-shadow: var(--shadow-card);
     }
-    .hero-info-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-top: 11px;
-    }
+    .hero-info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-top: 11px; }
     .hero-mini-tile {
       background: #f8e8c8; border-radius: 14px; padding: 10px;
       border: 1.5px solid rgba(115, 64, 47, 0.18);
@@ -492,180 +492,59 @@
     /* ======================================================================
        TAB 2: VISUAL ILLUSTRATED BOARDGAME RULES & TEAM SHUFFLER
     ====================================================================== */
-    .grid-bg {
-      display: grid;
-      grid-template-columns: 1.65fr 0.78fr;
-      gap: 20px;
-      align-items: start;
-    }
+    .grid-bg { display: grid; grid-template-columns: 1.65fr 0.78fr; gap: 20px; align-items: start; }
     .bg-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .bg-tab-btn {
-      border: 2px solid #e4caa0;
-      background: #f7e9cc;
-      color: var(--ink-brown);
-      padding: 9px 16px;
-      border-radius: 14px;
-      font-family: var(--font-display);
-      font-size: 18px;
-      cursor: pointer;
-      transition: all 0.16s ease;
+      border: 2px solid #e4caa0; background: #f7e9cc; color: var(--ink-brown);
+      padding: 9px 16px; border-radius: 14px; font-family: var(--font-display);
+      font-size: 18px; cursor: pointer; transition: all 0.16s ease;
     }
     .bg-tab-btn.active {
       background: linear-gradient(135deg, var(--santa-red-bright), var(--santa-red-dark));
-      color: #fff;
-      border-color: var(--santa-red-dark);
+      color: #fff; border-color: var(--santa-red-dark);
       box-shadow: 0 4px 12px rgba(151, 21, 29, 0.3);
     }
 
-    /* Visual Rule Hero: Illustration Left + Punchy Key Summary Right */
-    .rule-visual-hero {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 16px;
-      align-items: stretch;
-      margin-bottom: 14px;
-    }
+    .rule-visual-hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: stretch; margin-bottom: 14px; }
     .rule-illus-frame {
-      background: #fffdf7;
-      border: 3px solid var(--butter-gold);
-      border-radius: 20px;
-      padding: 7px;
-      box-shadow: 0 10px 26px rgba(45, 16, 8, 0.22);
-      position: relative;
-      cursor: zoom-in;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: #fffdf7; border: 3px solid var(--butter-gold); border-radius: 20px; padding: 7px;
+      box-shadow: 0 10px 26px rgba(45, 16, 8, 0.22); position: relative; cursor: zoom-in;
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
     }
-    .rule-illus-frame img {
-      width: 100%;
-      height: auto;
-      border-radius: 14px;
-      display: block;
-      transition: transform 0.22s ease;
-    }
+    .rule-illus-frame img { width: 100%; height: auto; border-radius: 14px; display: block; transition: transform 0.22s ease; }
     .rule-illus-frame:hover img { transform: scale(1.02); }
     .illus-zoom-tag {
-      position: absolute;
-      bottom: 12px;
-      right: 12px;
-      background: rgba(37, 19, 14, 0.8);
-      color: var(--butter-gold);
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      pointer-events: none;
+      position: absolute; bottom: 12px; right: 12px; background: rgba(37, 19, 14, 0.8);
+      color: var(--butter-gold); font-size: 12px; font-weight: 800; padding: 4px 10px;
+      border-radius: 999px; pointer-events: none;
     }
 
     .rule-summary-card {
-      background: linear-gradient(145deg, #3c1e15, #572b1d);
-      color: #fff9ec;
-      border: 2.5px dashed var(--butter-gold);
-      border-radius: 20px;
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
+      background: linear-gradient(145deg, #3c1e15, #572b1d); color: #fff9ec;
+      border: 2.5px dashed var(--butter-gold); border-radius: 20px; padding: 18px 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
     }
-    .rule-tagline {
-      font-family: var(--font-display);
-      font-size: clamp(22px, 1.9vw, 30px);
-      color: var(--butter-gold);
-      line-height: 1.25;
-      word-break: keep-all;
-    }
-    .rule-oneliner {
-      font-size: clamp(14.5px, 1.1vw, 17px);
-      color: #fae8cf;
-      font-weight: 700;
-      line-height: 1.5;
-      word-break: keep-all;
-    }
-    .rule-quick-badges {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
+    .rule-tagline { font-family: var(--font-display); font-size: clamp(22px, 1.9vw, 30px); color: var(--butter-gold); line-height: 1.25; word-break: keep-all; }
+    .rule-oneliner { font-size: clamp(14.5px, 1.1vw, 17px); color: #fae8cf; font-weight: 700; line-height: 1.5; word-break: keep-all; }
+    .rule-quick-badges { display: flex; gap: 7px; flex-wrap: wrap; }
 
-    /* Big TV-Readable 3-Step Visual Flow */
-    .rule-steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .rule-step-card {
-      background: #fffdf7;
-      border: 2.5px solid #e7d1a9;
-      border-radius: 18px;
-      padding: 15px 16px;
-      position: relative;
-    }
-    .rule-step-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
-    .rule-step-num {
-      font-family: var(--font-display);
-      font-size: 15px;
-      padding: 3px 11px;
-      border-radius: 999px;
-      background: var(--santa-red);
-      color: #fff;
-    }
+    .rule-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+    .rule-step-card { background: #fffdf7; border: 2.5px solid #e7d1a9; border-radius: 18px; padding: 15px 16px; }
+    .rule-step-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .rule-step-num { font-family: var(--font-display); font-size: 15px; padding: 3px 11px; border-radius: 999px; background: var(--santa-red); color: #fff; }
     .rule-step-emoji { font-size: 28px; }
-    .rule-step-title {
-      font-family: var(--font-display);
-      font-size: clamp(19px, 1.35vw, 22px);
-      color: var(--ink-brown);
-      margin-bottom: 6px;
-      word-break: keep-all;
-    }
-    .rule-step-body {
-      font-size: clamp(14px, 1vw, 16px);
-      color: var(--ink-cinnamon);
-      line-height: 1.52;
-      font-weight: 700;
-      word-break: keep-all;
-    }
+    .rule-step-title { font-family: var(--font-display); font-size: clamp(19px, 1.35vw, 22px); color: var(--ink-brown); margin-bottom: 6px; word-break: keep-all; }
+    .rule-step-body { font-size: clamp(14px, 1vw, 16px); color: var(--ink-cinnamon); line-height: 1.52; font-weight: 700; word-break: keep-all; }
 
     .rule-tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .rule-tip-box {
-      border-radius: 16px;
-      padding: 14px 16px;
-      font-size: 14px;
-      line-height: 1.58;
-      font-weight: 700;
-      word-break: keep-all;
-    }
+    .rule-tip-box { border-radius: 16px; padding: 14px 16px; font-size: 14px; line-height: 1.58; font-weight: 700; word-break: keep-all; }
     .rule-tip-box.team-variant { background: #fff2cf; border: 2px dashed var(--butter-gold-deep); }
     .rule-tip-box.warning-box { background: #fde9ea; border: 2px dashed var(--santa-red); }
-    .rule-tip-box strong {
-      display: block;
-      font-family: var(--font-display);
-      font-size: 18px;
-      color: var(--santa-red-dark);
-      margin-bottom: 5px;
-    }
+    .rule-tip-box strong { display: block; font-family: var(--font-display); font-size: 18px; color: var(--santa-red-dark); margin-bottom: 5px; }
 
-    /* Dalmuti Rank Board */
-    .dalmuti-ranks {
-      margin-top: 14px;
-      background: #f7e7c8;
-      border: 2px dashed rgba(140, 74, 43, 0.35);
-      border-radius: 16px;
-      padding: 13px 15px;
-    }
+    .dalmuti-ranks { margin-top: 14px; background: #f7e7c8; border: 2px dashed rgba(140, 74, 43, 0.35); border-radius: 16px; padding: 13px 15px; }
     .rank-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 9px; }
-    .rank-slot {
-      background: #fffdf7; border: 1.5px solid #e2c598; border-radius: 12px;
-      padding: 8px 6px; text-align: center;
-    }
+    .rank-slot { background: #fffdf7; border: 1.5px solid #e2c598; border-radius: 12px; padding: 8px 6px; text-align: center; }
     .rank-slot.king { border-color: var(--butter-gold-deep); background: #fff4ce; }
     .rank-slot.peon { border-color: var(--santa-red); background: #fdebed; }
     .rank-title { font-family: var(--font-display); font-size: 14px; color: var(--santa-red-dark); margin-bottom: 4px; }
@@ -675,21 +554,14 @@
       font-size: 12.5px; font-weight: 700; font-family: inherit;
     }
 
-    /* Team Shuffler Panel */
     .team-display-box { display: grid; gap: 10px; margin: 12px 0; }
     .team-roster-card { border-radius: 16px; padding: 14px 16px; border: 2.5px dashed; }
     .team-roster-card.red { background: #fde9ea; border-color: var(--santa-red); }
     .team-roster-card.green { background: #e8f7ee; border-color: var(--holly-green); }
     .team-roster-card.gold { background: #fff3cf; border-color: var(--butter-gold-deep); }
-    .team-roster-title {
-      font-family: var(--font-display); font-size: 19px; margin-bottom: 8px;
-      display: flex; justify-content: space-between; align-items: center;
-    }
+    .team-roster-title { font-family: var(--font-display); font-size: 19px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
     .member-chips { display: flex; gap: 8px; flex-wrap: wrap; }
-    .member-chip {
-      background: #fffdf7; border: 1.5px solid rgba(62, 25, 17, 0.22);
-      border-radius: 999px; padding: 6px 14px; font-size: 15px; font-weight: 800; color: var(--ink-brown);
-    }
+    .member-chip { background: #fffdf7; border: 1.5px solid rgba(62, 25, 17, 0.22); border-radius: 999px; padding: 6px 14px; font-size: 15px; font-weight: 800; color: var(--ink-brown); }
 
     /* ======================================================================
        TAB 3: BOARDGAME SCOREBOARD
@@ -734,26 +606,48 @@
     }
 
     /* ======================================================================
-       TAB 4: HOST CHECKLIST
+       PHONE REMOTE CONTROLLER UI (SHOWN WHEN ?remote=ROOMID)
     ====================================================================== */
-    .checklist-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .check-group-box { background: #fffdf7; border: 2px solid #ecd8b3; border-radius: 18px; padding: 15px 16px; }
-    .check-group-title {
-      font-family: var(--font-display); font-size: 18px; color: var(--santa-red-dark);
-      margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between;
+    #remoteApp {
+      display: none;
+      position: relative;
+      z-index: 10;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 26px 14px 40px;
+      color: #fff7e6;
     }
-    .check-list { display: flex; flex-direction: column; gap: 8px; }
-    .check-item {
-      display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 11px;
-      background: #faf0db; border: 1.5px solid #ebd4aa; cursor: pointer;
-      font-size: 14px; font-weight: 700; color: var(--ink-brown);
+    .rm-card {
+      background: var(--cream);
+      color: var(--ink-brown);
+      border: 2.5px dashed var(--dash-amber);
+      border-radius: 20px;
+      padding: 15px;
+      margin-bottom: 13px;
+      box-shadow: var(--shadow-card);
     }
-    .check-item.checked { opacity: 0.56; text-decoration: line-through; background: #ebf7ef; border-color: #a9dbbc; }
-    .check-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--santa-red); flex-shrink: 0; }
-    .dday-banner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
-    .dday-card { background: linear-gradient(135deg, #fff1c9, #ffe7bc); border: 2px dashed var(--dash-red); border-radius: 15px; padding: 13px 15px; }
-    .dday-card strong { display: block; color: var(--santa-red-dark); font-size: 15px; margin-bottom: 4px; }
-    .dday-card span { font-size: 13px; color: var(--ink-brown); font-weight: 600; }
+    .rm-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      color: var(--santa-red-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .rm-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .rm-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .rm-score-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fffdf7;
+      border: 1.5px solid #e6cfa6;
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin-bottom: 7px;
+    }
 
     /* MODALS & OVERLAYS */
     .modal-backdrop {
@@ -779,24 +673,12 @@
     }
     .text-input:focus { outline: none; border-color: var(--santa-red); }
 
-    /* Image Lightbox Zoom */
     .lightbox-card {
-      background: var(--cream);
-      border: 4px solid var(--butter-gold);
-      border-radius: 24px;
-      padding: 14px;
-      max-width: min(1200px, 94vw);
-      max-height: 92vh;
-      text-align: center;
+      background: var(--cream); border: 4px solid var(--butter-gold); border-radius: 24px;
+      padding: 14px; max-width: min(1200px, 94vw); max-height: 92vh; text-align: center;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
     }
-    .lightbox-card img {
-      max-width: 100%;
-      max-height: 78vh;
-      border-radius: 16px;
-      display: block;
-      margin: 0 auto;
-    }
+    .lightbox-card img { max-width: 100%; max-height: 78vh; border-radius: 16px; display: block; margin: 0 auto; }
 
     .big-timer-overlay {
       position: fixed; inset: 0; background: radial-gradient(circle at center, #7f151d 0%, #26120c 82%);
@@ -818,11 +700,11 @@
     .winner-overlay.open { display: flex; }
 
     @media (max-width: 1180px) {
-      .welcome-grid, .grid-t1, .grid-bg, .rule-visual-hero, .checklist-grid, .score-bottom-grid { grid-template-columns: 1fr; }
+      .welcome-grid, .grid-t1, .grid-bg, .rule-visual-hero, .score-bottom-grid { grid-template-columns: 1fr; }
       .rule-steps, .rule-tips-grid, .rank-grid { grid-template-columns: 1fr; }
       .poster-frame { max-width: 400px; margin: 0 auto; }
       .scoreboard-grid.cols-6 { grid-template-columns: repeat(3, 1fr); }
-      .dday-banner, .hero-info-grid { grid-template-columns: 1fr; }
+      .hero-info-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 720px) {
       .timeline-item, .bg-scoring-cards { grid-template-columns: 1fr; }
@@ -841,8 +723,83 @@
   <canvas id="snowCanvas"></canvas>
   <canvas id="confettiCanvas"></canvas>
 
-  <div class="app-shell">
-    <!-- TOP BAR -->
+  <!-- =====================================================================
+       MOBILE REMOTE CONTROLLER VIEW (OPENED VIA QR CODE ON PHONE!)
+  ====================================================================== -->
+  <div id="remoteApp">
+    <div style="text-align:center; margin-bottom:14px;">
+      <div style="font-family:var(--font-display); font-size:28px; color:var(--butter-gold); text-shadow:0 3px 0 #5b140d;">
+        📱 원빈이네 TV 폰 리모컨
+      </div>
+      <div id="rmStatusBadge" class="pill pill-gold" style="margin-top:6px;">🟡 노트북 TV에 연결 중...</div>
+    </div>
+
+    <div class="rm-card">
+      <div class="rm-title"><span>📺 TV 화면 전환</span><button class="btn btn-gold btn-xs" onclick="sendRemoteCmd('FANFARE')">🎉 폭죽!</button></div>
+      <div class="rm-grid-2">
+        <button class="btn btn-primary" onclick="sendRemoteCmd('TAB', 'tab0')">🐶 웰컴 초대장</button>
+        <button class="btn btn-gold" onclick="sendRemoteCmd('TAB', 'tab1')">🍷 타임테이블</button>
+        <button class="btn btn-green" onclick="sendRemoteCmd('TAB', 'tab2')">🎲 보드게임 규칙</button>
+        <button class="btn btn-primary" onclick="sendRemoteCmd('TAB', 'tab3')">🏆 점수판</button>
+      </div>
+    </div>
+
+    <div class="rm-card">
+      <div class="rm-title"><span>🎲 보드게임 규칙 & 팀 나누기</span></div>
+      <div class="rm-grid-2" style="margin-bottom:8px;">
+        <button class="btn btn-ghost btn-sm" onclick="sendRemoteCmd('BG', 'telestrations')">🎨 텔레스트레이션</button>
+        <button class="btn btn-ghost btn-sm" onclick="sendRemoteCmd('BG', 'codenames')">🕵️ 코드네임</button>
+        <button class="btn btn-ghost btn-sm" onclick="sendRemoteCmd('BG', 'dalmuti')">👑 달무티</button>
+        <button class="btn btn-ghost btn-sm" onclick="sendRemoteCmd('BG', 'liar')">🤥 라이어 게임</button>
+      </div>
+      <div class="rm-grid-2" style="margin-bottom:8px;">
+        <button class="btn btn-gold btn-sm" onclick="sendRemoteCmd('ZOOM_IMG')">🔍 그림 크게/닫기</button>
+        <button class="btn btn-primary btn-sm" onclick="sendRemoteCmd('SHUFFLE', 'split3v3')">💔 커플해체 3:3</button>
+      </div>
+      <div class="rm-grid-2">
+        <button class="btn btn-ghost btn-sm" onclick="sendRemoteCmd('SHUFFLE', 'couples')">💑 커플 2:2:2</button>
+        <button class="btn btn-green btn-sm" onclick="sendRemoteCmd('APPLY_TEAMS')">🏆 팀 점수판 적용</button>
+      </div>
+    </div>
+
+    <div class="rm-card">
+      <div class="rm-title">
+        <span>🏆 실시간 점수판 조작</span>
+        <button class="btn btn-gold btn-xs" onclick="sendRemoteCmd('WINNER')">🎉 우승 발표</button>
+      </div>
+      <div class="rm-grid-3" style="margin-bottom:10px;">
+        <button class="btn btn-ghost btn-xs" onclick="sendRemoteCmd('SCORE_MODE', 'couples')">2:2:2</button>
+        <button class="btn btn-ghost btn-xs" onclick="sendRemoteCmd('SCORE_MODE', 'teams3v3')">3:3 팀전</button>
+        <button class="btn btn-ghost btn-xs" onclick="sendRemoteCmd('SCORE_MODE', 'solo')">6인 개인</button>
+      </div>
+      <div id="rmScoreContainer">
+        <div style="text-align:center; font-size:13px; color:var(--ink-muted); padding:10px;">노트북과 연결되면 점수 목록이 표시됩니다.</div>
+      </div>
+    </div>
+
+    <div class="rm-card">
+      <div class="rm-title"><span>⏱️ TV 타이머 & 타임테이블</span></div>
+      <div class="rm-grid-3" style="margin-bottom:8px;">
+        <button class="btn btn-gold btn-sm" onclick="sendRemoteCmd('TIMER_OPEN', 30)">30초</button>
+        <button class="btn btn-primary btn-sm" onclick="sendRemoteCmd('TIMER_OPEN', 60)">60초</button>
+        <button class="btn btn-green btn-sm" onclick="sendRemoteCmd('TIMER_OPEN', 90)">90초</button>
+      </div>
+      <div class="rm-grid-3" style="margin-bottom:8px;">
+        <button class="btn btn-ghost btn-sm" onclick="sendRemoteCmd('TIMER_TOGGLE')">▶/⏸</button>
+        <button class="btn btn-ghost btn-sm" onclick="sendRemoteCmd('TIMER_RESET')">↺ 리셋</button>
+        <button class="btn btn-ghost btn-sm" onclick="sendRemoteCmd('CLOSE_OVERLAYS')">✕ 창 닫기</button>
+      </div>
+      <div class="rm-grid-2">
+        <button class="btn btn-ghost btn-sm" onclick="sendRemoteCmd('TL_STEP', -1)">⬅ 이전 타임</button>
+        <button class="btn btn-ghost btn-sm" onclick="sendRemoteCmd('TL_STEP', 1)">다음 타임 ➡</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN TV WEB APP SHELL
+  ====================================================================== -->
+  <div class="app-shell" id="tvApp">
     <header class="topbar">
       <div class="brand" onclick="switchTab('tab0')">
         <div class="brand-icon">🐾</div>
@@ -857,10 +814,10 @@
         <button class="nav-tab" data-tab="tab1"><span>🍷 타임테이블</span><span class="kbd-badge">1</span></button>
         <button class="nav-tab" data-tab="tab2"><span>🎲 보드게임 규칙</span><span class="kbd-badge">2</span></button>
         <button class="nav-tab" data-tab="tab3"><span>🏆 보드게임 점수판</span><span class="kbd-badge">3</span></button>
-        <button class="nav-tab" data-tab="tab4"><span>✅ 체크리스트</span><span class="kbd-badge">4</span></button>
       </nav>
 
       <div class="top-actions">
+        <button class="icon-btn" id="btnPhoneRemote" title="스마트폰으로 TV 화면 리모컨 조작하기 (QR)">📱 폰 리모컨</button>
         <button class="icon-btn" id="btnEditPlayers">👥 참가자</button>
         <button class="icon-btn active" id="btnSnow">✨ 반짝임</button>
         <button class="icon-btn active" id="btnSound">🔊 효과음</button>
@@ -870,9 +827,7 @@
     </header>
 
     <main class="main">
-      <!-- ===================================================================
-           TAB 0: WELCOME INVITATION SCREEN
-      ==================================================================== -->
+      <!-- TAB 0: WELCOME -->
       <section class="tab-panel active" id="tab0">
         <div class="welcome-grid">
           <div class="poster-frame">
@@ -915,9 +870,7 @@
         </div>
       </section>
 
-      <!-- ===================================================================
-           TAB 1: TIMETABLE & DRINKS
-      ==================================================================== -->
+      <!-- TAB 1: TIMETABLE & DRINKS -->
       <section class="tab-panel" id="tab1">
         <div class="grid-t1">
           <div class="card">
@@ -960,12 +913,9 @@
         </div>
       </section>
 
-      <!-- ===================================================================
-           TAB 2: VISUAL ILLUSTRATED BOARDGAME RULES & TEAM SHUFFLER
-      ==================================================================== -->
+      <!-- TAB 2: BOARDGAME RULES & TEAM SHUFFLER -->
       <section class="tab-panel" id="tab2">
         <div class="grid-bg">
-          <!-- Left: Illustrated Easy Rules -->
           <div class="card">
             <div class="card-header" style="margin-bottom:10px;">
               <div>
@@ -985,7 +935,6 @@
             <div id="bgRuleStage"></div>
           </div>
 
-          <!-- Right: Live Team Shuffler -->
           <div class="card">
             <div class="card-header" style="margin-bottom:10px;">
               <div>
@@ -1019,9 +968,7 @@
         </div>
       </section>
 
-      <!-- ===================================================================
-           TAB 3: BOARDGAME SCOREBOARD
-      ==================================================================== -->
+      <!-- TAB 3: BOARDGAME SCOREBOARD -->
       <section class="tab-panel" id="tab3">
         <div class="card scoreboard-wrap">
           <div class="card-header" style="margin-bottom: 8px;">
@@ -1049,7 +996,7 @@
             <div class="card-header" style="margin-bottom: 12px;">
               <div>
                 <h2 class="card-title" style="font-size:21px;">🎲 보드게임별 추천 배점 가이드</h2>
-                <div class="card-subtitle">게임 끝날 때마다 위 점수판 버튼으로 바로 점수 추가!</div>
+                <div class="card-subtitle">게임 끝날 때마다 위 점수판(또는 폰 리모컨!)으로 바로 점수 추가</div>
               </div>
             </div>
             <div class="bg-scoring-cards">
@@ -1084,62 +1031,33 @@
           </div>
         </div>
       </section>
-
-      <!-- ===================================================================
-           TAB 4: HOST CHECKLIST
-      ==================================================================== -->
-      <section class="tab-panel" id="tab4">
-        <div class="card">
-          <div class="card-header" style="margin-bottom: 12px;">
-            <div>
-              <h2 class="card-title">✅ 원빈이네 연말파티 호스트 체크리스트</h2>
-              <div class="card-subtitle">오늘 6시(18:00) 시작 전까지 마지막 점검! (체크 상태 자동 저장)</div>
-            </div>
-            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-              <span class="pill pill-red" id="checkProgressPill">완료 0 / 0 (0%)</span>
-              <div class="mode-switch" id="checkFilterSwitch">
-                <button class="active" data-filter="all">전체</button>
-                <button data-filter="todo">미완료</button>
-                <button data-filter="done">완료</button>
-              </div>
-              <button class="btn btn-ghost btn-sm" id="btnResetChecklist">↺ 기본값 복원</button>
-            </div>
-          </div>
-
-          <div class="dday-banner">
-            <div class="dday-card">
-              <strong>❄️ 오후 2:00 ~ 3:00 (3~4시간 전)</strong>
-              <span>일 소뇨 디 나탈레 트리 와인(화이트·로제) 냉장고 칠링 + 얼음 넉넉히 준비</span>
-            </div>
-            <div class="dday-card">
-              <strong>🍷 오후 5:00 ~ 5:30 (30분~1시간 전)</strong>
-              <span>몬테스 알파 레드 와인 코르크 오픈(에어링) + TV HDMI 연결 & 초대장 화면 띄우기</span>
-            </div>
-            <div class="dday-card">
-              <strong>🎁 오후 6:00 입장 직후</strong>
-              <span>6개 선물 한 곳에 진열 + 트리 와인 화이트로 첫 건배!</span>
-            </div>
-          </div>
-
-          <div style="display:flex; gap:8px; margin-bottom: 16px; flex-wrap:wrap;">
-            <select id="newTaskCategory" class="text-input" style="width: 195px;">
-              <option value="prep">본인 준비 & 사전 공지</option>
-              <option value="tech">장비 & 컨텐츠</option>
-              <option value="food">음식 & 드링크</option>
-              <option value="space">공간 & 소품</option>
-              <option value="confirmed">확정 완료 항목</option>
-            </select>
-            <input type="text" id="newTaskText" class="text-input" style="flex:1; min-width:220px;" placeholder="추가할 준비물을 입력하고 Enter..." />
-            <button class="btn btn-gold btn-sm" id="btnAddTask">➕ 항목 추가</button>
-          </div>
-
-          <div class="checklist-grid" id="checklistGrid"></div>
-        </div>
-      </section>
     </main>
   </div>
 
   <!-- MODALS -->
+  <div class="modal-backdrop" id="remoteModal">
+    <div class="modal-card" style="text-align:center;">
+      <div class="modal-title">
+        <span>📱 스마트폰으로 TV 리모컨 연결</span>
+        <button class="btn btn-ghost btn-xs" onclick="closeModal('remoteModal')">✕</button>
+      </div>
+      <p style="font-size:14px; color:var(--ink-cinnamon); font-weight:700; margin-bottom:14px;">
+        별도 앱 설치 없이 <b>스마트폰 카메라로 아래 QR코드만 스캔</b>하면<br>소파에 앉아서 탭 전환 · 보드게임 규칙 · 팀 셔플 · 점수판 · 타이머를 바로 조작할 수 있어요!
+      </p>
+      <div id="remoteHostStatus" class="pill pill-gold" style="margin-bottom:12px;">🟡 연결 세션 생성 중...</div>
+      <div style="background:#fff; display:inline-block; padding:12px; border-radius:18px; border:3px dashed var(--santa-red); margin-bottom:12px;">
+        <img id="remoteQrImg" src="" alt="폰 리모컨 QR코드" width="220" height="220" style="display:block;" />
+      </div>
+      <div style="font-size:12.5px; color:var(--ink-cinnamon); word-break:break-all; background:#f5e5c7; padding:9px 12px; border-radius:10px; margin-bottom:14px;" id="remoteUrlText">
+        주소 생성 중...
+      </div>
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-gold btn-sm" id="btnCopyRemoteUrl">📋 링크 복사</button>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('remoteModal')">닫기 (연결은 유지됨)</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="playersModal">
     <div class="modal-card">
       <div class="modal-title">
@@ -1147,7 +1065,7 @@
         <button class="btn btn-ghost btn-xs" onclick="closeModal('playersModal')">✕</button>
       </div>
       <p style="font-size:13.5px; color:var(--ink-cinnamon); font-weight:600; margin-bottom:14px;">
-        실제 이름을 입력하면 <b>보드게임 팀 나누기, 달무티 계급판, 보드게임 점수판</b>에 모두 자동 반영됩니다.
+        실제 이름을 입력하면 <b>보드게임 팀 나누기, 달무티 계급판, 보드게임 점수판, 폰 리모컨</b>에 모두 자동 반영됩니다.
       </p>
       <div id="playersFormBody"></div>
       <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:18px;">
@@ -1230,9 +1148,15 @@
 
   <script>
     /* ======================================================================
+       DETECT MODE: TV HOST vs PHONE REMOTE (?remote=ROOMID)
+    ====================================================================== */
+    const urlParams = new URLSearchParams(window.location.search);
+    const REMOTE_TARGET_ID = urlParams.get("remote");
+
+    /* ======================================================================
        STATE & PERSISTENCE
     ====================================================================== */
-    const STORAGE_KEY = "xmas_3couples_party_2026_v3";
+    const STORAGE_KEY = "xmas_3couples_party_2026_v4";
 
     const DEFAULT_STATE = {
       activeTab: "tab0",
@@ -1262,31 +1186,12 @@
         teams3v3Sub: ["원빈 · 서연 · 도윤", "지연 · 준호 · 하은"],
         solo: [0, 0, 0, 0, 0, 0]
       },
-      scoreLog: [],
-      checklist: [
-        { id: "k1", cat: "confirmed", text: "초대장 발송 & 사전 공지: 1만 원 이하 선물 각자 1개씩 (불투명 포장)", done: true },
-        { id: "k2", cat: "confirmed", text: "보드게임 준비: 달무티 / 코드네임 픽처스(3:3) / 텔레스트레이션(6인)", done: true },
-        { id: "k5", cat: "confirmed", text: "주류 4병 준비: 트리 와인(화이트·로제), 몬테스 알파, 글렌드로낙 12년", done: true },
-        { id: "p1", cat: "prep", text: "본인 1만 원 이하 선물 준비 & 불투명 포장", done: false },
-        { id: "p2", cat: "prep", text: "사전 공지: 음주 여부 / 못 먹는 음식(알레르기) 최종 확인", done: false },
-        { id: "t1", cat: "tech", text: "노트북 ↔ 32인치 TV HDMI 연결 및 사운드 출력 테스트", done: false },
-        { id: "t2", cat: "tech", text: "웹앱 상단 '👥 참가자'에서 6명 실제 이름 입력하기", done: false },
-        { id: "t4", cat: "tech", text: "스마트폰 '라이어 게임' 앱 설치 & 캐럴 BGM 세팅", done: false },
-        { id: "f1", cat: "food", text: "배달 메인 메뉴 예약/주문 (순살치킨, 피자, 회·초밥 등)", done: false },
-        { id: "f2", cat: "food", text: "핑거푸드 세팅 (크래커, 치즈, 과일, 나초)", done: false },
-        { id: "f3", cat: "food", text: "조각 케이크 & 초·라이터", done: false },
-        { id: "f4", cat: "food", text: "얼음 넉넉히 + 무가당 탄산수(하이볼용) + 논알콜 음료", done: false },
-        { id: "s1", cat: "space", text: "일회용 와인잔 + 투명 PET 하이볼컵 (14~16온스) + 와인 오프너", done: false },
-        { id: "s2", cat: "space", text: "일회용 접시·수저·물티슈·키친타올", done: false },
-        { id: "s3", cat: "space", text: "크리스마스 조명/가랜드 켜기 & 6명 자리·방석 세팅", done: false },
-        { id: "s4", cat: "space", text: "오후 2~3시 와인 냉장 칠링 & 오후 5시 레드와인 에어링", done: false }
-      ],
-      checkFilter: "all"
+      scoreLog: []
     };
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("xmas_3couples_party_2026_v2");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("xmas_3couples_party_2026_v3");
         if (!raw) return structuredClone(DEFAULT_STATE);
         const parsed = JSON.parse(raw);
         return {
@@ -1302,15 +1207,14 @@
     }
 
     let state = loadState();
-    if (!["tab0", "tab1", "tab2", "tab3", "tab4"].includes(state.activeTab)) state.activeTab = "tab0";
+    if (!["tab0", "tab1", "tab2", "tab3"].includes(state.activeTab)) state.activeTab = "tab0";
 
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      broadcastStateToRemotes();
     }
 
-    function getAllPlayers() {
-      return state.couples.flatMap(c => c.members);
-    }
+    function getAllPlayers() { return state.couples.flatMap(c => c.members); }
 
     function escapeHtml(str) {
       return String(str ?? "")
@@ -1469,6 +1373,218 @@
     requestAnimationFrame(animateVisuals);
 
     /* ======================================================================
+       PEERJS WEBRTC PHONE REMOTE (TV HOST SIDE + PHONE REMOTE SIDE)
+    ====================================================================== */
+    let hostPeer = null;
+    let hostRoomId = sessionStorage.getItem("wb_party_room_id") || ("wbparty-" + Math.floor(1000 + Math.random() * 9000));
+    sessionStorage.setItem("wb_party_room_id", hostRoomId);
+    const remoteConns = [];
+
+    function getRemoteShareUrl() {
+      const base = window.location.href.split("?")[0].split("#")[0];
+      return `${base}?remote=${encodeURIComponent(hostRoomId)}`;
+    }
+
+    function broadcastStateToRemotes() {
+      if (remoteConns.length === 0) return;
+      const payload = {
+        activeTab: state.activeTab,
+        activeBoardgame: state.activeBoardgame,
+        scoreMode: state.scoreMode,
+        couples: state.couples,
+        scores: state.scores
+      };
+      remoteConns.forEach(c => {
+        if (c.open) {
+          try { c.send({ type: "STATE", payload }); } catch (e) {}
+        }
+      });
+    }
+
+    function initHostRemotePeer() {
+      const statusEl = document.getElementById("remoteHostStatus");
+      const url = getRemoteShareUrl();
+      document.getElementById("remoteUrlText").textContent = url;
+      document.getElementById("remoteQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(url)}`;
+
+      if (window.location.protocol === "file:") {
+        statusEl.className = "pill pill-red";
+        statusEl.textContent = "⚠️ GitHub Pages 웹주소(https://bin6675.github.io/christmas-home-party/)에서 열어야 폰 연결이 됩니다!";
+        return;
+      }
+
+      if (hostPeer && !hostPeer.destroyed) return;
+      if (typeof Peer === "undefined") {
+        statusEl.className = "pill pill-red";
+        statusEl.textContent = "⚠️ 인터넷 연결을 확인하세요 (PeerJS 로딩 실패)";
+        return;
+      }
+
+      statusEl.className = "pill pill-gold";
+      statusEl.textContent = "🟡 리모컨 서버 연결 중...";
+
+      hostPeer = new Peer(hostRoomId, {
+        config: { iceServers: [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:stun1.l.google.com:19302" }] }
+      });
+
+      hostPeer.on("open", () => {
+        statusEl.className = "pill pill-green";
+        statusEl.textContent = `🟢 연결 대기 완료! 폰 카메라로 QR을 찍어주세요`;
+      });
+
+      hostPeer.on("connection", conn => {
+        remoteConns.push(conn);
+        conn.on("open", () => {
+          statusEl.className = "pill pill-green";
+          statusEl.textContent = `🟢 폰 리모컨 연결됨! (${remoteConns.filter(c => c.open).length}대 접속 중)`;
+          const topBtn = document.getElementById("btnPhoneRemote");
+          topBtn.classList.add("connected");
+          topBtn.textContent = "📱 리모컨 연결됨";
+          SFX.reveal();
+          broadcastStateToRemotes();
+        });
+        conn.on("data", data => handleRemoteCommand(data));
+        conn.on("close", () => {
+          const alive = remoteConns.filter(c => c.open).length;
+          if (alive === 0) {
+            const topBtn = document.getElementById("btnPhoneRemote");
+            topBtn.classList.remove("connected");
+            topBtn.textContent = "📱 폰 리모컨";
+            statusEl.className = "pill pill-gold";
+            statusEl.textContent = "🟡 폰 연결 해제됨 (QR 다시 스캔 가능)";
+          }
+        });
+      });
+
+      hostPeer.on("error", err => {
+        statusEl.className = "pill pill-red";
+        statusEl.textContent = `⚠️ 연결 오류 (${err.type}) — 잠시 후 다시 시도하거나 새로고침하세요`;
+      });
+    }
+
+    function handleRemoteCommand(msg) {
+      if (!msg || !msg.cmd) return;
+      const { cmd, arg } = msg;
+      if (cmd === "SYNC_REQ") { broadcastStateToRemotes(); return; }
+      if (cmd === "TAB") { closeAllOverlays(); switchTab(arg); SFX.tick(); }
+      else if (cmd === "BG") {
+        closeAllOverlays();
+        switchTab("tab2");
+        state.activeBoardgame = arg;
+        saveState(); renderBoardgameStage(); SFX.tick();
+      }
+      else if (cmd === "ZOOM_IMG") {
+        const lb = document.getElementById("imgLightbox");
+        if (lb.classList.contains("open")) { lb.classList.remove("open"); }
+        else {
+          switchTab("tab2");
+          const g = BOARDGAME_RULES[state.activeBoardgame || "telestrations"];
+          openLightbox(g.img, g.name);
+        }
+        SFX.tick();
+      }
+      else if (cmd === "SHUFFLE") { switchTab("tab2"); shuffleTeams(arg); }
+      else if (cmd === "APPLY_TEAMS") { document.getElementById("btnApplyTeamsToScore").click(); }
+      else if (cmd === "SCORE_MODE") { switchTab("tab3"); state.scoreMode = arg; saveState(); renderScoreboard(); SFX.tick(); }
+      else if (cmd === "SCORE_ADD") {
+        switchTab("tab3");
+        addScoreByIndex(arg.idx, arg.delta);
+      }
+      else if (cmd === "WINNER") { document.getElementById("btnAnnounceWinner").click(); }
+      else if (cmd === "FANFARE") { SFX.fanfare(); launchConfetti(110); }
+      else if (cmd === "TIMER_OPEN") {
+        document.getElementById("bigTimerTitle").textContent = `🎲 보드게임 ${arg}초 타이머!`;
+        resetBigTimer(Number(arg) || 60);
+        document.getElementById("bigTimerOverlay").classList.add("open");
+        toggleBigTimer();
+      }
+      else if (cmd === "TIMER_TOGGLE") { toggleBigTimer(); }
+      else if (cmd === "TIMER_RESET") { resetBigTimer(); }
+      else if (cmd === "CLOSE_OVERLAYS") { closeAllOverlays(); }
+      else if (cmd === "TL_STEP") {
+        switchTab("tab1");
+        state.activeTimelineIndex = Math.max(0, Math.min(TIMELINE_ITEMS.length - 1, state.activeTimelineIndex + arg));
+        saveState(); renderTab1(); SFX.tick();
+      }
+    }
+
+    function closeAllOverlays() {
+      timerRunning = false;
+      document.querySelectorAll(".modal-backdrop.open, .big-timer-overlay.open, .winner-overlay.open").forEach(el => el.classList.remove("open"));
+    }
+
+    // Phone Remote Client Logic
+    let remoteConn = null;
+    function sendRemoteCmd(cmd, arg) {
+      if (remoteConn && remoteConn.open) {
+        remoteConn.send({ cmd, arg });
+        if (navigator.vibrate) navigator.vibrate(18);
+      }
+    }
+
+    function renderRemoteScorePanel(payload) {
+      const box = document.getElementById("rmScoreContainer");
+      const mode = payload.scoreMode;
+      let list = [];
+      if (mode === "couples") {
+        list = payload.couples.map((c, idx) => ({ idx, name: c.name, score: payload.scores.couples[idx] || 0 }));
+      } else if (mode === "teams3v3") {
+        list = [0, 1].map(idx => ({ idx, name: payload.scores.teams3v3Names[idx], score: payload.scores.teams3v3[idx] || 0 }));
+      } else {
+        const all = payload.couples.flatMap(c => c.members);
+        list = all.map((p, idx) => ({ idx, name: p, score: payload.scores.solo[idx] || 0 }));
+      }
+
+      box.innerHTML = list.map(e => `
+        <div class="rm-score-row">
+          <div style="min-width:0; flex:1;">
+            <div style="font-weight:800; font-size:14.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(e.name)}</div>
+            <div style="font-family:var(--font-display); font-size:22px; color:var(--santa-red-dark);">${e.score}점</div>
+          </div>
+          <div style="display:flex; gap:5px;">
+            <button class="btn btn-ghost btn-xs" onclick="sendRemoteCmd('SCORE_ADD',{idx:${e.idx},delta:-1})">-1</button>
+            <button class="btn btn-green btn-xs" onclick="sendRemoteCmd('SCORE_ADD',{idx:${e.idx},delta:1})">+1</button>
+            <button class="btn btn-gold btn-xs" onclick="sendRemoteCmd('SCORE_ADD',{idx:${e.idx},delta:2})">+2</button>
+            <button class="btn btn-primary btn-xs" onclick="sendRemoteCmd('SCORE_ADD',{idx:${e.idx},delta:3})">+3</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function startPhoneRemoteMode() {
+      document.getElementById("tvApp").style.display = "none";
+      document.getElementById("remoteApp").style.display = "block";
+      const badge = document.getElementById("rmStatusBadge");
+
+      const waitPeer = setInterval(() => {
+        if (typeof Peer === "undefined") return;
+        clearInterval(waitPeer);
+        const peer = new Peer({
+          config: { iceServers: [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:stun1.l.google.com:19302" }] }
+        });
+        peer.on("open", () => {
+          remoteConn = peer.connect(REMOTE_TARGET_ID, { reliable: true });
+          remoteConn.on("open", () => {
+            badge.className = "pill pill-green";
+            badge.textContent = "🟢 TV 연결 성공! 지금 바로 조작하세요!";
+            remoteConn.send({ cmd: "SYNC_REQ" });
+          });
+          remoteConn.on("data", msg => {
+            if (msg?.type === "STATE" && msg.payload) renderRemoteScorePanel(msg.payload);
+          });
+          remoteConn.on("close", () => {
+            badge.className = "pill pill-red";
+            badge.textContent = "🔴 TV 연결 끊김 (새로고침해서 재연결)";
+          });
+        });
+        peer.on("error", err => {
+          badge.className = "pill pill-red";
+          badge.textContent = `⚠️ 연결 실패 (${err.type}) — TV에서 QR을 다시 열어주세요`;
+        });
+      }, 150);
+    }
+
+    /* ======================================================================
        NAVIGATION & TOP CONTROLS
     ====================================================================== */
     function switchTab(tabId) {
@@ -1482,6 +1598,18 @@
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
     document.querySelectorAll(".modal-backdrop").forEach(b => b.addEventListener("click", e => { if (e.target === b) b.classList.remove("open"); }));
+
+    document.getElementById("btnPhoneRemote").addEventListener("click", () => {
+      openModal("remoteModal");
+      initHostRemotePeer();
+    });
+    document.getElementById("btnCopyRemoteUrl").addEventListener("click", () => {
+      navigator.clipboard?.writeText(getRemoteShareUrl()).then(() => {
+        const b = document.getElementById("btnCopyRemoteUrl");
+        b.textContent = "✅ 링크 복사 완료!";
+        setTimeout(() => { b.textContent = "📋 링크 복사"; }, 1800);
+      }).catch(() => {});
+    });
 
     document.getElementById("btnSnow").addEventListener("click", () => {
       state.snowOn = !state.snowOn;
@@ -1853,7 +1981,6 @@
       toggleBigTimer();
     });
 
-    // Team Shuffler
     function shuffleTeams(mode, silent = false) {
       let teams = [];
       if (mode === "couples") {
@@ -1917,7 +2044,7 @@
     });
 
     /* ======================================================================
-       BIG TIMER OVERLAY (30s / 60s / 90s)
+       BIG TIMER OVERLAY
     ====================================================================== */
     let timerDuration = 60, timerRemaining = 60.0, timerRunning = false, timerLastTs = 0, timerLastInt = 60;
 
@@ -1974,6 +2101,26 @@
     /* ======================================================================
        TAB 3: BOARDGAME SCOREBOARD
     ====================================================================== */
+    function addScoreByIndex(idx, delta) {
+      const mode = state.scoreMode;
+      let targetName = "";
+      if (mode === "couples") {
+        state.scores.couples[idx] = (state.scores.couples[idx] || 0) + delta;
+        targetName = state.couples[idx].name;
+      } else if (mode === "teams3v3") {
+        state.scores.teams3v3[idx] = (state.scores.teams3v3[idx] || 0) + delta;
+        targetName = state.scores.teams3v3Names[idx];
+      } else {
+        state.scores.solo[idx] = (state.scores.solo[idx] || 0) + delta;
+        targetName = getAllPlayers()[idx];
+      }
+      const timeStr = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false });
+      state.scoreLog.unshift({ time: timeStr, name: targetName, delta });
+      if (state.scoreLog.length > 15) state.scoreLog.length = 15;
+      saveState(); renderScoreboard(); renderScoreLog();
+      if (delta > 0) SFX.scoreUp(); else SFX.scoreDown();
+    }
+
     function renderScoreboard() {
       const grid = document.getElementById("scoreboardGrid");
       const mode = state.scoreMode;
@@ -2019,25 +2166,7 @@
       }).join("");
 
       grid.querySelectorAll(".sc-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.dataset.idx), delta = Number(btn.dataset.delta);
-          let targetName = "";
-          if (mode === "couples") {
-            state.scores.couples[idx] = (state.scores.couples[idx] || 0) + delta;
-            targetName = state.couples[idx].name;
-          } else if (mode === "teams3v3") {
-            state.scores.teams3v3[idx] = (state.scores.teams3v3[idx] || 0) + delta;
-            targetName = state.scores.teams3v3Names[idx];
-          } else {
-            state.scores.solo[idx] = (state.scores.solo[idx] || 0) + delta;
-            targetName = getAllPlayers()[idx];
-          }
-          const timeStr = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false });
-          state.scoreLog.unshift({ time: timeStr, name: targetName, delta });
-          if (state.scoreLog.length > 15) state.scoreLog.length = 15;
-          saveState(); renderScoreboard(); renderScoreLog();
-          if (delta > 0) SFX.scoreUp(); else SFX.scoreDown();
-        });
+        btn.addEventListener("click", () => addScoreByIndex(Number(btn.dataset.idx), Number(btn.dataset.delta)));
       });
 
       grid.querySelectorAll(".team-name-input").forEach(inp => {
@@ -2066,9 +2195,7 @@
       `).join("");
     }
 
-    document.getElementById("btnClearScoreLog").addEventListener("click", () => {
-      state.scoreLog = []; saveState(); renderScoreLog();
-    });
+    document.getElementById("btnClearScoreLog").addEventListener("click", () => { state.scoreLog = []; saveState(); renderScoreLog(); });
     document.getElementById("btnScoreTimer60").addEventListener("click", () => {
       document.getElementById("bigTimerTitle").textContent = "🎲 보드게임 60초 라운드 타이머!";
       resetBigTimer(60);
@@ -2099,92 +2226,15 @@
     });
 
     /* ======================================================================
-       TAB 4: HOST CHECKLIST
-    ====================================================================== */
-    const CHECK_CATEGORIES = [
-      { key: "prep", title: "📝 본인 준비 & 사전 공지" },
-      { key: "tech", title: "📺 장비 & 컨텐츠 세팅" },
-      { key: "food", title: "🍕 음식 & 드링크" },
-      { key: "space", title: "🎄 공간 & 소품" },
-      { key: "confirmed", title: "✅ 확정된 준비 항목" }
-    ];
-
-    function renderChecklist() {
-      const total = state.checklist.length;
-      const done = state.checklist.filter(x => x.done).length;
-      const pct = total ? Math.round((done / total) * 100) : 0;
-      document.getElementById("checkProgressPill").textContent = `완료 ${done} / ${total} (${pct}%)`;
-      document.querySelectorAll("#checkFilterSwitch button").forEach(b => b.classList.toggle("active", b.dataset.filter === state.checkFilter));
-
-      const grid = document.getElementById("checklistGrid");
-      grid.innerHTML = CHECK_CATEGORIES.map(cat => {
-        let items = state.checklist.filter(x => x.cat === cat.key);
-        if (state.checkFilter === "todo") items = items.filter(x => !x.done);
-        if (state.checkFilter === "done") items = items.filter(x => x.done);
-        if (items.length === 0) return "";
-        const catDone = state.checklist.filter(x => x.cat === cat.key && x.done).length;
-        const catTotal = state.checklist.filter(x => x.cat === cat.key).length;
-
-        return `
-          <div class="check-group-box">
-            <div class="check-group-title">
-              <span>${cat.title}</span>
-              <span style="font-size:13px; color:var(--ink-cinnamon); font-family:var(--font-body); font-weight:800;">${catDone}/${catTotal}</span>
-            </div>
-            <div class="check-list">
-              ${items.map(item => `
-                <label class="check-item ${item.done ? "checked" : ""}">
-                  <input type="checkbox" data-id="${item.id}" ${item.done ? "checked" : ""} />
-                  <span style="flex:1;">${escapeHtml(item.text)}</span>
-                  <button class="btn btn-ghost btn-xs del-task-btn" data-id="${item.id}" title="삭제" style="opacity:0.6;">✕</button>
-                </label>
-              `).join("")}
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      grid.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.addEventListener("change", () => {
-        const item = state.checklist.find(x => x.id === cb.dataset.id);
-        if (item) { item.done = cb.checked; saveState(); renderChecklist(); if (item.done) SFX.tick(); }
-      }));
-      grid.querySelectorAll(".del-task-btn").forEach(btn => btn.addEventListener("click", e => {
-        e.preventDefault(); e.stopPropagation();
-        state.checklist = state.checklist.filter(x => x.id !== btn.dataset.id);
-        saveState(); renderChecklist();
-      }));
-    }
-
-    document.querySelectorAll("#checkFilterSwitch button").forEach(btn => btn.addEventListener("click", () => {
-      state.checkFilter = btn.dataset.filter; saveState(); renderChecklist();
-    }));
-
-    function addChecklistTask() {
-      const inp = document.getElementById("newTaskText");
-      const text = inp.value.trim();
-      if (!text) return;
-      state.checklist.push({ id: "u_" + Date.now(), cat: document.getElementById("newTaskCategory").value, text, done: false });
-      inp.value = ""; saveState(); renderChecklist(); SFX.tick();
-    }
-    document.getElementById("btnAddTask").addEventListener("click", addChecklistTask);
-    document.getElementById("newTaskText").addEventListener("keydown", e => { if (e.key === "Enter") addChecklistTask(); });
-    document.getElementById("btnResetChecklist").addEventListener("click", () => {
-      state.checklist = structuredClone(DEFAULT_STATE.checklist); saveState(); renderChecklist();
-    });
-
-    /* ======================================================================
        KEYBOARD SHORTCUTS
     ====================================================================== */
     document.addEventListener("keydown", e => {
+      if (REMOTE_TARGET_ID) return;
       const tag = document.activeElement?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
-      if (e.key === "Escape") {
-        timerRunning = false;
-        document.querySelectorAll(".modal-backdrop.open, .big-timer-overlay.open, .winner-overlay.open").forEach(el => el.classList.remove("open"));
-        return;
-      }
-      if (["0", "1", "2", "3", "4"].includes(e.key)) switchTab("tab" + e.key);
+      if (e.key === "Escape") { closeAllOverlays(); return; }
+      if (["0", "1", "2", "3"].includes(e.key)) switchTab("tab" + e.key);
       else if (e.key.toLowerCase() === "f") toggleFullscreen();
       else if (e.key.toLowerCase() === "m") toggleSound();
       else if (e.code === "Space" && document.getElementById("bigTimerOverlay").classList.contains("open")) {
@@ -2206,11 +2256,14 @@
       updateBigTimerUI();
       renderScoreboard();
       renderScoreLog();
-      renderChecklist();
       switchTab(state.activeTab || "tab0");
     }
 
-    renderAll();
+    if (REMOTE_TARGET_ID) {
+      startPhoneRemoteMode();
+    } else {
+      renderAll();
+    }
   </script>
 </body>
 </html>
