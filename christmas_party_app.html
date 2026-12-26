@@ -1877,7 +1877,11 @@
           { num: "STEP 3 · 공개 & 시상", emoji: "🎨", title: "원래 단어 생존 + 금손 화백 투표!", body: "한 바퀴 돌아오면 다 같이 공개! 끝까지 원래 단어를 살린 책의 커플 +2점씩, 그리고 '가장 잘 그린 금손 1명'에게 보너스 +2점!" }
         ],
         teamTip: "🏆 1경기 공식 배점 (개인 누적 점수판 연동)\n• 원래 단어가 끝까지 살아남은 책 → 해당 커플 각자 +2점!\n• 다수결 투표 '가장 잘 그린 사람 (금손 화백상) 1명' → 보너스 +2점!",
-        watchOut: "⚠️ 이것만 지키면 꿀잼!\n• 글자, 숫자, 초성, 화살표로 힌트 쓰기 절대 금지! 🚫\n• 2라운드 진행 시 커플끼리 [유추 ↔ 그리기] 역할을 서로 바꿔서 한 판 더 하면 완벽!"
+        watchOut: "⚠️ 이것만 지키면 꿀잼!\n• 글자, 숫자, 초성, 화살표로 힌트 쓰기 절대 금지! 🚫\n• 2라운드 진행 시 커플끼리 [유추 ↔ 그리기] 역할을 서로 바꿔서 한 판 더 하면 완벽!",
+        videos: [
+          { label: "▶️ 3분 룰 설명 (보드라이브)", url: "https://www.youtube.com/watch?v=Puc_1XyP-30" },
+          { label: "🎬 상세 가이드 (위드해피)", url: "https://www.youtube.com/watch?v=DGxC1ZtJ5N0" }
+        ]
       },
       codenames: {
         name: "2경기 🕵️ 코드네임 픽처스 (3:3 남자팀 vs 여자팀!)",
@@ -1891,7 +1895,11 @@
           { num: "STEP 3 · 맞히면 계속!", emoji: "👆", title: "회색은 종료, 해골(X)은 즉시 패배!", body: "우리 그림이면 계속 찍기! 회색이면 턴 종료, 상대 그림 찍으면 이적 😱, 검정 해골(X) 찍으면 그 즉시 상대팀 승리!" }
         ],
         teamTip: "🏆 2경기 공식 배점 (남녀 팀전)\n• 승리한 팀 3명 각자 +3점! (점수판에서 [👨 남자팀 +3] / [👩 여자팀 +3] 원클릭!)\n• 2판 진행 시 1승 1패가 되면 3경기 달무티가 완전 결승전!",
-        watchOut: "⚠️ 팀장(스파이마스터) 절대 금지!\n• 요원이 틀린 그림 짚으려 해도 한숨·눈짓·웃음 절대 금지! (포커페이스 필수)\n• 힌트는 무조건 1단어만! ('빨간 사과' ❌ → '사과' ⭕)"
+        watchOut: "⚠️ 팀장(스파이마스터) 절대 금지!\n• 요원이 틀린 그림 짚으려 해도 한숨·눈짓·웃음 절대 금지! (포커페이스 필수)\n• 힌트는 무조건 1단어만! ('빨간 사과' ❌ → '사과' ⭕)",
+        videos: [
+          { label: "▶️ 3분 룰 설명 (단어 대신 그림!)", url: "https://www.youtube.com/watch?v=pPYGAV8MtSM" },
+          { label: "🎬 코드네임 픽처스 실전 가이드", url: "https://www.youtube.com/watch?v=7lQZofh7PaA" }
+        ]
       },
       dalmuti: {
         name: "3경기 👑 달무티 (6인 개인전 · 대역전 파이널!)",
@@ -1906,7 +1914,12 @@
         ],
         teamTip: "🏆 3경기 공식 배점 (개인전 직행!)\n• 1등(대왕) +5 · 2등 +4 · 3등 +3 · 4등 +2 · 5등 +1 · 6등 0점!\n• 매 판 끝날 때마다 아래 [계급판]에 이름 선택 → 버튼 한 번에 6인 개인 점수판 자동 합산!",
         watchOut: "🔥 대농노 희망편: '광대 2장 혁명!'\n• 손패에 어릿광대(조커) 2장이 모두 있으면 '혁명!!' 선언 가능!\n• 평민~소농노 혁명 = 세금 면제! 대농노 혁명 = 계급 전체가 뒤집혀 꼴찌가 대왕 등극!!",
-        hasDalmutiBoard: true
+        hasDalmutiBoard: true,
+        videos: [
+          { label: "▶️ 공식 규칙 영상 (코리아보드게임즈)", url: "https://www.youtube.com/watch?v=sO-vxnoL31A" },
+          { label: "⚡ 1분 초간단 요약", url: "https://www.youtube.com/watch?v=r-ALFyRHGk4" },
+          { label: "🎬 애니로 보는 룰 설명", url: "https://www.youtube.com/watch?v=vn0ter7vJ9g" }
+        ]
       }
     };
 
@@ -1967,6 +1980,15 @@
             </div>
             <div class="rule-tagline">${escapeHtml(g.tagline).replace(/\n/g, "<br>")}</div>
             <div class="rule-oneliner">${g.oneliner}</div>
+            ${g.videos && g.videos.length ? `
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+                ${g.videos.map((v, idx) => `
+                  <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="btn ${idx === 0 ? "btn-primary" : "btn-gold"} btn-sm" style="text-decoration:none;">
+                    ${escapeHtml(v.label)} ↗
+                  </a>
+                `).join("")}
+              </div>
+            ` : ""}
           </div>
         </div>
 
