@@ -7,7 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet" />
-  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
   <style>
     :root {
       --bg-cocoa-dark: #25130e;
@@ -215,7 +214,11 @@
     }
     .icon-btn:hover { background: rgba(255, 212, 82, 0.22); border-color: var(--butter-gold); }
     .icon-btn.active { background: var(--butter-gold); color: var(--ink-brown); border-color: #fff3c4; }
-    .icon-btn.connected { background: var(--holly-green); color: #fff; border-color: #82e0aa; }
+    .icon-btn.playing { background: var(--holly-green); color: #fff; border-color: #82e0aa; animation: pulseBgm 2s infinite alternate; }
+    @keyframes pulseBgm {
+      from { box-shadow: 0 0 0 0 rgba(55, 153, 94, 0.4); }
+      to { box-shadow: 0 0 14px 2px rgba(255, 212, 82, 0.55); }
+    }
 
     .main { flex: 1; padding: 18px 24px 26px; }
     .tab-panel { display: none; animation: fadeSlide 0.24s ease; }
@@ -284,6 +287,7 @@
       justify-content: center;
       gap: 6px;
       transition: all 0.16s ease;
+      text-decoration: none;
     }
     .btn:active { transform: translateY(1px) scale(0.98); }
     .btn:disabled { opacity: 0.48; cursor: not-allowed; }
@@ -384,7 +388,7 @@
     }
     .welcome-hero {
       display: flex; flex-direction: column; align-items: center; text-align: center;
-      gap: 17px; padding: 14px 10px;
+      gap: 16px; padding: 12px 10px;
     }
     .hero-badge-top {
       font-family: var(--font-display);
@@ -419,7 +423,7 @@
       border: 2.5px dashed var(--dash-amber);
       border-radius: 24px;
       padding: 16px 24px;
-      max-width: 700px;
+      max-width: 720px;
       width: 100%;
       box-shadow: var(--shadow-card);
     }
@@ -432,9 +436,9 @@
     .hero-mini-tile span { font-size: 12.5px; color: var(--ink-brown); font-weight: 700; }
 
     /* ======================================================================
-       TAB 1: TIMETABLE & DRINKS
+       TAB 1: TIMETABLE, DRINKS & DINNER CHRISTMAS PLAYLIST LOUNGE
     ====================================================================== */
-    .grid-t1 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; align-items: start; }
+    .grid-t1 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: start; }
     .clock-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 14px;
       background: linear-gradient(135deg, #3e2118, #582e20);
@@ -442,17 +446,17 @@
       border: 2px dashed rgba(255, 212, 82, 0.55);
       border-radius: var(--radius-md);
       padding: 12px 18px;
-      margin-bottom: 15px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
     }
     .live-clock { font-size: clamp(20px, 1.9vw, 30px); font-weight: 900; color: #fff; }
     .party-elapsed { display: flex; align-items: center; gap: 10px; }
     .elapsed-time { font-size: clamp(18px, 1.6vw, 26px); font-weight: 900; color: var(--butter-gold); }
 
-    .timeline-list { display: flex; flex-direction: column; gap: 10px; }
+    .timeline-list { display: flex; flex-direction: column; gap: 9px; }
     .timeline-item {
       display: grid; grid-template-columns: 138px 1fr auto; gap: 14px; align-items: center;
-      padding: 13px 15px; border-radius: var(--radius-md);
+      padding: 12px 15px; border-radius: var(--radius-md);
       background: #fffdf7; border: 2px solid #ecd9b5; cursor: pointer; transition: all 0.2s ease;
     }
     .timeline-item:hover { border-color: var(--butter-gold-deep); transform: translateX(2px); }
@@ -474,20 +478,79 @@
     }
     .tl-desc { font-size: clamp(13px, 0.95vw, 15px); color: var(--ink-cinnamon); line-height: 1.4; font-weight: 600; }
 
-    .drink-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .drink-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
     .drink-card {
-      display: grid; grid-template-columns: 52px 1fr auto; gap: 13px; align-items: center;
-      padding: 12px 14px; border-radius: var(--radius-md);
+      display: grid; grid-template-columns: 50px 1fr auto; gap: 12px; align-items: center;
+      padding: 11px 13px; border-radius: var(--radius-md);
       background: #fffdf7; border: 2px solid #ecd9b5; transition: all 0.2s ease;
     }
     .drink-card.opened { border-color: var(--holly-green); background: #ecf9f0; }
     .drink-icon {
-      width: 52px; height: 52px; border-radius: 14px;
-      display: grid; place-items: center; font-size: 27px;
+      width: 50px; height: 50px; border-radius: 14px;
+      display: grid; place-items: center; font-size: 25px;
       border: 2px dashed rgba(115, 64, 47, 0.22);
     }
-    .drink-name { font-size: clamp(15px, 1.15vw, 18px); font-weight: 900; color: var(--ink-brown); margin-bottom: 3px; }
-    .drink-meta { font-size: 13px; color: var(--ink-cinnamon); font-weight: 600; margin-bottom: 6px; }
+    .drink-name { font-size: clamp(14.5px, 1.1vw, 17px); font-weight: 900; color: var(--ink-brown); margin-bottom: 2px; }
+    .drink-meta { font-size: 12.5px; color: var(--ink-cinnamon); font-weight: 600; margin-bottom: 5px; }
+
+    /* Christmas Playlist & BGM Lounge */
+    .bgm-lounge-card {
+      margin-top: 18px;
+      background: linear-gradient(145deg, #3c1e15, #572b1d);
+      color: #fff9ec;
+      border: 3px dashed var(--butter-gold);
+      border-radius: 22px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow-card);
+    }
+    .bgm-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(255, 247, 230, 0.1);
+      border: 1.5px solid rgba(255, 212, 82, 0.35);
+      border-radius: 15px;
+      padding: 12px 16px;
+      margin: 12px 0 14px;
+      flex-wrap: wrap;
+    }
+    .playlist-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .playlist-link-card {
+      background: var(--cream);
+      color: var(--ink-brown);
+      border: 2px solid #fffdf8;
+      border-radius: 15px;
+      padding: 13px 14px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      transition: all 0.18s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+    .playlist-link-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--butter-gold);
+      background: #fff2cf;
+    }
+    .playlist-link-card strong {
+      font-family: var(--font-display);
+      font-size: 17px;
+      color: var(--santa-red-dark);
+      line-height: 1.25;
+    }
+    .playlist-link-card span {
+      font-size: 12.5px;
+      color: var(--ink-cinnamon);
+      font-weight: 700;
+      line-height: 1.4;
+    }
 
     /* ======================================================================
        TAB 2: VISUAL ILLUSTRATED BOARDGAME RULES & TEAM SHUFFLER
@@ -605,50 +668,6 @@
       font-size: 13.5px; font-weight: 700; color: var(--ink-brown);
     }
 
-    /* ======================================================================
-       PHONE REMOTE CONTROLLER UI (SHOWN WHEN ?remote=ROOMID)
-    ====================================================================== */
-    #remoteApp {
-      display: none;
-      position: relative;
-      z-index: 10;
-      max-width: 520px;
-      margin: 0 auto;
-      padding: 26px 14px 40px;
-      color: #fff7e6;
-    }
-    .rm-card {
-      background: var(--cream);
-      color: var(--ink-brown);
-      border: 2.5px dashed var(--dash-amber);
-      border-radius: 20px;
-      padding: 15px;
-      margin-bottom: 13px;
-      box-shadow: var(--shadow-card);
-    }
-    .rm-title {
-      font-family: var(--font-display);
-      font-size: 19px;
-      color: var(--santa-red-dark);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .rm-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .rm-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .rm-score-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: #fffdf7;
-      border: 1.5px solid #e6cfa6;
-      border-radius: 12px;
-      padding: 9px 11px;
-      margin-bottom: 7px;
-    }
-
     /* MODALS & OVERLAYS */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(25, 10, 6, 0.82); backdrop-filter: blur(7px);
@@ -702,12 +721,13 @@
     @media (max-width: 1180px) {
       .welcome-grid, .grid-t1, .grid-bg, .rule-visual-hero, .score-bottom-grid { grid-template-columns: 1fr; }
       .rule-steps, .rule-tips-grid, .rank-grid { grid-template-columns: 1fr; }
+      .playlist-grid { grid-template-columns: repeat(2, 1fr); }
       .poster-frame { max-width: 400px; margin: 0 auto; }
       .scoreboard-grid.cols-6 { grid-template-columns: repeat(3, 1fr); }
       .hero-info-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 720px) {
-      .timeline-item, .bg-scoring-cards { grid-template-columns: 1fr; }
+      .timeline-item, .bg-scoring-cards, .playlist-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -723,83 +743,8 @@
   <canvas id="snowCanvas"></canvas>
   <canvas id="confettiCanvas"></canvas>
 
-  <!-- =====================================================================
-       MOBILE REMOTE CONTROLLER VIEW (OPENED VIA QR CODE ON PHONE!)
-  ====================================================================== -->
-  <div id="remoteApp">
-    <div style="text-align:center; margin-bottom:14px;">
-      <div style="font-family:var(--font-display); font-size:28px; color:var(--butter-gold); text-shadow:0 3px 0 #5b140d;">
-        📱 원빈이네 TV 폰 리모컨
-      </div>
-      <div id="rmStatusBadge" class="pill pill-gold" style="margin-top:6px;">🟡 노트북 TV에 연결 중...</div>
-    </div>
-
-    <div class="rm-card">
-      <div class="rm-title"><span>📺 TV 화면 전환</span><button class="btn btn-gold btn-xs" onclick="sendRemoteCmd('FANFARE')">🎉 폭죽!</button></div>
-      <div class="rm-grid-2">
-        <button class="btn btn-primary" onclick="sendRemoteCmd('TAB', 'tab0')">🐶 웰컴 초대장</button>
-        <button class="btn btn-gold" onclick="sendRemoteCmd('TAB', 'tab1')">🍷 타임테이블</button>
-        <button class="btn btn-green" onclick="sendRemoteCmd('TAB', 'tab2')">🎲 보드게임 규칙</button>
-        <button class="btn btn-primary" onclick="sendRemoteCmd('TAB', 'tab3')">🏆 점수판</button>
-      </div>
-    </div>
-
-    <div class="rm-card">
-      <div class="rm-title"><span>🎲 보드게임 규칙 & 팀 나누기</span></div>
-      <div class="rm-grid-2" style="margin-bottom:8px;">
-        <button class="btn btn-ghost btn-sm" onclick="sendRemoteCmd('BG', 'telestrations')">🎨 텔레스트레이션</button>
-        <button class="btn btn-ghost btn-sm" onclick="sendRemoteCmd('BG', 'codenames')">🕵️ 코드네임</button>
-        <button class="btn btn-ghost btn-sm" onclick="sendRemoteCmd('BG', 'dalmuti')">👑 달무티</button>
-        <button class="btn btn-ghost btn-sm" onclick="sendRemoteCmd('BG', 'liar')">🤥 라이어 게임</button>
-      </div>
-      <div class="rm-grid-2" style="margin-bottom:8px;">
-        <button class="btn btn-gold btn-sm" onclick="sendRemoteCmd('ZOOM_IMG')">🔍 그림 크게/닫기</button>
-        <button class="btn btn-primary btn-sm" onclick="sendRemoteCmd('SHUFFLE', 'split3v3')">💔 커플해체 3:3</button>
-      </div>
-      <div class="rm-grid-2">
-        <button class="btn btn-ghost btn-sm" onclick="sendRemoteCmd('SHUFFLE', 'couples')">💑 커플 2:2:2</button>
-        <button class="btn btn-green btn-sm" onclick="sendRemoteCmd('APPLY_TEAMS')">🏆 팀 점수판 적용</button>
-      </div>
-    </div>
-
-    <div class="rm-card">
-      <div class="rm-title">
-        <span>🏆 실시간 점수판 조작</span>
-        <button class="btn btn-gold btn-xs" onclick="sendRemoteCmd('WINNER')">🎉 우승 발표</button>
-      </div>
-      <div class="rm-grid-3" style="margin-bottom:10px;">
-        <button class="btn btn-ghost btn-xs" onclick="sendRemoteCmd('SCORE_MODE', 'couples')">2:2:2</button>
-        <button class="btn btn-ghost btn-xs" onclick="sendRemoteCmd('SCORE_MODE', 'teams3v3')">3:3 팀전</button>
-        <button class="btn btn-ghost btn-xs" onclick="sendRemoteCmd('SCORE_MODE', 'solo')">6인 개인</button>
-      </div>
-      <div id="rmScoreContainer">
-        <div style="text-align:center; font-size:13px; color:var(--ink-muted); padding:10px;">노트북과 연결되면 점수 목록이 표시됩니다.</div>
-      </div>
-    </div>
-
-    <div class="rm-card">
-      <div class="rm-title"><span>⏱️ TV 타이머 & 타임테이블</span></div>
-      <div class="rm-grid-3" style="margin-bottom:8px;">
-        <button class="btn btn-gold btn-sm" onclick="sendRemoteCmd('TIMER_OPEN', 30)">30초</button>
-        <button class="btn btn-primary btn-sm" onclick="sendRemoteCmd('TIMER_OPEN', 60)">60초</button>
-        <button class="btn btn-green btn-sm" onclick="sendRemoteCmd('TIMER_OPEN', 90)">90초</button>
-      </div>
-      <div class="rm-grid-3" style="margin-bottom:8px;">
-        <button class="btn btn-ghost btn-sm" onclick="sendRemoteCmd('TIMER_TOGGLE')">▶/⏸</button>
-        <button class="btn btn-ghost btn-sm" onclick="sendRemoteCmd('TIMER_RESET')">↺ 리셋</button>
-        <button class="btn btn-ghost btn-sm" onclick="sendRemoteCmd('CLOSE_OVERLAYS')">✕ 창 닫기</button>
-      </div>
-      <div class="rm-grid-2">
-        <button class="btn btn-ghost btn-sm" onclick="sendRemoteCmd('TL_STEP', -1)">⬅ 이전 타임</button>
-        <button class="btn btn-ghost btn-sm" onclick="sendRemoteCmd('TL_STEP', 1)">다음 타임 ➡</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       MAIN TV WEB APP SHELL
-  ====================================================================== -->
-  <div class="app-shell" id="tvApp">
+  <div class="app-shell">
+    <!-- TOP BAR -->
     <header class="topbar">
       <div class="brand" onclick="switchTab('tab0')">
         <div class="brand-icon">🐾</div>
@@ -811,13 +756,14 @@
 
       <nav class="nav-tabs" role="tablist">
         <button class="nav-tab active" data-tab="tab0"><span>🐶 웰컴</span><span class="kbd-badge">0</span></button>
-        <button class="nav-tab" data-tab="tab1"><span>🍷 타임테이블</span><span class="kbd-badge">1</span></button>
+        <button class="nav-tab" data-tab="tab1"><span>🍷 타임테이블 & BGM</span><span class="kbd-badge">1</span></button>
         <button class="nav-tab" data-tab="tab2"><span>🎲 보드게임 규칙</span><span class="kbd-badge">2</span></button>
         <button class="nav-tab" data-tab="tab3"><span>🏆 보드게임 점수판</span><span class="kbd-badge">3</span></button>
       </nav>
 
       <div class="top-actions">
-        <button class="icon-btn" id="btnPhoneRemote" title="스마트폰으로 TV 화면 리모컨 조작하기 (QR)">📱 폰 리모컨</button>
+        <button class="icon-btn" id="btnBgmToggle" title="크리스마스 캐럴 BGM 켜기/끄기 (B)">🎵 캐럴 BGM</button>
+        <button class="icon-btn" id="btnBgmNext" title="다음 캐럴 곡으로 넘기기">⏭️</button>
         <button class="icon-btn" id="btnEditPlayers">👥 참가자</button>
         <button class="icon-btn active" id="btnSnow">✨ 반짝임</button>
         <button class="icon-btn active" id="btnSound">🔊 효과음</button>
@@ -853,24 +799,28 @@
                   <span>텔레스트레이션 · 코드네임 · 달무티 · 라이어 게임</span>
                 </div>
                 <div class="hero-mini-tile">
-                  <strong>🏆 팀전 대격돌</strong>
-                  <span>커플 2:2:2 & 커플 해체 3:3 보드게임 빅매치!</span>
+                  <strong>🔥 식사 & 캐럴</strong>
+                  <span>크리스마스 벽난로 재즈 플레이리스트 & 자체 BGM</span>
                 </div>
               </div>
             </div>
 
             <div class="ribbon-banner">♥ 마음 편히 방문해주세요 ♥</div>
 
-            <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:4px;">
-              <button class="btn btn-gold" onclick="switchTab('tab1')">🍷 타임테이블</button>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:2px;">
+              <button class="btn btn-gold" onclick="switchTab('tab1')">🍷 타임테이블 & 플레이리스트</button>
               <button class="btn btn-primary" onclick="switchTab('tab2')">🎲 보드게임 그림 규칙서</button>
               <button class="btn btn-green" onclick="switchTab('tab3')">🏆 보드게임 점수판</button>
+              <a class="btn btn-ghost" target="_blank" rel="noopener"
+                 href="https://www.youtube.com/results?search_query=%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4+%EC%9E%AC%EC%A6%88+%EB%B2%BD%EB%82%9C%EB%A1%9C+%ED%94%8C%EB%A0%88%EC%9D%B4%EB%A6%AC%EC%8A%A4%ED%8A%B8">
+                🔥 유튜브 벽난로 캐럴 열기 ↗
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 1: TIMETABLE & DRINKS -->
+      <!-- TAB 1: TIMETABLE, DRINKS & DINNER CHRISTMAS PLAYLIST LOUNGE -->
       <section class="tab-panel" id="tab1">
         <div class="grid-t1">
           <div class="card">
@@ -909,6 +859,71 @@
               <span class="pill pill-green">준비 완료 ✅</span>
             </div>
             <div class="drink-grid" id="drinkList"></div>
+          </div>
+        </div>
+
+        <!-- Christmas BGM & Dinner YouTube Playlist Lounge -->
+        <div class="bgm-lounge-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+            <div>
+              <div style="font-family:var(--font-display); font-size:clamp(21px, 1.8vw, 28px); color:var(--butter-gold);">
+                🔥 밥 먹으면서 틀어놓는 크리스마스 BGM & 유튜브 플레이리스트
+              </div>
+              <div style="font-size:13.5px; color:#f4dec1; font-weight:600; margin-top:2px;">
+                자체 무광고 오르골 캐럴 BGM을 바로 틀거나, 식사 중엔 아래 유튜브 벽난로·재즈 플레이리스트를 TV 전체화면으로 즐기세요!
+              </div>
+            </div>
+            <span class="pill pill-gold" id="bgmNowPlayingPill">🎵 대기 중 (상단 🎵 버튼 또는 B키)</span>
+          </div>
+
+          <div class="bgm-bar">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-gold btn-sm" id="btnBgmPlayCard">▶ 자체 캐럴 BGM 재생</button>
+              <button class="btn btn-ghost btn-sm" id="btnBgmNextCard">⏭️ 다음 곡</button>
+              <span id="bgmTrackName" style="font-family:var(--font-display); font-size:18px; color:var(--butter-gold);">🎄 Jingle Bells (Warm Music Box)</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:13px; color:#f4dec1; font-weight:700;">🔊 BGM 볼륨</span>
+              <input type="range" id="bgmVolumeSlider" min="0" max="100" value="45" style="accent-color:var(--butter-gold); width:120px; cursor:pointer;" />
+            </div>
+          </div>
+
+          <div class="playlist-grid">
+            <a class="playlist-link-card" target="_blank" rel="noopener"
+               href="https://www.youtube.com/results?search_query=%EB%B2%BD%EB%82%9C%EB%A1%9C+%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4+%EC%9E%AC%EC%A6%88+%EC%BA%90%EB%A1%A4+%ED%94%8C%EB%A0%88%EC%9D%B4%EB%A6%AC%EC%8A%A4%ED%8A%B8">
+              <div>
+                <span class="pill pill-red" style="margin-bottom:5px;">🔥 식사·와인 1티어</span>
+                <strong>벽난로 장작소리 + 크리스마스 재즈 캐럴</strong>
+              </div>
+              <span>타닥타닥 불멍 영상 + 포근한 재즈 피아노 · 3시간 연속 ↗</span>
+            </a>
+
+            <a class="playlist-link-card" target="_blank" rel="noopener"
+               href="https://www.youtube.com/results?search_query=%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4+%EC%BA%90%EB%A1%A4+%ED%8C%9D%EC%86%A1+%ED%94%8C%EB%A0%88%EC%9D%B4%EB%A6%AC%EC%8A%A4%ED%8A%B8+Santa+Tell+Me">
+              <div>
+                <span class="pill pill-gold" style="margin-bottom:5px;">🎤 98·99 국룰</span>
+                <strong>신나는 연말 팝송 & 케이팝 캐럴 믹스</strong>
+              </div>
+              <span>Santa Tell Me · 미리 메리 크리스마스 · 첫 눈 등 텐션업 ↗</span>
+            </a>
+
+            <a class="playlist-link-card" target="_blank" rel="noopener"
+               href="https://www.youtube.com/results?search_query=cozy+christmas+coffee+shop+ambience+jazz+4k+fireplace">
+              <div>
+                <span class="pill pill-green" style="margin-bottom:5px;">❄️ 4K 뷰 맛집</span>
+                <strong>눈 내리는 크리스마스 카페 4K 감성</strong>
+              </div>
+              <span>TV에 틀어놓으면 집이 바로 연말 호텔 라운지 분위기 ↗</span>
+            </a>
+
+            <a class="playlist-link-card" target="_blank" rel="noopener"
+               href="https://www.youtube.com/results?search_query=%EC%9C%84%EC%8A%A4%ED%82%A4+%EB%B0%94+%EC%9E%AC%EC%A6%88+%EC%97%B0%EB%A7%90+%ED%94%8C%EB%A0%88%EC%9D%B4%EB%A6%AC%EC%8A%A4%ED%8A%B8">
+              <div>
+                <span class="pill pill-blue" style="margin-bottom:5px;">🥃 후반 위스키용</span>
+                <strong>글렌드로낙 타임 · 딥 재즈 & 위스키 바</strong>
+              </div>
+              <span>밤 9시 이후 케이크 & 위스키 한 잔 할 때 찰떡 분위기 ↗</span>
+            </a>
           </div>
         </div>
       </section>
@@ -996,7 +1011,7 @@
             <div class="card-header" style="margin-bottom: 12px;">
               <div>
                 <h2 class="card-title" style="font-size:21px;">🎲 보드게임별 추천 배점 가이드</h2>
-                <div class="card-subtitle">게임 끝날 때마다 위 점수판(또는 폰 리모컨!)으로 바로 점수 추가</div>
+                <div class="card-subtitle">게임 끝날 때마다 위 점수판 버튼으로 바로 점수 추가!</div>
               </div>
             </div>
             <div class="bg-scoring-cards">
@@ -1035,29 +1050,6 @@
   </div>
 
   <!-- MODALS -->
-  <div class="modal-backdrop" id="remoteModal">
-    <div class="modal-card" style="text-align:center;">
-      <div class="modal-title">
-        <span>📱 스마트폰으로 TV 리모컨 연결</span>
-        <button class="btn btn-ghost btn-xs" onclick="closeModal('remoteModal')">✕</button>
-      </div>
-      <p style="font-size:14px; color:var(--ink-cinnamon); font-weight:700; margin-bottom:14px;">
-        별도 앱 설치 없이 <b>스마트폰 카메라로 아래 QR코드만 스캔</b>하면<br>소파에 앉아서 탭 전환 · 보드게임 규칙 · 팀 셔플 · 점수판 · 타이머를 바로 조작할 수 있어요!
-      </p>
-      <div id="remoteHostStatus" class="pill pill-gold" style="margin-bottom:12px;">🟡 연결 세션 생성 중...</div>
-      <div style="background:#fff; display:inline-block; padding:12px; border-radius:18px; border:3px dashed var(--santa-red); margin-bottom:12px;">
-        <img id="remoteQrImg" src="" alt="폰 리모컨 QR코드" width="220" height="220" style="display:block;" />
-      </div>
-      <div style="font-size:12.5px; color:var(--ink-cinnamon); word-break:break-all; background:#f5e5c7; padding:9px 12px; border-radius:10px; margin-bottom:14px;" id="remoteUrlText">
-        주소 생성 중...
-      </div>
-      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-        <button class="btn btn-gold btn-sm" id="btnCopyRemoteUrl">📋 링크 복사</button>
-        <button class="btn btn-ghost btn-sm" onclick="closeModal('remoteModal')">닫기 (연결은 유지됨)</button>
-      </div>
-    </div>
-  </div>
-
   <div class="modal-backdrop" id="playersModal">
     <div class="modal-card">
       <div class="modal-title">
@@ -1065,7 +1057,7 @@
         <button class="btn btn-ghost btn-xs" onclick="closeModal('playersModal')">✕</button>
       </div>
       <p style="font-size:13.5px; color:var(--ink-cinnamon); font-weight:600; margin-bottom:14px;">
-        실제 이름을 입력하면 <b>보드게임 팀 나누기, 달무티 계급판, 보드게임 점수판, 폰 리모컨</b>에 모두 자동 반영됩니다.
+        실제 이름을 입력하면 <b>보드게임 팀 나누기, 달무티 계급판, 보드게임 점수판</b>에 모두 자동 반영됩니다.
       </p>
       <div id="playersFormBody"></div>
       <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:18px;">
@@ -1148,15 +1140,9 @@
 
   <script>
     /* ======================================================================
-       DETECT MODE: TV HOST vs PHONE REMOTE (?remote=ROOMID)
-    ====================================================================== */
-    const urlParams = new URLSearchParams(window.location.search);
-    const REMOTE_TARGET_ID = urlParams.get("remote");
-
-    /* ======================================================================
        STATE & PERSISTENCE
     ====================================================================== */
-    const STORAGE_KEY = "xmas_3couples_party_2026_v4";
+    const STORAGE_KEY = "xmas_3couples_party_2026_v5";
 
     const DEFAULT_STATE = {
       activeTab: "tab0",
@@ -1191,7 +1177,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("xmas_3couples_party_2026_v3");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("xmas_3couples_party_2026_v4");
         if (!raw) return structuredClone(DEFAULT_STATE);
         const parsed = JSON.parse(raw);
         return {
@@ -1211,7 +1197,6 @@
 
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-      broadcastStateToRemotes();
     }
 
     function getAllPlayers() { return state.couples.flatMap(c => c.members); }
@@ -1225,7 +1210,7 @@
     }
 
     /* ======================================================================
-       WEB AUDIO SYNTHESIZER
+       WEB AUDIO SYNTHESIZER (SFX + WARM MUSIC-BOX CHRISTMAS CAROL BGM!)
     ====================================================================== */
     let audioCtx = null;
     function getAudioCtx() {
@@ -1283,6 +1268,163 @@
         ].forEach(([f, d, t]) => playTone(f, d, "triangle", 0.14, t));
       }
     };
+
+    /* --- Cozy Polyphonic Music-Box Christmas BGM Engine --- */
+    const NOTE_FREQ = {
+      C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, B3: 246.94,
+      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+      C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00
+    };
+
+    const BGM_TRACKS = [
+      {
+        title: "🎄 Jingle Bells (Warm Music Box)",
+        tempoMs: 280,
+        notes: [
+          ["E5", 1, "C4"], ["E5", 1], ["E5", 2, "G3"],
+          ["E5", 1, "C4"], ["E5", 1], ["E5", 2, "G3"],
+          ["E5", 1, "C4"], ["G5", 1], ["C5", 1.5, "E4"], ["D5", 0.5], ["E5", 4, "C4"],
+          ["F5", 1, "F3"], ["F5", 1], ["F5", 1.5, "A3"], ["F5", 0.5],
+          ["F5", 1, "C4"], ["E5", 1], ["E5", 1, "G3"], ["E5", 1],
+          ["E5", 1, "D3"], ["D5", 1], ["D5", 1, "G3"], ["E5", 1], ["D5", 2, "B3"], ["G5", 2, "G3"],
+          ["E5", 1, "C4"], ["E5", 1], ["E5", 2, "G3"],
+          ["E5", 1, "C4"], ["E5", 1], ["E5", 2, "G3"],
+          ["E5", 1, "C4"], ["G5", 1], ["C5", 1.5, "E4"], ["D5", 0.5], ["E5", 4, "C4"],
+          ["F5", 1, "F3"], ["F5", 1], ["F5", 1.5, "A3"], ["F5", 0.5],
+          ["F5", 1, "C4"], ["E5", 1], ["E5", 1, "G3"], ["E5", 1],
+          ["G5", 1, "G3"], ["G5", 1], ["F5", 1, "B3"], ["D5", 1], ["C5", 4, "C4"]
+        ]
+      },
+      {
+        title: "⭐ Silent Night (Cozy Piano)",
+        tempoMs: 360,
+        notes: [
+          ["G4", 1.5, "C3"], ["A4", 0.5], ["G4", 1, "E3"], ["E4", 3, "G3"],
+          ["G4", 1.5, "C3"], ["A4", 0.5], ["G4", 1, "E3"], ["E4", 3, "G3"],
+          ["D5", 2, "G3"], ["D5", 1], ["B4", 3, "D4"],
+          ["C5", 2, "C3"], ["C5", 1], ["G4", 3, "E3"],
+          ["A4", 2, "F3"], ["A4", 1], ["C5", 1.5, "A3"], ["B4", 0.5], ["A4", 1],
+          ["G4", 1.5, "C3"], ["A4", 0.5], ["G4", 1, "E3"], ["E4", 3, "G3"],
+          ["D5", 2, "G3"], ["D5", 1], ["F5", 1.5, "B3"], ["D5", 0.5], ["B4", 1],
+          ["C5", 3, "C4"], ["E5", 3, "G3"],
+          ["C5", 1.5, "C3"], ["G4", 0.5], ["E4", 1, "G3"], ["G4", 1.5, "G3"], ["F4", 0.5], ["D4", 1, "B3"], ["C4", 4, "C3"]
+        ]
+      },
+      {
+        title: "🎁 We Wish You a Merry Christmas",
+        tempoMs: 280,
+        notes: [
+          ["G4", 1, "C3"], ["C5", 1, "E3"], ["C5", 0.5], ["D5", 0.5], ["C5", 0.5], ["B4", 0.5],
+          ["A4", 1, "F3"], ["A4", 1], ["A4", 1, "A3"],
+          ["D5", 1, "D3"], ["D5", 0.5], ["E5", 0.5], ["D5", 0.5], ["C5", 0.5],
+          ["B4", 1, "G3"], ["G4", 1], ["G4", 1, "B3"],
+          ["E5", 1, "E3"], ["E5", 0.5], ["F5", 0.5], ["E5", 0.5], ["D5", 0.5],
+          ["C5", 1, "A3"], ["A4", 1], ["G4", 0.5], ["G4", 0.5],
+          ["A4", 1, "F3"], ["D5", 1, "G3"], ["B4", 1, "B3"], ["C5", 3, "C4"]
+        ]
+      }
+    ];
+
+    let bgmPlaying = false;
+    let bgmTrackIdx = 0;
+    let bgmStepIdx = 0;
+    let bgmTimeout = null;
+    let bgmVolume = 0.45;
+
+    function playWarmBellNote(freq, durSec, vol) {
+      const ctx = getAudioCtx();
+      if (!ctx || !freq) return;
+      const now = ctx.currentTime;
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(1450, now);
+
+      const osc1 = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc1.type = "sine";
+      osc2.type = "triangle";
+      osc1.frequency.setValueAtTime(freq, now);
+      osc2.frequency.setValueAtTime(freq * 2, now);
+
+      const g2 = ctx.createGain();
+      g2.gain.setValueAtTime(0.18, now);
+
+      const peak = Math.max(0.001, vol * 0.14);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(peak, now + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.35, durSec * 1.35));
+
+      osc1.connect(filter);
+      osc2.connect(g2);
+      g2.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      const stopAt = now + Math.max(0.4, durSec * 1.45);
+      osc1.stop(stopAt);
+      osc2.stop(stopAt);
+    }
+
+    function scheduleBgmStep() {
+      if (!bgmPlaying) return;
+      const track = BGM_TRACKS[bgmTrackIdx];
+      const [mel, beats, bass] = track.notes[bgmStepIdx];
+      const durMs = beats * track.tempoMs;
+      const durSec = durMs / 1000;
+
+      if (mel && NOTE_FREQ[mel]) playWarmBellNote(NOTE_FREQ[mel], durSec, bgmVolume);
+      if (bass && NOTE_FREQ[bass]) playWarmBellNote(NOTE_FREQ[bass], durSec * 1.6, bgmVolume * 0.55);
+
+      bgmStepIdx++;
+      if (bgmStepIdx >= track.notes.length) {
+        bgmStepIdx = 0;
+        bgmTrackIdx = (bgmTrackIdx + 1) % BGM_TRACKS.length;
+        updateBgmUI();
+      }
+      bgmTimeout = setTimeout(scheduleBgmStep, durMs);
+    }
+
+    function updateBgmUI() {
+      const track = BGM_TRACKS[bgmTrackIdx];
+      const topBtn = document.getElementById("btnBgmToggle");
+      const cardBtn = document.getElementById("btnBgmPlayCard");
+      const pill = document.getElementById("bgmNowPlayingPill");
+      const nameEl = document.getElementById("bgmTrackName");
+
+      topBtn.classList.toggle("playing", bgmPlaying);
+      topBtn.textContent = bgmPlaying ? "🎵 BGM 재생중" : "🎵 캐럴 BGM";
+      cardBtn.textContent = bgmPlaying ? "⏸ BGM 일시정지" : "▶ 자체 캐럴 BGM 재생";
+      nameEl.textContent = track.title;
+      pill.textContent = bgmPlaying ? `🎶 재생 중: ${track.title}` : "🎵 대기 중 (상단 🎵 버튼 또는 B키)";
+    }
+
+    function toggleBgm() {
+      bgmPlaying = !bgmPlaying;
+      if (bgmTimeout) { clearTimeout(bgmTimeout); bgmTimeout = null; }
+      updateBgmUI();
+      if (bgmPlaying) scheduleBgmStep();
+    }
+
+    function nextBgmTrack() {
+      bgmTrackIdx = (bgmTrackIdx + 1) % BGM_TRACKS.length;
+      bgmStepIdx = 0;
+      if (bgmTimeout) { clearTimeout(bgmTimeout); bgmTimeout = null; }
+      bgmPlaying = true;
+      updateBgmUI();
+      scheduleBgmStep();
+    }
+
+    document.getElementById("btnBgmToggle").addEventListener("click", toggleBgm);
+    document.getElementById("btnBgmPlayCard").addEventListener("click", toggleBgm);
+    document.getElementById("btnBgmNext").addEventListener("click", nextBgmTrack);
+    document.getElementById("btnBgmNextCard").addEventListener("click", nextBgmTrack);
+    document.getElementById("bgmVolumeSlider").addEventListener("input", e => {
+      bgmVolume = Number(e.target.value) / 100;
+    });
 
     /* ======================================================================
        WARM BOKEH SPARKLES & CONFETTI
@@ -1373,218 +1515,6 @@
     requestAnimationFrame(animateVisuals);
 
     /* ======================================================================
-       PEERJS WEBRTC PHONE REMOTE (TV HOST SIDE + PHONE REMOTE SIDE)
-    ====================================================================== */
-    let hostPeer = null;
-    let hostRoomId = sessionStorage.getItem("wb_party_room_id") || ("wbparty-" + Math.floor(1000 + Math.random() * 9000));
-    sessionStorage.setItem("wb_party_room_id", hostRoomId);
-    const remoteConns = [];
-
-    function getRemoteShareUrl() {
-      const base = window.location.href.split("?")[0].split("#")[0];
-      return `${base}?remote=${encodeURIComponent(hostRoomId)}`;
-    }
-
-    function broadcastStateToRemotes() {
-      if (remoteConns.length === 0) return;
-      const payload = {
-        activeTab: state.activeTab,
-        activeBoardgame: state.activeBoardgame,
-        scoreMode: state.scoreMode,
-        couples: state.couples,
-        scores: state.scores
-      };
-      remoteConns.forEach(c => {
-        if (c.open) {
-          try { c.send({ type: "STATE", payload }); } catch (e) {}
-        }
-      });
-    }
-
-    function initHostRemotePeer() {
-      const statusEl = document.getElementById("remoteHostStatus");
-      const url = getRemoteShareUrl();
-      document.getElementById("remoteUrlText").textContent = url;
-      document.getElementById("remoteQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(url)}`;
-
-      if (window.location.protocol === "file:") {
-        statusEl.className = "pill pill-red";
-        statusEl.textContent = "⚠️ GitHub Pages 웹주소(https://bin6675.github.io/christmas-home-party/)에서 열어야 폰 연결이 됩니다!";
-        return;
-      }
-
-      if (hostPeer && !hostPeer.destroyed) return;
-      if (typeof Peer === "undefined") {
-        statusEl.className = "pill pill-red";
-        statusEl.textContent = "⚠️ 인터넷 연결을 확인하세요 (PeerJS 로딩 실패)";
-        return;
-      }
-
-      statusEl.className = "pill pill-gold";
-      statusEl.textContent = "🟡 리모컨 서버 연결 중...";
-
-      hostPeer = new Peer(hostRoomId, {
-        config: { iceServers: [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:stun1.l.google.com:19302" }] }
-      });
-
-      hostPeer.on("open", () => {
-        statusEl.className = "pill pill-green";
-        statusEl.textContent = `🟢 연결 대기 완료! 폰 카메라로 QR을 찍어주세요`;
-      });
-
-      hostPeer.on("connection", conn => {
-        remoteConns.push(conn);
-        conn.on("open", () => {
-          statusEl.className = "pill pill-green";
-          statusEl.textContent = `🟢 폰 리모컨 연결됨! (${remoteConns.filter(c => c.open).length}대 접속 중)`;
-          const topBtn = document.getElementById("btnPhoneRemote");
-          topBtn.classList.add("connected");
-          topBtn.textContent = "📱 리모컨 연결됨";
-          SFX.reveal();
-          broadcastStateToRemotes();
-        });
-        conn.on("data", data => handleRemoteCommand(data));
-        conn.on("close", () => {
-          const alive = remoteConns.filter(c => c.open).length;
-          if (alive === 0) {
-            const topBtn = document.getElementById("btnPhoneRemote");
-            topBtn.classList.remove("connected");
-            topBtn.textContent = "📱 폰 리모컨";
-            statusEl.className = "pill pill-gold";
-            statusEl.textContent = "🟡 폰 연결 해제됨 (QR 다시 스캔 가능)";
-          }
-        });
-      });
-
-      hostPeer.on("error", err => {
-        statusEl.className = "pill pill-red";
-        statusEl.textContent = `⚠️ 연결 오류 (${err.type}) — 잠시 후 다시 시도하거나 새로고침하세요`;
-      });
-    }
-
-    function handleRemoteCommand(msg) {
-      if (!msg || !msg.cmd) return;
-      const { cmd, arg } = msg;
-      if (cmd === "SYNC_REQ") { broadcastStateToRemotes(); return; }
-      if (cmd === "TAB") { closeAllOverlays(); switchTab(arg); SFX.tick(); }
-      else if (cmd === "BG") {
-        closeAllOverlays();
-        switchTab("tab2");
-        state.activeBoardgame = arg;
-        saveState(); renderBoardgameStage(); SFX.tick();
-      }
-      else if (cmd === "ZOOM_IMG") {
-        const lb = document.getElementById("imgLightbox");
-        if (lb.classList.contains("open")) { lb.classList.remove("open"); }
-        else {
-          switchTab("tab2");
-          const g = BOARDGAME_RULES[state.activeBoardgame || "telestrations"];
-          openLightbox(g.img, g.name);
-        }
-        SFX.tick();
-      }
-      else if (cmd === "SHUFFLE") { switchTab("tab2"); shuffleTeams(arg); }
-      else if (cmd === "APPLY_TEAMS") { document.getElementById("btnApplyTeamsToScore").click(); }
-      else if (cmd === "SCORE_MODE") { switchTab("tab3"); state.scoreMode = arg; saveState(); renderScoreboard(); SFX.tick(); }
-      else if (cmd === "SCORE_ADD") {
-        switchTab("tab3");
-        addScoreByIndex(arg.idx, arg.delta);
-      }
-      else if (cmd === "WINNER") { document.getElementById("btnAnnounceWinner").click(); }
-      else if (cmd === "FANFARE") { SFX.fanfare(); launchConfetti(110); }
-      else if (cmd === "TIMER_OPEN") {
-        document.getElementById("bigTimerTitle").textContent = `🎲 보드게임 ${arg}초 타이머!`;
-        resetBigTimer(Number(arg) || 60);
-        document.getElementById("bigTimerOverlay").classList.add("open");
-        toggleBigTimer();
-      }
-      else if (cmd === "TIMER_TOGGLE") { toggleBigTimer(); }
-      else if (cmd === "TIMER_RESET") { resetBigTimer(); }
-      else if (cmd === "CLOSE_OVERLAYS") { closeAllOverlays(); }
-      else if (cmd === "TL_STEP") {
-        switchTab("tab1");
-        state.activeTimelineIndex = Math.max(0, Math.min(TIMELINE_ITEMS.length - 1, state.activeTimelineIndex + arg));
-        saveState(); renderTab1(); SFX.tick();
-      }
-    }
-
-    function closeAllOverlays() {
-      timerRunning = false;
-      document.querySelectorAll(".modal-backdrop.open, .big-timer-overlay.open, .winner-overlay.open").forEach(el => el.classList.remove("open"));
-    }
-
-    // Phone Remote Client Logic
-    let remoteConn = null;
-    function sendRemoteCmd(cmd, arg) {
-      if (remoteConn && remoteConn.open) {
-        remoteConn.send({ cmd, arg });
-        if (navigator.vibrate) navigator.vibrate(18);
-      }
-    }
-
-    function renderRemoteScorePanel(payload) {
-      const box = document.getElementById("rmScoreContainer");
-      const mode = payload.scoreMode;
-      let list = [];
-      if (mode === "couples") {
-        list = payload.couples.map((c, idx) => ({ idx, name: c.name, score: payload.scores.couples[idx] || 0 }));
-      } else if (mode === "teams3v3") {
-        list = [0, 1].map(idx => ({ idx, name: payload.scores.teams3v3Names[idx], score: payload.scores.teams3v3[idx] || 0 }));
-      } else {
-        const all = payload.couples.flatMap(c => c.members);
-        list = all.map((p, idx) => ({ idx, name: p, score: payload.scores.solo[idx] || 0 }));
-      }
-
-      box.innerHTML = list.map(e => `
-        <div class="rm-score-row">
-          <div style="min-width:0; flex:1;">
-            <div style="font-weight:800; font-size:14.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(e.name)}</div>
-            <div style="font-family:var(--font-display); font-size:22px; color:var(--santa-red-dark);">${e.score}점</div>
-          </div>
-          <div style="display:flex; gap:5px;">
-            <button class="btn btn-ghost btn-xs" onclick="sendRemoteCmd('SCORE_ADD',{idx:${e.idx},delta:-1})">-1</button>
-            <button class="btn btn-green btn-xs" onclick="sendRemoteCmd('SCORE_ADD',{idx:${e.idx},delta:1})">+1</button>
-            <button class="btn btn-gold btn-xs" onclick="sendRemoteCmd('SCORE_ADD',{idx:${e.idx},delta:2})">+2</button>
-            <button class="btn btn-primary btn-xs" onclick="sendRemoteCmd('SCORE_ADD',{idx:${e.idx},delta:3})">+3</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function startPhoneRemoteMode() {
-      document.getElementById("tvApp").style.display = "none";
-      document.getElementById("remoteApp").style.display = "block";
-      const badge = document.getElementById("rmStatusBadge");
-
-      const waitPeer = setInterval(() => {
-        if (typeof Peer === "undefined") return;
-        clearInterval(waitPeer);
-        const peer = new Peer({
-          config: { iceServers: [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:stun1.l.google.com:19302" }] }
-        });
-        peer.on("open", () => {
-          remoteConn = peer.connect(REMOTE_TARGET_ID, { reliable: true });
-          remoteConn.on("open", () => {
-            badge.className = "pill pill-green";
-            badge.textContent = "🟢 TV 연결 성공! 지금 바로 조작하세요!";
-            remoteConn.send({ cmd: "SYNC_REQ" });
-          });
-          remoteConn.on("data", msg => {
-            if (msg?.type === "STATE" && msg.payload) renderRemoteScorePanel(msg.payload);
-          });
-          remoteConn.on("close", () => {
-            badge.className = "pill pill-red";
-            badge.textContent = "🔴 TV 연결 끊김 (새로고침해서 재연결)";
-          });
-        });
-        peer.on("error", err => {
-          badge.className = "pill pill-red";
-          badge.textContent = `⚠️ 연결 실패 (${err.type}) — TV에서 QR을 다시 열어주세요`;
-        });
-      }, 150);
-    }
-
-    /* ======================================================================
        NAVIGATION & TOP CONTROLS
     ====================================================================== */
     function switchTab(tabId) {
@@ -1598,18 +1528,6 @@
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
     document.querySelectorAll(".modal-backdrop").forEach(b => b.addEventListener("click", e => { if (e.target === b) b.classList.remove("open"); }));
-
-    document.getElementById("btnPhoneRemote").addEventListener("click", () => {
-      openModal("remoteModal");
-      initHostRemotePeer();
-    });
-    document.getElementById("btnCopyRemoteUrl").addEventListener("click", () => {
-      navigator.clipboard?.writeText(getRemoteShareUrl()).then(() => {
-        const b = document.getElementById("btnCopyRemoteUrl");
-        b.textContent = "✅ 링크 복사 완료!";
-        setTimeout(() => { b.textContent = "📋 링크 복사"; }, 1800);
-      }).catch(() => {});
-    });
 
     document.getElementById("btnSnow").addEventListener("click", () => {
       state.snowOn = !state.snowOn;
@@ -1675,7 +1593,7 @@
     ====================================================================== */
     const TIMELINE_ITEMS = [
       { time: "18:00 ~ 18:30", title: "🥂 웰컴 드링크 & 인사", desc: "일 소뇨 디 나탈레 트리 와인(화이트) 건배 · 가벼운 근황 토크 · 선물 한 곳에 모으기", jumpTab: null },
-      { time: "18:30 ~ 19:30", title: "🍽️ 저녁 식사 & 와인 페어링", desc: "몬테스 알파 레드 와인 · 배달 메인 & 핑거푸드 · 식사하며 보드게임 팀 정하기!", jumpTab: "tab2", jumpLabel: "팀 나누기 →" },
+      { time: "18:30 ~ 19:30", title: "🍽️ 저녁 식사 & 벽난로 캐럴", desc: "몬테스 알파 레드 와인 · 배달 메인 & 핑거푸드 · 아래 크리스마스 플레이리스트 틀고 식사!", jumpTab: null },
       { time: "19:30 ~ 20:30", title: "🎲 보드게임 빅매치 (팀전!)", desc: "텔레스트레이션 → 코드네임 픽처스(커플 해체 3:3!) → 달무티(계급전) / 라이어 게임", jumpTab: "tab2", jumpLabel: "규칙서 →" },
       { time: "20:30 ~ 21:10", title: "🎁 1만 원 랜덤 선물 교환식", desc: "1만 원 이하 포장 선물 교환 타임! (보너스: 개봉 후 10초 홈쇼핑 영업 멘트)", jumpTab: null },
       { time: "21:10 ~ END", title: "🎂 케이크 커팅 & 위스키 타임", desc: "단체 사진 촬영 · 글렌드로낙 12년 셰리 싱글몰트(니트·온더락·하이볼) 자유 술자리", jumpTab: null }
@@ -2229,14 +2147,18 @@
        KEYBOARD SHORTCUTS
     ====================================================================== */
     document.addEventListener("keydown", e => {
-      if (REMOTE_TARGET_ID) return;
       const tag = document.activeElement?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
-      if (e.key === "Escape") { closeAllOverlays(); return; }
+      if (e.key === "Escape") {
+        timerRunning = false;
+        document.querySelectorAll(".modal-backdrop.open, .big-timer-overlay.open, .winner-overlay.open").forEach(el => el.classList.remove("open"));
+        return;
+      }
       if (["0", "1", "2", "3"].includes(e.key)) switchTab("tab" + e.key);
       else if (e.key.toLowerCase() === "f") toggleFullscreen();
       else if (e.key.toLowerCase() === "m") toggleSound();
+      else if (e.key.toLowerCase() === "b") toggleBgm();
       else if (e.code === "Space" && document.getElementById("bigTimerOverlay").classList.contains("open")) {
         e.preventDefault();
         toggleBigTimer();
@@ -2250,6 +2172,7 @@
       document.getElementById("btnSnow").classList.toggle("active", state.snowOn);
       document.getElementById("btnSound").classList.toggle("active", state.soundOn);
       document.getElementById("btnSound").textContent = state.soundOn ? "🔊 효과음" : "🔇 음소거";
+      updateBgmUI();
       renderTab1();
       renderBoardgameStage();
       renderTeamDisplay();
@@ -2259,11 +2182,7 @@
       switchTab(state.activeTab || "tab0");
     }
 
-    if (REMOTE_TARGET_ID) {
-      startPhoneRemoteMode();
-    } else {
-      renderAll();
-    }
+    renderAll();
   </script>
 </body>
 </html>
