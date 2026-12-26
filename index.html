@@ -915,6 +915,193 @@
     }
     .countdown-splash.show { display: flex; }
 
+    /* ======================================================================
+       FULLSCREEN 2:2:2 COUPLE DICE MARBLE BOARD OVERLAY (7x5 = 20 TILES!)
+    ====================================================================== */
+    .marble-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 306;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255, 212, 82, 0.22), transparent 36%),
+        radial-gradient(circle at 85% 90%, rgba(201, 36, 45, 0.22), transparent 38%),
+        linear-gradient(155deg, #21100b 0%, #3a1e15 55%, #25130d 100%);
+      display: none;
+      flex-direction: column;
+      padding: 16px 22px 18px;
+      gap: 10px;
+    }
+    .marble-overlay.open { display: flex; }
+    .marble-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .marble-board {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+      gap: 8px;
+      min-height: 0;
+    }
+    .m-tile {
+      background: var(--cream);
+      border: 2.5px solid #e4caa0;
+      border-radius: 15px;
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      overflow: hidden;
+    }
+    .m-tile:hover { border-color: var(--santa-red); }
+    .m-tile.active-tile {
+      border: 3px solid var(--santa-red);
+      background: #fff1c9;
+      box-shadow: 0 0 0 2px var(--butter-gold), 0 8px 20px rgba(0, 0, 0, 0.35);
+      transform: scale(1.03);
+      z-index: 4;
+    }
+    .m-tile.cat-start { background: linear-gradient(145deg, #ffe596, #ffd152); border-color: var(--santa-red); }
+    .m-tile.cat-dice { background: #fde9ea; border-color: #e47a80; }
+    .m-tile.cat-couple { background: #e8f7ee; border-color: #6bc28e; }
+    .m-tile.cat-wild { background: #fff3d6; border-color: #e6b446; }
+    .m-tile-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--ink-cinnamon);
+    }
+    .m-tile-icon { font-size: clamp(19px, 1.8vw, 26px); line-height: 1; }
+    .m-tile-title {
+      font-family: var(--font-display);
+      font-size: clamp(12.5px, 1.05vw, 16px);
+      color: var(--ink-brown);
+      line-height: 1.18;
+      word-break: keep-all;
+    }
+    .m-pawns {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      min-height: 22px;
+      align-items: center;
+    }
+    .m-pawn {
+      font-size: 14px;
+      font-weight: 900;
+      padding: 1px 7px;
+      border-radius: 999px;
+      color: #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.35);
+      border: 1.5px solid #fff;
+    }
+    .m-pawn.c0 { background: #c9242d; }
+    .m-pawn.c1 { background: #d9820b; }
+    .m-pawn.c2 { background: #2c7a4b; }
+
+    /* Center Arena inside 7x5 Board */
+    .marble-center {
+      grid-column: 2 / 7;
+      grid-row: 2 / 5;
+      background: linear-gradient(160deg, #3c1e15 0%, #52291c 60%, #341911 100%);
+      border: 3px dashed var(--butter-gold);
+      border-radius: 22px;
+      padding: 16px 20px;
+      color: #fff9ec;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .m-turn-strip {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .m-turn-pill {
+      border: 2px solid rgba(255, 212, 82, 0.35);
+      background: rgba(255, 247, 230, 0.1);
+      color: #fae8cf;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .m-turn-pill.active {
+      background: var(--butter-gold);
+      color: var(--ink-brown);
+      border-color: #fff;
+      box-shadow: 0 4px 14px rgba(255, 212, 82, 0.4);
+    }
+    .m-mission-card {
+      background: var(--cream);
+      color: var(--ink-brown);
+      border: 3px solid var(--butter-gold);
+      border-radius: 18px;
+      padding: 14px 18px;
+      text-align: center;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .m-mission-title {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2vw, 31px);
+      color: var(--santa-red-dark);
+    }
+    .m-mission-desc {
+      font-size: clamp(14.5px, 1.2vw, 19px);
+      font-weight: 700;
+      color: var(--ink-brown);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+    .m-dice-pad {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .m-die-btn {
+      width: 46px;
+      height: 44px;
+      border-radius: 12px;
+      border: 2px solid #fff7e6;
+      background: linear-gradient(145deg, var(--santa-red-bright), var(--santa-red-dark));
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 21px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #631116;
+      transition: transform 0.12s ease;
+    }
+    .m-die-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .m-die-btn.double-die {
+      width: 40px;
+      height: 38px;
+      font-size: 16px;
+      background: linear-gradient(145deg, var(--butter-gold), var(--butter-gold-deep));
+      color: var(--ink-brown);
+      box-shadow: 0 3px 0 #a16207;
+    }
+
     @media (max-width: 1180px) {
       .welcome-grid, .grid-t1, .grid-bg, .rule-visual-hero, .score-bottom-grid, .snail-layout { grid-template-columns: 1fr; }
       .rule-steps, .rule-tips-grid, .rank-grid { grid-template-columns: 1fr; }
@@ -1121,7 +1308,7 @@
               <button class="bg-tab-btn active" data-game="telestrations">1경기 🎨 텔레스트레이션 (2:2:2)</button>
               <button class="bg-tab-btn" data-game="codenames">2경기 🕵️ 코드네임 (남녀 3:3)</button>
               <button class="bg-tab-btn" data-game="dalmuti">3경기 👑 달무티 (개인전)</button>
-              <button class="bg-tab-btn" data-game="liar">번외 🤥 라이어 게임</button>
+              <button class="bg-tab-btn" data-game="marble">번외 🎲 주사위 마블 (시간 남으면!)</button>
             </div>
 
             <div id="bgRuleStage"></div>
@@ -1361,6 +1548,24 @@
     <div class="snail-fs-commentary" id="snailFsCommentary">
       🐌 6마리 달팽이가 출발선에 섰습니다! [🏁 출발!!] 버튼을 눌러주세요!
     </div>
+  </div>
+
+  <!-- FULLSCREEN 2:2:2 COUPLE DICE MARBLE BOARD OVERLAY -->
+  <div class="marble-overlay" id="marbleOverlay">
+    <div class="marble-topbar">
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <div style="font-family:var(--font-display); font-size:clamp(22px, 2vw, 32px); color:var(--butter-gold); text-shadow:0 3px 0 #5b140d;">
+          🎲 원빈이네 2:2:2 커플 주사위 마블 (실제 주사위 컵 사용!)
+        </div>
+        <span class="pill pill-gold">이동: 주사위 1~2개 · 대결 칸: 컵 2개(5개씩)!</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-gold btn-sm" id="btnMarbleReset">↺ 마블판 초기화</button>
+        <button class="btn btn-ghost btn-sm" id="btnMarbleClose">✕ 닫기 (ESC)</button>
+      </div>
+    </div>
+
+    <div class="marble-board" id="marbleBoard"></div>
   </div>
 
   <!-- WINNER & PENALTY OVERLAY -->
@@ -1909,19 +2114,20 @@
         watchOut: "🔥 대농노 희망편: '광대 2장 혁명!'\n• 손패에 어릿광대(조커) 2장이 모두 있으면 '혁명!!' 선언 가능!\n• 평민~소농노 혁명 = 세금 면제! 대농노 혁명 = 계급 전체가 뒤집혀 꼴찌가 대왕 등극!!",
         hasDalmutiBoard: true
       },
-      liar: {
-        name: "번외 🤥 라이어 게임 (스마트폰 앱)",
-        img: "./img/bg_liar.jpg",
-        badges: ["번외 · 6인 심리전", "시간 남을 때 한 판!", "바보 모드 강추"],
-        tagline: "5명은 피자 🍕, 1명만 '???' 💦\n뻔뻔하게 연기해서 라이어를 찾아라!",
-        oneliner: "우리 6명 중 딱 1명(라이어)만 제시어를 모릅니다! 한 줄씩 애매하게 설명한 뒤 땀 흘리는 거짓말쟁이를 지목하세요!",
+      marble: {
+        name: "번외 🎲 원빈이네 커플 주사위 마블 (2:2:2 · 시간 남으면!)",
+        img: "./img/bg_marble.jpg",
+        badges: ["번외 · 2:2:2 커플전", "실제 주사위 컵 2개 활용!", "TV 마블판 내장"],
+        tagline: "그레이·블랙 주사위 컵 2개 + 주사위 10개 풀가동!\n흔들고, 까고, 미션하는 연말 커플 마블 🎲",
+        oneliner: "실제 주사위를 컵에 넣고 흔들어 나온 숫자만큼 TV 마블판에서 커플 말을 이동합니다! 특수 칸에서는 5개 주사위 컵 맞대결까지 터집니다!",
         steps: [
-          { num: "STEP 1", emoji: "📱", title: "폰 돌리며 제시어 확인!", body: "주제(음식·장소 등)를 고르고 6명이 몰래 화면 확인! 5명은 같은 단어, 1명만 '라이어(?)'가 뜹니다!" },
-          { num: "STEP 2", emoji: "💬", title: "한 줄씩 애매하게 설명!", body: "너무 쉬우면 라이어가 눈치채고, 너무 애매하면 시민인데 라이어로 몰립니다! 절묘한 수위 조절 필수!" },
-          { num: "STEP 3", emoji: "👉", title: "지목 & 라이어 역전 찬스!", body: "하나·둘·셋에 라이어 동시 지목! 들킨 라이어가 제시어를 맞히면 극적 역전승! 못 맞히면 시민 전원 승리!" }
+          { num: "STEP 1 · 실제 주사위", emoji: "🎲", title: "컵에 주사위 1개(또는 2개) 흔들기!", body: "내 커플 차례에 실제 주사위 컵을 딸각딸각 흔들어 오픈! 나온 숫자(1~6 또는 2~12)를 TV 마블판에서 클릭하면 말이 통통 이동합니다!" },
+          { num: "STEP 2 · 컵 2개 대결!", emoji: "🔥", title: "대결 칸 걸리면 주사위 5개씩 출격!", body: "'주사위 5개 컵 대결'이나 '하이/로우 베팅' 칸에 걸리면 그레이·블랙 컵 2개에 주사위를 잔뜩 넣고 바로 맞대결!" },
+          { num: "STEP 3 · 완주 & 점수!", emoji: "🏆", title: "한 바퀴 완주 +2점 · 미션 성공 +1~3점!", body: "START를 지날 때마다 커플 각자 +2점! 마블판 가운데 버튼으로 바로 6인 개인 누적 점수판에 점수를 더해줄 수 있어요!" }
         ],
-        teamTip: "💘 앱에 [바보 모드]가 있다면 강력 추천!\n• 바보 모드 = 1명만 살짝 다른 단어(예: '피자' vs '치킨')를 받아서 자기가 라이어인 줄도 모르고 당당하게 헛소리 😂",
-        watchOut: "👀 3커플 심리전 꿀잼 포인트!\n• 자기 애인이 평소와 다르게 눈 피하거나 말 더듬으면 100% 라이어!\n• 애인 감싸주다간 둘 다 의심받으니 냉정하게 배신하세요!"
+        teamTip: "💡 주사위 개수 쓰는 법 (초간단!)\n• 기본 이동: 주사위 1개 (빠르게 1바퀴 돌고 싶으면 2개 합!)\n• 3번/17번 칸 (컵 대결): 컵 2개에 주사위 5개씩 넣고 동시에 오픈!\n• 9번 칸 (하이/로우): 컵에 주사위 3개 넣고 11 이상 vs 10 이하 맞추기!",
+        watchOut: "📺 아래 [🎲 주사위 마블 게임판 열기] 버튼을 누르면 32인치 TV 전체화면에 20칸 커플 마블판이 딱 뜹니다! 시간이 남을 때 가볍게 1~2바퀴 돌기 최고!",
+        hasMarbleLaunch: true
       }
     };
 
@@ -1932,7 +2138,8 @@
     }
 
     function renderBoardgameStage() {
-      const key = state.activeBoardgame || "telestrations";
+      let key = state.activeBoardgame || "telestrations";
+      if (!BOARDGAME_RULES[key]) key = "marble";
       const g = BOARDGAME_RULES[key];
       document.querySelectorAll("#bgRuleTabs .bg-tab-btn").forEach(b => b.classList.toggle("active", b.dataset.game === key));
 
@@ -2008,9 +2215,20 @@
           </div>
         </div>
         ${dalmutiHtml}
+        ${g.hasMarbleLaunch ? `
+          <div style="margin-top:14px; text-align:center;">
+            <button class="btn btn-primary" id="btnLaunchMarble" style="font-size:19px; padding:14px 36px; width:100%;">
+              🎲 2:2:2 커플 주사위 마블 게임판 열기 (TV 전체화면!) →
+            </button>
+          </div>
+        ` : ""}
       `;
 
       document.getElementById("btnZoomRuleImg").addEventListener("click", () => { openLightbox(g.img, g.name); SFX.tick(); });
+      document.getElementById("btnLaunchMarble")?.addEventListener("click", () => {
+        openMarbleGame();
+        SFX.fanfare();
+      });
 
       document.querySelectorAll(".dalmuti-sel").forEach(sel => {
         sel.addEventListener("change", e => {
@@ -2681,6 +2899,235 @@
     });
 
     /* ======================================================================
+       INTERACTIVE 2:2:2 COUPLE DICE MARBLE GAME ENGINE (20 TILES · REAL DICE!)
+    ====================================================================== */
+    const MARBLE_TILES = [
+      { id: 0, col: 1, row: 1, icon: "🏁", title: "START 출발!", cat: "cat-start", dice: "주사위 1~2개", desc: "출발 및 완주 칸! 여기를 통과하거나 도착할 때마다 해당 커플 각자 +2점 보너스 & 짠! 🥂" },
+      { id: 1, col: 2, row: 1, icon: "🥂", title: "웰컴 건배!", cat: "cat-couple", dice: "컵 내려놓고 짠", desc: "모두 함께 '원빈이네 연말파티 짠!' 외치고 시원하게 한 모금! (무사 통과 🍀)" },
+      { id: 2, col: 3, row: 1, icon: "💘", title: "5초 칭찬 폭격", cat: "cat-couple", dice: "타이머 5초", desc: "애인 눈을 바라보며 5초 안에 진심 어린 칭찬 3가지 외치기! 성공 시 커플 각자 +1점!" },
+      { id: 3, col: 4, row: 1, icon: "🎲", title: "주사위 5개 컵 대결", cat: "cat-dice", dice: "컵 2개 × 5개!", desc: "상대 커플 1팀 지목! 그레이·블랙 컵에 주사위 5개씩 넣고 동시에 흔들어 오픈 → 합계 높은 커플 +2점! 진 커플 한 모금!" },
+      { id: 4, col: 5, row: 1, icon: "🍌", title: "뒤로 2칸 후퇴!", cat: "cat-wild", dice: "이동 -2칸", moveDelta: -2, desc: "앗! 소파 옆 감자칩을 밟고 미끄러졌다!! 아래 버튼으로 뒤로 2칸 후퇴 😂" },
+      { id: 5, col: 6, row: 1, icon: "👀", title: "커플 텔레파시", cat: "cat-couple", dice: "동시 외치기", desc: "다른 커플이 낸 'A vs B' (예: 짜장 vs 짬뽕, 바다 vs 산)를 하나·둘·셋에 동시 외치기! 통하면 +1점, 틀리면 러브샷 🥂" },
+      { id: 6, col: 7, row: 1, icon: "🏝️", title: "소파 무인도", cat: "cat-wild", dice: "다음 턴 짝수 탈출", desc: "소파가 너무 따뜻해서 잠들었다 💤 다음 차례에 주사위 1개 굴려 짝수 나오면 탈출! 홀수면 한 모금 마시고 탈출!" },
+      { id: 7, col: 7, row: 2, icon: "🔥", title: "10초 눈싸움", cat: "cat-couple", dice: "대표 1명 대결", desc: "상대 커플 대표 1명과 10초 눈싸움! 먼저 눈 깜빡이거나 웃은 사람 커플이 한 모금! 이긴 커플 +1점!" },
+      { id: 8, col: 7, row: 3, icon: "🎁", title: "황금 주사위 찬스", cat: "cat-wild", dice: "주사위 1개!", desc: "보너스 찬스! 주사위 1개 굴려 짝수면 앞으로 +3칸 전진, 홀수면 커플 각자 +1점 획득!" },
+      { id: 9, col: 7, row: 4, icon: "🙈", title: "하이/로우 베팅", cat: "cat-dice", dice: "컵 1개 × 3개!", desc: "컵에 주사위 3개 넣고 흔든 뒤, 뚜껑 열기 전에 '11 이상(하이) vs 10 이하(로우)' 선언! 맞히면 +2점, 틀리면 러브샷!" },
+      { id: 10, col: 7, row: 5, icon: "🍻", title: "다 같이 짠!", cat: "cat-start", dice: "자유 휴게소", desc: "전원 휴식 & 건배 타임! 지금까지 오늘 제일 웃겼던 순간 한 마디씩 나누고 시원하게 한 모금!" },
+      { id: 11, col: 6, row: 5, icon: "🤫", title: "3초 애인 TMI", cat: "cat-couple", dice: "즉석 퀴즈", desc: "상대 커플이 묻는 애인 TMI 1개 맞히기! (예: 애인 신발 사이즈 / 최애 야식) 맞히면 +1점, 틀리면 한 잔!" },
+      { id: 12, col: 5, row: 5, icon: "🎰", title: "트리플 잭팟 도전", cat: "cat-dice", dice: "컵 1개 × 5개!", desc: "주사위 5개를 한 번에 흔들어 오픈! 똑같은 눈이 3개 이상 나오면 대박 잭팟 +3점!! 못 나오면 한 모금!" },
+      { id: 13, col: 4, row: 5, icon: "🚀", title: "와인 부스터 +3칸", cat: "cat-wild", dice: "이동 +3칸!", moveDelta: 3, desc: "와인 텐션 폭발!! 아래 버튼을 눌러 앞으로 3칸 폭풍 전진!! 🚀" },
+      { id: 14, col: 3, row: 5, icon: "📸", title: "베스트 커플 포즈", cat: "cat-couple", dice: "3초 유지!", desc: "다 같이 보는 앞에서 세상에서 제일 귀엽거나 웃긴 커플 포즈 3초 유지! 박수 받으면 +1점!" },
+      { id: 15, col: 2, row: 5, icon: "⚔️", title: "선두 커플 저격!", cat: "cat-wild", dice: "1등 견제!", desc: "현재 가장 앞서 있는 커플을 뒤로 2칸 끌어내릴 수 있습니다! (본인이 1등이면 안전하게 +1점 🍀)" },
+      { id: 16, col: 1, row: 5, icon: "🎩", title: "극존칭 타임", cat: "cat-couple", dice: "다음 차례까지", desc: "다음 내 차례가 돌아올 때까지 애인에게 깍듯이 존댓말 쓰기! ('자기님 물 좀 주시겠습니까?') 반말하면 한 모금 😂" },
+      { id: 17, col: 1, row: 4, icon: "👑", title: "1·6 많이 뽑기!", cat: "cat-dice", dice: "컵 2개 × 5개!", desc: "상대 커플 지목! 주사위 5개씩 동시에 흔들어 '1' 또는 '6' 눈이 더 많이 나온 커플이 +2점! (동점이면 둘 다 +1점)" },
+      { id: 18, col: 1, row: 3, icon: "🔄", title: "자리 체인지!", cat: "cat-wild", dice: "대역전 찬스!", desc: "원하는 다른 커플 1팀과 현재 말 위치를 맞바꿀 수 있습니다! (안 바꿔도 OK, 꼴찌라면 대역전 기회 🔥)" },
+      { id: 19, col: 1, row: 2, icon: "🎯", title: "마지막 관문!", cat: "cat-dice", dice: "주사위 1개!", desc: "결승 코앞! 주사위 1개 굴려 짝수면 즉시 START 완주(+2점) 처리! 홀수면 한 모금 마시고 다음 턴 대기!" }
+    ];
+
+    let marblePos = [0, 0, 0];
+    let marbleLaps = [0, 0, 0];
+    let marbleTurn = 0; // 0, 1, 2 (3 couples)
+    let marbleMoving = false;
+    let marbleLastMsg = "실제 주사위 컵을 흔들고 나온 눈(1~6 또는 2~12)을 눌러 출발하세요! 🎲";
+
+    function openMarbleGame() {
+      renderMarbleBoard();
+      document.getElementById("marbleOverlay").classList.add("open");
+    }
+
+    function renderMarbleBoard() {
+      const board = document.getElementById("marbleBoard");
+      const currentPos = marblePos[marbleTurn];
+      const activeTile = MARBLE_TILES[currentPos];
+      const curCouple = state.couples[marbleTurn];
+      const pawnIcons = ["❤️", "💛", "💚"];
+
+      const tilesHtml = MARBLE_TILES.map(t => {
+        const pawnsHere = [0, 1, 2].filter(ci => marblePos[ci] === t.id);
+        return `
+          <div class="m-tile ${t.cat} ${t.id === currentPos ? "active-tile" : ""}" style="grid-column:${t.col}; grid-row:${t.row};" data-tid="${t.id}">
+            <div class="m-tile-head">
+              <span>#${t.id}</span>
+              <span class="m-tile-icon">${t.icon}</span>
+            </div>
+            <div class="m-tile-title">${t.title}</div>
+            <div class="m-pawns">
+              ${pawnsHere.map(ci => `<span class="m-pawn c${ci}">${pawnIcons[ci]} ${escapeHtml(state.couples[ci].name.slice(0, 3))}</span>`).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      let specialActionHtml = "";
+      if (activeTile.moveDelta) {
+        specialActionHtml = `<button class="btn btn-primary btn-sm" id="btnMarbleApplyDelta" style="margin-top:4px;">⚡ 칸 효과 바로 적용 (${activeTile.moveDelta > 0 ? "+" + activeTile.moveDelta : activeTile.moveDelta}칸 이동!)</button>`;
+      } else if (activeTile.id === 15) {
+        specialActionHtml = `<button class="btn btn-primary btn-sm" id="btnMarbleSnipeLeader" style="margin-top:4px;">⚔️ 선두 커플 뒤로 2칸 끌어내리기!</button>`;
+      } else if (activeTile.id === 18) {
+        const others = [0, 1, 2].filter(ci => ci !== marbleTurn);
+        specialActionHtml = `<div style="display:flex; gap:8px; margin-top:4px; flex-wrap:wrap; justify-content:center;">` +
+          others.map(oi => `<button class="btn btn-gold btn-xs m-swap-btn" data-oi="${oi}">🔄 ${escapeHtml(state.couples[oi].name)}(#${marblePos[oi]}번 칸)와 자리 체인지!</button>`).join("") +
+          `</div>`;
+      }
+
+      const centerHtml = `
+        <div class="marble-center">
+          <div class="m-turn-strip">
+            ${state.couples.map((c, ci) => `
+              <button class="m-turn-pill ${ci === marbleTurn ? "active" : ""}" data-ci="${ci}">
+                ${pawnIcons[ci]} ${escapeHtml(c.name)} (${marbleLaps[ci]}바퀴)
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="m-mission-card">
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:center;">
+              <span class="pill pill-red">현재 차례: ${pawnIcons[marbleTurn]} ${escapeHtml(curCouple.name)}</span>
+              <span class="pill pill-gold">🎲 ${activeTile.dice}</span>
+              <span class="pill pill-green">#${activeTile.id}번 칸</span>
+            </div>
+            <div class="m-mission-title">${activeTile.icon} ${activeTile.title}</div>
+            <div class="m-mission-desc">${activeTile.desc}</div>
+            ${specialActionHtml}
+            <div style="font-size:12.5px; color:var(--ink-cinnamon); font-weight:800; margin-top:2px;">📢 ${escapeHtml(marbleLastMsg)}</div>
+          </div>
+
+          <div>
+            <div style="text-align:center; font-size:13px; color:#f4dec1; font-weight:800; margin-bottom:7px;">
+              👇 실제 주사위 컵에서 나온 숫자를 클릭하면 [${escapeHtml(curCouple.name)}] 말이 이동합니다!
+            </div>
+            <div class="m-dice-pad">
+              ${[1, 2, 3, 4, 5, 6].map(n => `<button class="m-die-btn" data-steps="${n}">${n}</button>`).join("")}
+              <span style="color:var(--butter-gold); font-weight:900; margin:0 3px;">|</span>
+              ${[7, 8, 9, 10, 11, 12].map(n => `<button class="m-die-btn double-die" data-steps="${n}">${n}</button>`).join("")}
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-green btn-xs m-award-btn" data-pts="1">🏆 ${escapeHtml(curCouple.name)} 각자 +1점</button>
+              <button class="btn btn-gold btn-xs m-award-btn" data-pts="2">🏆 각자 +2점</button>
+              <button class="btn btn-primary btn-xs m-award-btn" data-pts="3">🏆 각자 +3점</button>
+            </div>
+            <button class="btn btn-gold btn-sm" id="btnMarbleNextTurn">➡ 다음 커플 차례로</button>
+          </div>
+        </div>
+      `;
+
+      board.innerHTML = tilesHtml + centerHtml;
+
+      board.querySelectorAll(".m-turn-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (marbleMoving) return;
+          marbleTurn = Number(btn.dataset.ci);
+          marbleLastMsg = `${state.couples[marbleTurn].name} 차례입니다! 실제 주사위 컵을 흔들어주세요 🎲`;
+          renderMarbleBoard(); SFX.tick();
+        });
+      });
+
+      board.querySelectorAll(".m-die-btn").forEach(btn => {
+        btn.addEventListener("click", () => moveMarblePawn(Number(btn.dataset.steps)));
+      });
+
+      document.getElementById("btnMarbleApplyDelta")?.addEventListener("click", () => {
+        if (activeTile.moveDelta) moveMarblePawn(activeTile.moveDelta);
+      });
+
+      document.getElementById("btnMarbleSnipeLeader")?.addEventListener("click", () => {
+        const totals = [0, 1, 2].map(ci => marbleLaps[ci] * MARBLE_TILES.length + marblePos[ci]);
+        const maxT = Math.max(...totals);
+        const target = totals.findIndex((t, ci) => t === maxT && ci !== marbleTurn);
+        if (target < 0) {
+          awardGroupSolo([marbleTurn * 2, marbleTurn * 2 + 1], 1, `🍀 마블 선두 방어 · ${curCouple.name}`);
+          marbleLastMsg = `🍀 내가 이미 단독 1등! 안전하게 +1점 보너스!`;
+        } else {
+          marblePos[target] = (marblePos[target] - 2 + MARBLE_TILES.length) % MARBLE_TILES.length;
+          marbleLastMsg = `⚔️ [${state.couples[target].name}] 선두 저격 성공! 뒤로 2칸 후퇴!!`;
+          SFX.slip();
+        }
+        renderMarbleBoard();
+      });
+
+      board.querySelectorAll(".m-swap-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const oi = Number(btn.dataset.oi);
+          const tmp = marblePos[marbleTurn];
+          marblePos[marbleTurn] = marblePos[oi];
+          marblePos[oi] = tmp;
+          marbleLastMsg = `🔄 [${curCouple.name}] ↔ [${state.couples[oi].name}] 자리 체인지 완료!!`;
+          SFX.fanfare(); launchConfetti(55);
+          renderMarbleBoard();
+        });
+      });
+
+      board.querySelectorAll(".m-award-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const pts = Number(btn.dataset.pts);
+          awardGroupSolo([marbleTurn * 2, marbleTurn * 2 + 1], pts, `🎲 주사위 마블 · ${state.couples[marbleTurn].name}`);
+          marbleLastMsg = `🏆 ${state.couples[marbleTurn].name} 각자 +${pts}점 (6인 개인 점수판 반영 완료!)`;
+          renderMarbleBoard();
+          launchConfetti(50);
+        });
+      });
+
+      document.getElementById("btnMarbleNextTurn").addEventListener("click", () => {
+        if (marbleMoving) return;
+        marbleTurn = (marbleTurn + 1) % 3;
+        marbleLastMsg = `다음 차례: ${state.couples[marbleTurn].name}! 주사위 컵을 흔들어주세요 🎲`;
+        renderMarbleBoard(); SFX.tick();
+      });
+    }
+
+    function moveMarblePawn(steps) {
+      if (marbleMoving || steps === 0) return;
+      marbleMoving = true;
+      const dir = steps > 0 ? 1 : -1;
+      let rem = Math.abs(steps);
+      const ci = marbleTurn;
+      const cName = state.couples[ci].name;
+      let passedStart = false;
+
+      const stepIv = setInterval(() => {
+        const next = (marblePos[ci] + dir + MARBLE_TILES.length) % MARBLE_TILES.length;
+        if (dir > 0 && next === 0) {
+          marbleLaps[ci]++;
+          passedStart = true;
+        }
+        marblePos[ci] = next;
+        rem--;
+        SFX.tick();
+        renderMarbleBoard();
+
+        if (rem <= 0) {
+          clearInterval(stepIv);
+          marbleMoving = false;
+          const landed = MARBLE_TILES[marblePos[ci]];
+          if (passedStart) {
+            awardGroupSolo([ci * 2, ci * 2 + 1], 2, `🏁 마블 ${marbleLaps[ci]}바퀴 완주 · ${cName}`);
+            marbleLastMsg = `🎉 ${cName} ${marbleLaps[ci]}바퀴 완주!! 각자 +2점 자동 적립! → [${landed.title}] 도착!`;
+            launchConfetti(90);
+          } else {
+            marbleLastMsg = `🎲 ${cName}, ${steps > 0 ? steps + "칸 전진" : Math.abs(steps) + "칸 후퇴"} → [${landed.title}] 도착!`;
+            SFX.reveal();
+          }
+          renderMarbleBoard();
+        }
+      }, 175);
+    }
+
+    document.getElementById("btnMarbleClose").addEventListener("click", () => {
+      document.getElementById("marbleOverlay").classList.remove("open");
+    });
+    document.getElementById("btnMarbleReset").addEventListener("click", () => {
+      if (marbleMoving) return;
+      marblePos = [0, 0, 0];
+      marbleLaps = [0, 0, 0];
+      marbleTurn = 0;
+      marbleLastMsg = "마블판 초기화 완료! 실제 주사위 컵을 흔들어 1번 커플부터 출발하세요 🎲";
+      renderMarbleBoard(); SFX.tick();
+    });
+
+    /* ======================================================================
        KEYBOARD SHORTCUTS
     ====================================================================== */
     document.addEventListener("keydown", e => {
@@ -2689,7 +3136,7 @@
 
       if (e.key === "Escape") {
         timerRunning = false;
-        document.querySelectorAll(".modal-backdrop.open, .big-timer-overlay.open, .winner-overlay.open, .snail-fs-overlay.open").forEach(el => el.classList.remove("open"));
+        document.querySelectorAll(".modal-backdrop.open, .big-timer-overlay.open, .winner-overlay.open, .snail-fs-overlay.open, .marble-overlay.open").forEach(el => el.classList.remove("open"));
         return;
       }
       if (["0", "1", "2", "3", "4"].includes(e.key)) switchTab("tab" + e.key);
