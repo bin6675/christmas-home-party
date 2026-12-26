@@ -2,7 +2,8 @@
 
 > **3커플(6인) 연말 홈파티**용 16:9 TV 진행 웹앱 — 보드게임 3경기 + 6인 개인 누적 점수 + 🐌 달팽이 그랑프리 선물 픽!
 
-🔗 **TV에서 바로 열기 (GitHub Pages)**: https://bin6675.github.io/christmas-home-party/
+🔗 **TV에서 바로 열기 (GitHub Pages)**: https://bin6675.github.io/christmas-home-party/  
+📱 **진행자 핸드폰용 MC 대본 (모바일 큐시트)**: https://bin6675.github.io/christmas-home-party/mc.html
 
 <p align="center">
   <img src="./invitation.jpg" alt="원빈이네 연말파티 초대장" width="380" />

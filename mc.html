@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>📱 원빈이네 연말파티 MC 대본 (모바일용)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #180d09;
+      --bg-card: #27150f;
+      --bg-card-soft: #311b13;
+      --bg-quote: #3b2016;
+      --border: rgba(255, 212, 82, 0.22);
+      --gold: #ffd452;
+      --gold-soft: #ffe7a3;
+      --red: #e03c44;
+      --red-bg: rgba(224, 60, 68, 0.18);
+      --green: #48b878;
+      --green-bg: rgba(72, 184, 120, 0.16);
+      --cream: #fff6e6;
+      --muted: #ccb298;
+      --font-display: 'Jua', sans-serif;
+      --font-body: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      --base-size: 15.5px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--base-size);
+      line-height: 1.65;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 15% 0%, rgba(255, 212, 82, 0.12), transparent 36%),
+        radial-gradient(circle at 90% 12%, rgba(224, 60, 68, 0.12), transparent 34%),
+        var(--bg);
+      padding-bottom: 84px;
+    }
+
+    /* Sticky Mobile Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(24, 13, 9, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px 8px;
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-display);
+      font-size: 19px;
+      color: var(--gold);
+      letter-spacing: 0.2px;
+    }
+
+    .clock-pill {
+      font-size: 12.5px;
+      font-weight: 800;
+      background: rgba(255, 212, 82, 0.14);
+      color: var(--gold-soft);
+      border: 1px solid rgba(255, 212, 82, 0.3);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mini-btn {
+      background: var(--bg-card-soft);
+      color: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-btn:active { transform: scale(0.95); background: #4a2a1e; }
+
+    /* Horizontal Quick Jump Nav */
+    .jump-nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .jump-nav::-webkit-scrollbar { display: none; }
+
+    .jump-pill {
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: var(--muted);
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 212, 82, 0.16);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .jump-pill.active, .jump-pill:active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    /* Main Container */
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Section Card */
+    .cue-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 15px;
+      scroll-margin-top: 98px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+    }
+
+    .cue-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .time-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: #1f0e08;
+      background: var(--gold);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+    .time-tag.red { background: var(--red); color: #fff; }
+    .time-tag.green { background: var(--green); color: #0c2617; }
+
+    .cue-title {
+      font-family: var(--font-display);
+      font-size: 21px;
+      line-height: 1.25;
+      color: #fff8eb;
+      font-weight: 400;
+    }
+
+    /* TV Action Badge */
+    .tv-cue {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(72, 184, 120, 0.12);
+      border: 1px dashed rgba(72, 184, 120, 0.5);
+      color: #bff5d4;
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    /* Speech Script Bubble */
+    .say-box {
+      background: var(--bg-quote);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 14px 14px 0;
+      padding: 12px 13px;
+      margin-bottom: 10px;
+    }
+    .say-box.highlight {
+      border-left-color: var(--red);
+      background: linear-gradient(135deg, rgba(224, 60, 68, 0.16), rgba(59, 32, 22, 0.95));
+    }
+
+    .say-label {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .say-box.highlight .say-label { color: #ff8e94; }
+
+    .say-text {
+      color: #fffaf0;
+      font-weight: 600;
+      word-break: keep-all;
+    }
+    .say-text strong { color: var(--gold); font-weight: 900; }
+
+    /* Sub-notes / Tips */
+    .tip-box {
+      background: rgba(255, 212, 82, 0.08);
+      border: 1px solid rgba(255, 212, 82, 0.22);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      color: var(--gold-soft);
+      margin-top: 8px;
+      word-break: keep-all;
+    }
+
+    /* Interactive Checklist */
+    .chk-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--bg-card-soft);
+      border: 1px solid rgba(255, 212, 82, 0.14);
+      border-radius: 12px;
+      padding: 10px 11px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chk-item input {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--gold);
+      flex-shrink: 0;
+    }
+    .chk-item.done {
+      opacity: 0.48;
+      text-decoration: line-through;
+    }
+    .chk-item span { font-size: 14.5px; word-break: keep-all; }
+
+    /* Game Sub-block */
+    .game-block {
+      background: var(--bg-card-soft);
+      border: 1px solid rgba(255, 212, 82, 0.18);
+      border-radius: 15px;
+      padding: 13px;
+      margin-top: 12px;
+    }
+    .game-block-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      color: var(--gold);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .score-pill {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--red-bg);
+      color: #ff9ba0;
+      border: 1px solid rgba(224, 60, 68, 0.45);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Random Icebreaker Topic Picker */
+    .topic-card {
+      background: linear-gradient(135deg, #3c1f14, #2b150e);
+      border: 1.5px dashed var(--gold);
+      border-radius: 14px;
+      padding: 13px;
+      margin-top: 10px;
+      text-align: center;
+    }
+    .topic-display {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff9ec;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      word-break: keep-all;
+      margin-bottom: 10px;
+    }
+    .btn-gold-full {
+      width: 100%;
+      background: linear-gradient(135deg, #ffd452, #f1a928);
+      color: #2b120a;
+      border: none;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .btn-gold-full:active { transform: scale(0.98); }
+
+    /* Quick Score & Rule Summary Table */
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13.5px;
+    }
+    .mini-table th, .mini-table td {
+      border: 1px solid rgba(255, 212, 82, 0.18);
+      padding: 7px 8px;
+      text-align: left;
+    }
+    .mini-table th {
+      background: rgba(255, 212, 82, 0.12);
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    /* Bottom Floating Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(24, 13, 9, 0.95);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 9px 14px calc(9px + env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 60;
+    }
+    .bottom-bar a {
+      text-decoration: none;
+      color: var(--gold-soft);
+      font-size: 13px;
+      font-weight: 800;
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 10px;
+    }
+    .progress-txt {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY HEADER -->
+  <header class="topbar">
+    <div class="top-row">
+      <div class="brand">📱 원빈이네 MC 대본</div>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <span class="clock-pill" id="liveClock">--:--</span>
+        <div class="font-controls">
+          <button class="mini-btn" id="btnFontDown" aria-label="글씨 작게">가-</button>
+          <button class="mini-btn" id="btnFontUp" aria-label="글씨 크게">가+</button>
+        </div>
+      </div>
+    </div>
+    <nav class="jump-nav" id="jumpNav">
+      <a class="jump-pill active" href="#sec-prep">⚡ 지금 준비</a>
+      <a class="jump-pill" href="#sec-wait">🧊 6:00 넷이 대기</a>
+      <a class="jump-pill" href="#sec-open">🥂 6:30 오프닝</a>
+      <a class="jump-pill" href="#sec-dinner">🍽️ 7:00 식사</a>
+      <a class="jump-pill" href="#sec-games">🎲 8:00 보드게임</a>
+      <a class="jump-pill" href="#sec-snail">🐌 9:00 달팽이·선물</a>
+      <a class="jump-pill" href="#sec-whisky">🥃 9:40 위스키</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+
+    <!-- 0. 지금 바로 할 일 (사전 체크) -->
+    <section class="cue-card" id="sec-prep">
+      <div class="cue-head">
+        <div>
+          <span class="time-tag red">지금 ~ 18:00 · 손님 오기 전</span>
+          <h2 class="cue-title">⚡ 입장 전 필수 세팅 체크리스트</h2>
+        </div>
+      </div>
+      <div class="chk-list">
+        <label class="chk-item"><input type="checkbox" data-chk="c1" /><span>🍷 <b>트리 와인 2병(화이트·로제)</b> 냉장고 넣기 완료!</span></label>
+        <label class="chk-item"><input type="checkbox" data-chk="c2" /><span>🍷 <b>오후 6시쯤 몬테스 알파 레드</b> 코르크 열어두기 (7시 식사용 에어링)</span></label>
+        <label class="chk-item"><input type="checkbox" data-chk="c3" /><span>📺 노트북 ↔ TV HDMI 연결 & 소리 테스트 + <b>[0] 웰컴 초대장</b> 띄워두기</span></label>
+        <label class="chk-item"><input type="checkbox" data-chk="c4" /><span>👥 TV 상단 <b>[👥 참가자]</b>에서 오늘 오는 <b>6명 이름</b> 미리 입력해두기!</span></label>
+        <label class="chk-item"><input type="checkbox" data-chk="c5" /><span>🎵 <b>[1] 탭</b> 유튜브 벽난로 캐럴 플리 또는 <b>B키</b> 캐럴 BGM 켜두기</span></label>
+        <label class="chk-item"><input type="checkbox" data-chk="c6" /><span>🧊 얼음, 진저에일 제로, 핑거푸드(치즈·크래커·과일), 일회용품 테이블 세팅</span></label>
+        <label class="chk-item"><input type="checkbox" data-chk="c7" /><span>🎲 보드게임 3종(텔레스트레이션·코드네임·달무티) + 주사위 컵 2개 꺼내두기</span></label>
+      </div>
+    </section>
+
+    <!-- 1. 18:00 ~ 18:30 넷이서 대기 타임 -->
+    <section class="cue-card" id="sec-wait">
+      <div class="cue-head">
+        <div>
+          <span class="time-tag">18:00 ~ 18:30 · 2커플(4명) 대기</span>
+          <h2 class="cue-title">🧊 넷이서 어색함 0% 워밍업 타임</h2>
+        </div>
+      </div>
+
+      <div class="tv-cue">📺 TV: [0] 강아지 초대장 띄워두고 + 캐럴/벽난로 BGM 틀어두기</div>
+
+      <div class="say-box">
+        <div class="say-label">💬 첫 커플 입장 멘트</div>
+        <div class="say-text">
+          "어서 와요! 편하게 앉아요~ 한 커플이 <strong>6시 반쯤</strong> 도착 예정이라, 기다리는 동안 먼저 가볍게 입가심하고 있을까요? 핑거푸드랑 달달한 화이트 와인(또는 진저에일) 먼저 한 잔씩 따라줄게요!"
+        </div>
+      </div>
+
+      <div class="say-box">
+        <div class="say-label">💬 10분 순삭 치트키 (배달/안주 세팅 같이 하기)</div>
+        <div class="say-text">
+          "6시 반에 다 모이면 바로 먹을 수 있게, <strong>못 먹는 음식</strong> 있는지랑 메뉴 구성 먼저 같이 볼까요? 아, 그리고 준비해 온 1만 원 선물은 저쪽 테이블에 살포시 올려두면 돼요!"
+        </div>
+      </div>
+
+      <div class="say-box highlight">
+        <div class="say-label">💬 시간 남을 때 초간단 워밍업 2가지 (택 1)</div>
+        <div class="say-text">
+          ① <b>🎲 주사위 컵 3초 대결</b>: "심심한데 우리끼리 손 좀 풀어볼까? 컵에 주사위 5개씩 넣고 <strong>하나 둘 셋 동시에 열어서 합계 큰 팀 승리!</strong> 3판 2선승으로 진 팀이 이따 첫 잔 따라주기 콜?"<br><br>
+          ② <b>👑 달무티 4인 맛보기 1판</b>: "먼저 온 팀 특권으로 오늘 할 카드게임 룰 딱 1판만 미리 예습해볼까요? TV에 그림 규칙서 띄워줄게요!"
+        </div>
+      </div>
+
+      <!-- 랜덤 스몰토크 뽑기 -->
+      <div class="topic-card">
+        <div style="font-size:12px; font-weight:800; color:var(--gold); margin-bottom:4px;">🗣️ 대화 끊길 때 스몰토크 주제 뽑기</div>
+        <div class="topic-display" id="topicDisplay">아래 버튼을 눌러 대화 주제를 뽑아보세요!</div>
+        <button class="btn-gold-full" id="btnNextTopic">🎲 다른 대화 주제 뽑기</button>
+      </div>
+    </section>
+
+    <!-- 2. 18:30 ~ 19:00 완전체 오프닝 -->
+    <section class="cue-card" id="sec-open">
+      <div class="cue-head">
+        <div>
+          <span class="time-tag red">18:30 ~ 19:00 · 6인 완전체!</span>
+          <h2 class="cue-title">🥂 오프닝 건배 & 오늘 일정 10초 브리핑</h2>
+        </div>
+      </div>
+
+      <div class="tv-cue">📺 TV: [1] 타임테이블 탭으로 전환 · 트리 와인(화이트) 오픈!</div>
+
+      <div class="say-box highlight">
+        <div class="say-label">💬 오프닝 & 건배사 멘트</div>
+        <div class="say-text">
+          "드디어 6명 완전체 모였습니다!! 와주셔서 너무 감사하고, 편하게 즐기다 가세요~<br>
+          첫 잔은 크리스마스 분위기 나게 <strong>트리 모양 달달한 화이트 와인</strong>으로 시작할게요! 잔 다 채웠죠? <strong>올 한 해 다들 고생 많았고, 오늘 재밌게 놀아봅시다~ 짠!! 🥂</strong>"
+        </div>
+      </div>
+
+      <div class="say-box">
+        <div class="say-label">💬 오늘 파티 흐름 딱 10초 설명</div>
+        <div class="say-text">
+          "오늘 흐름 엄청 심플해요! <strong>① 배부르게 밥 먹고 → ② 보드게임 3경기해서 개인 점수 쌓고 → ③ 점수 순서대로 '달팽이 경주'로 선물 뽑기!</strong><br>
+          참고로 <strong>전체 꼴찌 2명은 '엉덩이로 본인 이름 쓰기'</strong> 벌칙 있으니까 다들 정신 바짝 차리세요 ㅋㅋ"
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 19:00 ~ 20:00 저녁 식사 -->
+    <section class="cue-card" id="sec-dinner">
+      <div class="cue-head">
+        <div>
+          <span class="time-tag">19:00 ~ 20:00 · 식사 & 와인</span>
+          <h2 class="cue-title">🍽️ 저녁 식사 & 몬테스 알파 레드 오픈</h2>
+        </div>
+      </div>
+
+      <div class="tv-cue">📺 TV: [1] 탭 하단 '벽난로 캐럴 재즈' 유튜브 플레이리스트 틀어두기</div>
+
+      <div class="say-box">
+        <div class="say-label">💬 식사 시작 멘트</div>
+        <div class="say-text">
+          "자 이제 배 채우고 게임하러 가야죠! 식사랑 같이 마시려고 <strong>몬테스 알파 레드 와인</strong> 미리 열어놨어요. 달달한 거 좋아하시는 분들은 <strong>트리 와인 로제</strong>도 있으니까 취향껏 드세요! 맛있게 먹읍시다~"
+        </div>
+      </div>
+
+      <div class="tip-box">
+        💡 <b>식사 마무리쯤 체크(19:50)</b>: 테이블 위에 음식 접시 한쪽으로 치우고, 물티슈 한 번씩 돌려서 보드게임 자리 확보하기!
+      </div>
+    </section>
+
+    <!-- 4. 20:00 ~ 21:00 보드게임 3경기 -->
+    <section class="cue-card" id="sec-games">
+      <div class="cue-head">
+        <div>
+          <span class="time-tag red">20:00 ~ 21:00 · 메인 하이라이트!</span>
+          <h2 class="cue-title">🎲 보드게임 3경기 진행 대본</h2>
+        </div>
+      </div>
+
+      <div class="tv-cue">📺 TV: [2] 보드게임 규칙서 ↔ [3] 6인 개인 누적 점수판 오가며 진행!</div>
+
+      <table class="mini-table">
+        <tr><th>경기</th><th>팀 구성</th><th>배점 (개인 누적)</th></tr>
+        <tr><td><b>1경기 텔레스트레이션</b></td><td>2:2:2 커플 나란히</td><td>생존 커플 각 <b>+2점</b> · 금손 1명 <b>+2점</b></td></tr>
+        <tr><td><b>2경기 코드네임 픽처스</b></td><td>3:3 남자팀 vs 여자팀</td><td>승리팀 3명 각 <b>+3점</b></td></tr>
+        <tr><td><b>3경기 달무티</b></td><td>6인 개인전</td><td>1등 <b>+5</b> / 2등 <b>+4</b> / 3등 <b>+3</b> / 4등 <b>+2</b> / 5등 <b>+1</b> / 6등 <b>0</b></td></tr>
+      </table>
+
+      <!-- 1경기 -->
+      <div class="game-block">
+        <div class="game-block-title">
+          <span>1경기 🎨 텔레스트레이션</span>
+          <span class="score-pill">2:2:2 · 생존 +2 · 금손 +2</span>
+        </div>
+        <div class="say-box">
+          <div class="say-label">💬 시작 멘트 (TV: [2] 탭 → 1경기)</div>
+          <div class="say-text">
+            "첫 게임은 그림 이어그리기 <strong>텔레스트레이션</strong>! 커플끼리 나란히 앉아주세요!<br>
+            규칙은 초간단: <strong>한 명은 앞사람 그림 보고 단어 맞추기, 바로 옆 애인은 그 단어 보고 그림 그리기!</strong> 한 바퀴 돌고 마지막에 원래 단어가 살아남은 커플은 각자 <strong>+2점!</strong><br>
+            그리고 다 끝나고 투표해서 <strong>'오늘 제일 잘 그린 금손 1명'한테 보너스 +2점</strong> 갑니다!"
+          </div>
+        </div>
+        <div class="tip-box">📺 끝나면 <b>[3] 점수판</b> → [커플 +2] 버튼 & 금손 1명 `+2` 클릭!</div>
+      </div>
+
+      <!-- 2경기 -->
+      <div class="game-block">
+        <div class="game-block-title">
+          <span>2경기 🕵️ 코드네임 픽처스</span>
+          <span class="score-pill">남자팀 vs 여자팀 3:3 · 승 +3</span>
+        </div>
+        <div class="say-box">
+          <div class="say-label">💬 시작 멘트 (TV: [2] 탭 → 2경기)</div>
+          <div class="say-text">
+            "두 번째는 <strong>남자팀 vs 여자팀 3대3</strong> 팀전 <strong>코드네임 픽처스</strong>!<br>
+            각 팀 팀장 1명이 암호판 보고 <strong>'단어 1개 + 숫자'</strong>로 힌트를 주면, 나머지 2명이 우리 팀 그림 카드를 찾는 게임이에요! (예: '바다, 2' → 바다 관련 그림 2장!)<br>
+            ⚠️ <strong>까만 암살자 그림</strong> 찍으면 그 자리에서 즉시 패배니까 조심하세요! 이긴 팀 3명 각자 <strong>+3점!</strong>"
+          </div>
+        </div>
+        <div class="tip-box">📺 끝나면 <b>[3] 점수판</b> → [남자팀 +3] 또는 [여자팀 +3] 원클릭!</div>
+      </div>
+
+      <!-- 3경기 -->
+      <div class="game-block">
+        <div class="game-block-title">
+          <span>3경기 👑 달무티</span>
+          <span class="score-pill">6인 개인전 · +5 ~ 0점</span>
+        </div>
+        <div class="say-box">
+          <div class="say-label">💬 시작 멘트 (TV: [2] 탭 → 3경기)</div>
+          <div class="say-text">
+            "마지막 3경기는 진짜 찐 개인전! 계급 카드게임 <strong>달무티</strong>입니다! (연애 잠시 휴전 ㅋㅋ)<br>
+            규칙 딱 2줄: <strong>① 숫자 작은 카드가 더 센 카드! (1이 최강, 12가 꼴찌) ② 앞사람이 낸 장수랑 똑같은 장수로 더 작은 숫자만 낼 수 있어요!</strong> 못 내면 패스!<br>
+            손패 먼저 다 털면 1등 대왕(+5점)부터 6등 대농노(0점)까지! 참고로 <strong>광대 2장 다 있으면 '혁명!!'</strong> 외쳐서 판 뒤집을 수 있어요!"
+          </div>
+        </div>
+        <div class="tip-box">📺 판 끝나면 <b>[2] 탭 달무티 화면 아래 [계급판]</b>에서 1~6등 이름 선택 → <b>[🏆 개인 점수판에 더하기!]</b> 클릭! (시간 보고 2~3판 진행!)</div>
+      </div>
+    </section>
+
+    <!-- 5. 21:00 ~ 21:40 벌칙 & 달팽이 경주 & 선물 픽 -->
+    <section class="cue-card" id="sec-snail">
+      <div class="cue-head">
+        <div>
+          <span class="time-tag red">21:00 ~ 21:40 · 클라이맥스!</span>
+          <h2 class="cue-title">🍑 벌칙 & 🐌 달팽이 경주 선물 뽑기</h2>
+        </div>
+      </div>
+
+      <div class="tv-cue">📺 TV: [3] 점수판 최종 순위 확인 → [4] 달팽이 경주 탭 이동!</div>
+
+      <div class="say-box">
+        <div class="say-label">💬 1단계: 최종 순위 발표 & 꼴찌 2명 벌칙!</div>
+        <div class="say-text">
+          "자!! 3경기 모든 점수가 합산됐습니다! TV 화면 보시죠!!<br>
+          오늘의 종합 1등은 <strong>[1등 이름]님 축하합니다!! 👏</strong><br>
+          그리고 아쉽게도… <strong>5등 [이름], 6등 [이름]님!</strong> 우리 약속했던 <strong>'엉덩이로 본인 이름 쓰기'</strong> 깔끔하게 보고 선물 뽑기 갑시다! 다들 폰 카메라 켜세요 ㅋㅋ 📸"
+        </div>
+      </div>
+
+      <div class="say-box highlight">
+        <div class="say-label">💬 2단계: 달팽이 스카우트 (TV: [4] 탭)</div>
+        <div class="say-text">
+          "자 이제 대망의 <strong>1만 원 선물 뽑기!</strong> 단순 뽑기 아니고 <strong>달팽이 그랑프리</strong>로 갑니다!<br>
+          보드게임 <strong>1등부터 6등 순서대로</strong> TV에 있는 달팽이 6마리 힌트를 보고 <strong>내 달팽이 1마리씩</strong> 먼저 고르세요! (힌트 잘 읽어보세요, 함정 있음 ㅋㅋ)<br>
+          달팽이가 <strong>결승선 들어오는 순서대로</strong> 테이블 위 선물을 직접 고를 수 있습니다!"
+        </div>
+      </div>
+
+      <div class="say-box">
+        <div class="say-label">💬 3단계: 전체화면 경주 중계 & 선물 오픈!</div>
+        <div class="say-text">
+          "다 골랐죠?! 자 <strong>[🏁 전체화면 경기장 입장]</strong> → <strong>3, 2, 1 출발!!</strong><br>
+          *(약 27초간 역전극 중계하며 소리 지르기! 📣)*<br>
+          오오!! <strong>1등 [이름]님 축하해요!</strong> 테이블 위 선물 중에 마음에 드는 거 하나 골라주시고, 골랐으면 <strong>바로 개봉해서 누가 사온 건지 + 짧은 소감</strong> 들어볼게요! (자기 애인 선물 뽑으면 다시 고르기 or 뽀뽀 미션? 😏)"
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 21:40 ~ 위스키 타임 -->
+    <section class="cue-card" id="sec-whisky">
+      <div class="cue-head">
+        <div>
+          <span class="time-tag green">21:40 ~ END · 자유 술자리</span>
+          <h2 class="cue-title">🥃 글렌드로낙 12년 위스키 타임</h2>
+        </div>
+      </div>
+
+      <div class="tv-cue">📺 TV: [1] 탭 잔잔한 재즈/벽난로 플레이리스트로 분위기 전환</div>
+
+      <div class="say-box">
+        <div class="say-label">💬 위스키 오픈 멘트</div>
+        <div class="say-text">
+          "이제 공식 순서는 다 끝났고, 편하게 한잔하면서 수다 떨어요!<br>
+          오늘 마지막 히든 카드로 <strong>글렌드로낙 12년 셰리 싱글몰트 위스키</strong> 준비했어요! 달달한 셰리 향이라 그냥(니트/온더락) 마셔도 진짜 맛있고, <strong>진저에일 제로 + 레몬</strong> 넣어서 하이볼로 타 먹으면 대박이니까 원하시는 스타일 말씀해주세요! 🥃"
+        </div>
+      </div>
+
+      <div class="tip-box">
+        🥃 <b>셰리 진저 하이볼 황금비율</b>: 컵에 얼음 가득 → 글렌드로낙 12년 30ml(소주잔 반 잔~⅔잔) → 진저에일 제로 가득 → 레몬 즙 살짝 → 한 번만 톡 젓기! (초콜릿·치즈랑 찰떡!)
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM BAR -->
+  <div class="bottom-bar">
+    <span class="progress-txt" id="chkProgress">체크: 0 / 7 완료</span>
+    <div style="display:flex; gap:6px;">
+      <a href="./index.html">📺 TV 웹앱 열기</a>
+      <button class="mini-btn" id="btnResetChk">체크 초기화</button>
+    </div>
+  </div>
+
+  <script>
+    // Live Clock
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      document.getElementById("liveClock").textContent = `${hh}:${mm}`;
+    }
+    updateClock();
+    setInterval(updateClock, 10000);
+
+    // Font Size Control
+    let baseSize = Number(localStorage.getItem("mc_font_size") || 15.5);
+    function applyFont() {
+      document.documentElement.style.setProperty("--base-size", baseSize + "px");
+      localStorage.setItem("mc_font_size", String(baseSize));
+    }
+    applyFont();
+    document.getElementById("btnFontUp").addEventListener("click", () => {
+      baseSize = Math.min(20, +(baseSize + 1).toFixed(1));
+      applyFont();
+    });
+    document.getElementById("btnFontDown").addEventListener("click", () => {
+      baseSize = Math.max(13, +(baseSize - 1).toFixed(1));
+      applyFont();
+    });
+
+    // Checklist Persistence
+    const CHK_KEY = "wonbin_mc_checks_v1";
+    let savedChecks = {};
+    try { savedChecks = JSON.parse(localStorage.getItem(CHK_KEY) || "{}"); } catch {}
+
+    const checkboxes = document.querySelectorAll('input[data-chk]');
+    function refreshCheckUI() {
+      let done = 0;
+      checkboxes.forEach(cb => {
+        const k = cb.dataset.chk;
+        cb.checked = !!savedChecks[k];
+        cb.closest(".chk-item").classList.toggle("done", cb.checked);
+        if (cb.checked) done++;
+      });
+      document.getElementById("chkProgress").textContent = `준비 체크: ${done} / ${checkboxes.length} 완료`;
+    }
+    checkboxes.forEach(cb => {
+      cb.addEventListener("change", () => {
+        savedChecks[cb.dataset.chk] = cb.checked;
+        localStorage.setItem(CHK_KEY, JSON.stringify(savedChecks));
+        refreshCheckUI();
+      });
+    });
+    document.getElementById("btnResetChk").addEventListener("click", () => {
+      savedChecks = {};
+      localStorage.removeItem(CHK_KEY);
+      refreshCheckUI();
+    });
+    refreshCheckUI();
+
+    // Icebreaker Topics
+    const TOPICS = [
+      "🎁 오늘 준비해 온 1만 원 선물, 스포 금지로 '형용사 딱 1단어' 힌트 주기!",
+      "💸 올해(2026년) 산 것 중 제일 돈 안 아까웠던 소비 vs 제일 후회한 소비?",
+      "💘 두 분 처음 어떻게 만나셨어요? 첫인상이랑 지금 제일 달라진 점은?",
+      "🎄 이번 크리스마스/연말에 제일 기억에 남는 순간 하나씩!",
+      "✈️ 2027년 새해에 커플끼리 꼭 가보고 싶은 여행지나 버킷리스트는?",
+      "🎲 평소에 보드게임 좋아하세요? 두 분 중 승부욕 더 센 사람은 누구?",
+      "🍻 주량이나 제일 좋아하는 술/안주 조합은 뭐예요?",
+      "🎬 최근에 제일 재밌게 본 넷플릭스/유튜브/영화 추천 하나씩!"
+    ];
+    let topicIdx = 0;
+    const topicEl = document.getElementById("topicDisplay");
+    topicEl.textContent = TOPICS[0];
+    document.getElementById("btnNextTopic").addEventListener("click", () => {
+      topicIdx = (topicIdx + 1) % TOPICS.length;
+      topicEl.textContent = TOPICS[topicIdx];
+    });
+
+    // Active Pill Highlight on Scroll
+    const pills = document.querySelectorAll(".jump-pill");
+    const sections = document.querySelectorAll(".cue-card");
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          pills.forEach(p => p.classList.toggle("active", p.getAttribute("href") === "#" + entry.target.id));
+        }
+      });
+    }, { rootMargin: "-25% 0px -65% 0px" });
+    sections.forEach(s => observer.observe(s));
+  </script>
+</body>
+</html>
