@@ -1033,7 +1033,7 @@
               <strong style="color:var(--santa-red-dark); display:block; margin-bottom:4px;">🏆 최종 우승 & 벌칙 규칙</strong>
               • <b>1~3경기 개인 누적 점수</b>로 1등~6등 확정!<br>
               • <b>👑 상위권 혜택</b>: 1등부터 <b>달팽이 경주 선수 우선 스카우트</b> + <b>1등 전용 '선물 스틸(맞교환) 1회 보험권'</b>!<br>
-              • <b>🍑 꼴찌 2명 벌칙</b>: 나란히 서서 <b>엉덩이로 애인(본인) 이름 쓰기!</b> 🤣
+              • <b>🍑 꼴찌 2명 벌칙</b>: 나란히 서서 <b>엉덩이로 본인 이름 쓰기!</b> 🤣
             </div>
           </div>
         </div>
@@ -1087,7 +1087,7 @@
               </div>
               <div class="bg-scoring-card">
                 <strong>🎁 보상 & 🍑 꼴찌 벌칙</strong>
-                <span>• 1등~6등 순으로 <b>달팽이 우선 선택</b> + 1등 <b>스틸 보험권 1회</b><br>• 꼴찌 2명: <b>엉덩이로 이름 쓰기!</b></span>
+                <span>• 1등~6등 순으로 <b>달팽이 우선 선택</b> + 1등 <b>스틸 보험권 1회</b><br>• 꼴찌 2명: <b>엉덩이로 본인 이름 쓰기!</b></span>
               </div>
             </div>
           </div>
@@ -2180,7 +2180,7 @@
       const bottomTwo = ranked.slice(-2);
       document.getElementById("winnerNamesText").textContent = winners.map(w => w.name).join(" & ");
       document.getElementById("winnerScoreText").textContent = `종합 1등 (${topScore}점) · 달팽이 1순위 선택권 + 선물 스틸 보험 1회! 👑`;
-      document.getElementById("penaltyBannerText").textContent = `🍑 꼴찌 2명 벌칙 당첨: [ ${bottomTwo.map(b => b.name).join(" & ")} ] — 엉덩이로 애인(본인) 이름 쓰기!! 🤣`;
+      document.getElementById("penaltyBannerText").textContent = `🍑 꼴찌 2명 벌칙 당첨: [ ${bottomTwo.map(b => b.name).join(" & ")} ] — 엉덩이로 본인 이름 쓰기!! 🤣`;
       document.getElementById("winnerOverlay").classList.add("open");
       SFX.fanfare(); launchConfetti(150);
     });
