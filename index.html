@@ -124,8 +124,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 18px 22px 12px;
+      gap: 10px;
+      padding: 18px 20px 12px;
       background: rgba(34, 17, 12, 0.88);
       backdrop-filter: blur(12px);
       border-bottom: 2px dashed rgba(255, 212, 82, 0.35);
@@ -148,7 +148,7 @@
     }
     .brand-title {
       font-family: var(--font-display);
-      font-size: clamp(19px, 1.5vw, 25px);
+      font-size: clamp(18px, 1.45vw, 24px);
       color: var(--butter-gold);
       text-shadow: 0 2px 0 #5b140d, 0 4px 10px rgba(0, 0, 0, 0.5);
       line-height: 1.08;
@@ -158,7 +158,7 @@
     .nav-tabs {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background: rgba(255, 247, 230, 0.1);
       padding: 5px;
       border-radius: 999px;
@@ -170,14 +170,14 @@
       border: none;
       background: transparent;
       color: #f9e8ce;
-      padding: 8px 16px;
+      padding: 7px 13px;
       border-radius: 999px;
-      font-size: clamp(13.5px, 1vw, 16px);
+      font-size: clamp(13px, 0.95vw, 15px);
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       transition: all 0.2s ease;
       font-family: inherit;
     }
@@ -189,26 +189,26 @@
     }
     .kbd-badge {
       font-size: 10.5px;
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 6px;
       background: rgba(37, 19, 14, 0.45);
       color: var(--butter-gold);
       font-weight: 800;
     }
 
-    .top-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .icon-btn {
       border: 1.5px solid rgba(255, 212, 82, 0.35);
       background: rgba(255, 247, 230, 0.1);
       color: #fff6e6;
-      padding: 7px 11px;
+      padding: 6px 10px;
       border-radius: 11px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       transition: all 0.16s ease;
       font-family: inherit;
     }
@@ -390,64 +390,36 @@
       display: flex; flex-direction: column; align-items: center; text-align: center;
       gap: 16px; padding: 12px 10px;
     }
-    .hero-badge-top {
-      font-family: var(--font-display);
-      font-size: clamp(20px, 1.9vw, 28px);
-      color: #fff7e6;
-      text-shadow: 0 3px 0 #5b140d;
-    }
+    .hero-badge-top { font-family: var(--font-display); font-size: clamp(20px, 1.9vw, 28px); color: #fff7e6; text-shadow: 0 3px 0 #5b140d; }
     .hero-big-title {
-      font-family: var(--font-display);
-      font-size: clamp(44px, 5.2vw, 80px);
-      line-height: 1.05;
-      color: var(--butter-gold);
-      background: linear-gradient(145deg, var(--santa-red-bright), var(--santa-red-dark));
-      padding: 16px 38px;
-      border-radius: 36px;
-      border: 4px solid #fff7e6;
-      box-shadow: 0 10px 0 #631116, 0 22px 45px rgba(0, 0, 0, 0.5);
-      text-shadow: 0 4px 0 #6b1a0c;
+      font-family: var(--font-display); font-size: clamp(44px, 5.2vw, 80px); line-height: 1.05;
+      color: var(--butter-gold); background: linear-gradient(145deg, var(--santa-red-bright), var(--santa-red-dark));
+      padding: 16px 38px; border-radius: 36px; border: 4px solid #fff7e6;
+      box-shadow: 0 10px 0 #631116, 0 22px 45px rgba(0, 0, 0, 0.5); text-shadow: 0 4px 0 #6b1a0c;
     }
     .hero-date-pill {
-      background: var(--cream);
-      color: var(--ink-brown);
-      font-family: var(--font-display);
-      font-size: clamp(20px, 2vw, 32px);
-      padding: 11px 32px;
-      border-radius: 999px;
-      border: 3px dashed var(--santa-red);
-      box-shadow: var(--shadow-sticker);
+      background: var(--cream); color: var(--ink-brown); font-family: var(--font-display);
+      font-size: clamp(20px, 2vw, 32px); padding: 11px 32px; border-radius: 999px;
+      border: 3px dashed var(--santa-red); box-shadow: var(--shadow-sticker);
     }
     .hero-info-box {
-      background: rgba(255, 247, 230, 0.96);
-      border: 2.5px dashed var(--dash-amber);
-      border-radius: 24px;
-      padding: 16px 24px;
-      max-width: 720px;
-      width: 100%;
-      box-shadow: var(--shadow-card);
+      background: rgba(255, 247, 230, 0.96); border: 2.5px dashed var(--dash-amber);
+      border-radius: 24px; padding: 16px 24px; max-width: 720px; width: 100%; box-shadow: var(--shadow-card);
     }
     .hero-info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-top: 11px; }
-    .hero-mini-tile {
-      background: #f8e8c8; border-radius: 14px; padding: 10px;
-      border: 1.5px solid rgba(115, 64, 47, 0.18);
-    }
+    .hero-mini-tile { background: #f8e8c8; border-radius: 14px; padding: 10px; border: 1.5px solid rgba(115, 64, 47, 0.18); }
     .hero-mini-tile strong { display: block; font-size: 14px; color: var(--santa-red-dark); margin-bottom: 3px; }
     .hero-mini-tile span { font-size: 12.5px; color: var(--ink-brown); font-weight: 700; }
 
     /* ======================================================================
-       TAB 1: TIMETABLE, DRINKS & DINNER CHRISTMAS PLAYLIST LOUNGE
+       TAB 1: TIMETABLE, DRINKS & DINNER PLAYLIST
     ====================================================================== */
     .grid-t1 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: start; }
     .clock-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 14px;
-      background: linear-gradient(135deg, #3e2118, #582e20);
-      color: #fff7e6;
-      border: 2px dashed rgba(255, 212, 82, 0.55);
-      border-radius: var(--radius-md);
-      padding: 12px 18px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
+      background: linear-gradient(135deg, #3e2118, #582e20); color: #fff7e6;
+      border: 2px dashed rgba(255, 212, 82, 0.55); border-radius: var(--radius-md);
+      padding: 12px 18px; margin-bottom: 14px; flex-wrap: wrap;
     }
     .live-clock { font-size: clamp(20px, 1.9vw, 30px); font-weight: 900; color: #fff; }
     .party-elapsed { display: flex; align-items: center; gap: 10px; }
@@ -461,8 +433,7 @@
     }
     .timeline-item:hover { border-color: var(--butter-gold-deep); transform: translateX(2px); }
     .timeline-item.active {
-      background: linear-gradient(135deg, #fff1cf, #ffe6df);
-      border: 2.5px dashed var(--santa-red);
+      background: linear-gradient(135deg, #fff1cf, #ffe6df); border: 2.5px dashed var(--santa-red);
       box-shadow: 0 8px 20px rgba(201, 36, 45, 0.16);
     }
     .timeline-item.done { opacity: 0.62; background: #f5ead4; }
@@ -472,100 +443,50 @@
       padding: 7px 10px; border-radius: 10px; text-align: center;
     }
     .timeline-item.done .tl-time { background: #9c7967; }
-    .tl-title {
-      font-size: clamp(16px, 1.25vw, 20px); font-weight: 900; color: var(--ink-brown);
-      margin-bottom: 3px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-    }
+    .tl-title { font-size: clamp(16px, 1.25vw, 20px); font-weight: 900; color: var(--ink-brown); margin-bottom: 3px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .tl-desc { font-size: clamp(13px, 0.95vw, 15px); color: var(--ink-cinnamon); line-height: 1.4; font-weight: 600; }
 
     .drink-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
     .drink-card {
       display: grid; grid-template-columns: 50px 1fr auto; gap: 12px; align-items: center;
-      padding: 11px 13px; border-radius: var(--radius-md);
-      background: #fffdf7; border: 2px solid #ecd9b5; transition: all 0.2s ease;
+      padding: 11px 13px; border-radius: var(--radius-md); background: #fffdf7; border: 2px solid #ecd9b5;
     }
     .drink-card.opened { border-color: var(--holly-green); background: #ecf9f0; }
-    .drink-icon {
-      width: 50px; height: 50px; border-radius: 14px;
-      display: grid; place-items: center; font-size: 25px;
-      border: 2px dashed rgba(115, 64, 47, 0.22);
-    }
+    .drink-icon { width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center; font-size: 25px; border: 2px dashed rgba(115, 64, 47, 0.22); }
     .drink-name { font-size: clamp(14.5px, 1.1vw, 17px); font-weight: 900; color: var(--ink-brown); margin-bottom: 2px; }
     .drink-meta { font-size: 12.5px; color: var(--ink-cinnamon); font-weight: 600; margin-bottom: 5px; }
 
-    /* Christmas Playlist & BGM Lounge */
     .bgm-lounge-card {
-      margin-top: 18px;
-      background: linear-gradient(145deg, #3c1e15, #572b1d);
-      color: #fff9ec;
-      border: 3px dashed var(--butter-gold);
-      border-radius: 22px;
-      padding: 18px 22px;
-      box-shadow: var(--shadow-card);
+      margin-top: 18px; background: linear-gradient(145deg, #3c1e15, #572b1d); color: #fff9ec;
+      border: 3px dashed var(--butter-gold); border-radius: 22px; padding: 18px 22px; box-shadow: var(--shadow-card);
     }
     .bgm-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      background: rgba(255, 247, 230, 0.1);
-      border: 1.5px solid rgba(255, 212, 82, 0.35);
-      border-radius: 15px;
-      padding: 12px 16px;
-      margin: 12px 0 14px;
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      background: rgba(255, 247, 230, 0.1); border: 1.5px solid rgba(255, 212, 82, 0.35);
+      border-radius: 15px; padding: 12px 16px; margin: 12px 0 14px; flex-wrap: wrap;
     }
-    .playlist-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
+    .playlist-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
     .playlist-link-card {
-      background: var(--cream);
-      color: var(--ink-brown);
-      border: 2px solid #fffdf8;
-      border-radius: 15px;
-      padding: 13px 14px;
-      text-decoration: none;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 6px;
-      transition: all 0.18s ease;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      background: var(--cream); color: var(--ink-brown); border: 2px solid #fffdf8; border-radius: 15px;
+      padding: 13px 14px; text-decoration: none; display: flex; flex-direction: column;
+      justify-content: space-between; gap: 6px; transition: all 0.18s ease; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
     }
-    .playlist-link-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--butter-gold);
-      background: #fff2cf;
-    }
-    .playlist-link-card strong {
-      font-family: var(--font-display);
-      font-size: 17px;
-      color: var(--santa-red-dark);
-      line-height: 1.25;
-    }
-    .playlist-link-card span {
-      font-size: 12.5px;
-      color: var(--ink-cinnamon);
-      font-weight: 700;
-      line-height: 1.4;
-    }
+    .playlist-link-card:hover { transform: translateY(-3px); border-color: var(--butter-gold); background: #fff2cf; }
+    .playlist-link-card strong { font-family: var(--font-display); font-size: 17px; color: var(--santa-red-dark); line-height: 1.25; }
+    .playlist-link-card span { font-size: 12.5px; color: var(--ink-cinnamon); font-weight: 700; line-height: 1.4; }
 
     /* ======================================================================
-       TAB 2: VISUAL ILLUSTRATED BOARDGAME RULES & TEAM SHUFFLER
+       TAB 2: BOARDGAME RULES
     ====================================================================== */
     .grid-bg { display: grid; grid-template-columns: 1.65fr 0.78fr; gap: 20px; align-items: start; }
     .bg-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .bg-tab-btn {
       border: 2px solid #e4caa0; background: #f7e9cc; color: var(--ink-brown);
-      padding: 9px 16px; border-radius: 14px; font-family: var(--font-display);
-      font-size: 18px; cursor: pointer; transition: all 0.16s ease;
+      padding: 9px 16px; border-radius: 14px; font-family: var(--font-display); font-size: 18px; cursor: pointer;
     }
     .bg-tab-btn.active {
       background: linear-gradient(135deg, var(--santa-red-bright), var(--santa-red-dark));
-      color: #fff; border-color: var(--santa-red-dark);
-      box-shadow: 0 4px 12px rgba(151, 21, 29, 0.3);
+      color: #fff; border-color: var(--santa-red-dark); box-shadow: 0 4px 12px rgba(151, 21, 29, 0.3);
     }
 
     .rule-visual-hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: stretch; margin-bottom: 14px; }
@@ -578,8 +499,7 @@
     .rule-illus-frame:hover img { transform: scale(1.02); }
     .illus-zoom-tag {
       position: absolute; bottom: 12px; right: 12px; background: rgba(37, 19, 14, 0.8);
-      color: var(--butter-gold); font-size: 12px; font-weight: 800; padding: 4px 10px;
-      border-radius: 999px; pointer-events: none;
+      color: var(--butter-gold); font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; pointer-events: none;
     }
 
     .rule-summary-card {
@@ -612,61 +532,227 @@
     .rank-slot.peon { border-color: var(--santa-red); background: #fdebed; }
     .rank-title { font-family: var(--font-display); font-size: 14px; color: var(--santa-red-dark); margin-bottom: 4px; }
     .gift-select {
-      width: 100%; background: #f9eed9; border: 1.5px solid #e0c597;
-      color: var(--ink-brown); padding: 6px 8px; border-radius: 8px;
-      font-size: 12.5px; font-weight: 700; font-family: inherit;
+      width: 100%; background: #f9eed9; border: 1.5px solid #e0c597; color: var(--ink-brown);
+      padding: 6px 8px; border-radius: 8px; font-size: 12.5px; font-weight: 700; font-family: inherit;
     }
 
     .team-display-box { display: grid; gap: 10px; margin: 12px 0; }
-    .team-roster-card { border-radius: 16px; padding: 14px 16px; border: 2.5px dashed; }
+    .team-roster-card { border-radius: 16px; padding: 13px 15px; border: 2.5px dashed; }
     .team-roster-card.red { background: #fde9ea; border-color: var(--santa-red); }
     .team-roster-card.green { background: #e8f7ee; border-color: var(--holly-green); }
     .team-roster-card.gold { background: #fff3cf; border-color: var(--butter-gold-deep); }
-    .team-roster-title { font-family: var(--font-display); font-size: 19px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-    .member-chips { display: flex; gap: 8px; flex-wrap: wrap; }
-    .member-chip { background: #fffdf7; border: 1.5px solid rgba(62, 25, 17, 0.22); border-radius: 999px; padding: 6px 14px; font-size: 15px; font-weight: 800; color: var(--ink-brown); }
+    .team-roster-card.blue { background: #e8f1fd; border-color: #3b82f6; }
+    .team-roster-title { font-family: var(--font-display); font-size: 18px; margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; }
+    .member-chips { display: flex; gap: 7px; flex-wrap: wrap; }
+    .member-chip { background: #fffdf7; border: 1.5px solid rgba(62, 25, 17, 0.22); border-radius: 999px; padding: 5px 12px; font-size: 14px; font-weight: 800; color: var(--ink-brown); }
 
     /* ======================================================================
-       TAB 3: BOARDGAME SCOREBOARD
+       TAB 3: INDIVIDUAL SCOREBOARD + QUICK GROUP AWARD
     ====================================================================== */
     .scoreboard-wrap { margin-bottom: 18px; }
-    .scoreboard-grid { display: grid; gap: 14px; margin-top: 14px; }
+    .scoreboard-grid { display: grid; gap: 12px; margin-top: 14px; }
+    .scoreboard-grid.cols-6 { grid-template-columns: repeat(6, 1fr); }
     .scoreboard-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
     .scoreboard-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
-    .scoreboard-grid.cols-6 { grid-template-columns: repeat(6, 1fr); }
 
     .team-card {
       background: #fffdf7; border: 2px solid #e8d2ab; border-radius: 20px;
-      padding: 20px 18px; display: flex; flex-direction: column; align-items: center;
-      gap: 10px; position: relative;
+      padding: 18px 12px; display: flex; flex-direction: column; align-items: center;
+      gap: 8px; position: relative;
     }
     .team-card.leader {
-      border: 3px dashed var(--santa-red);
+      border: 3px dashed var(--butter-gold-deep);
       background: linear-gradient(180deg, #fff5d4, #ffebc1);
-      box-shadow: 0 10px 26px rgba(201, 36, 45, 0.18);
+      box-shadow: 0 10px 24px rgba(242, 169, 34, 0.25);
     }
-    .leader-crown { position: absolute; top: -16px; right: 14px; font-size: 28px; }
+    .team-card.penalty-zone {
+      border: 2.5px dashed var(--santa-red);
+      background: linear-gradient(180deg, #fff4f5, #fde6e8);
+    }
+    .rank-float-badge {
+      position: absolute; top: -12px; right: 10px;
+      font-size: 12px; font-weight: 900; padding: 3px 9px; border-radius: 999px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+    }
+    .rank-float-badge.gold { background: var(--butter-gold); color: var(--ink-brown); }
+    .rank-float-badge.peach { background: var(--santa-red); color: #fff; }
     .team-name-input {
       background: transparent; border: 1.5px solid transparent; color: var(--ink-brown);
-      font-family: var(--font-display); font-size: clamp(18px, 1.5vw, 24px);
-      text-align: center; width: 100%; padding: 3px 6px; border-radius: 8px;
+      font-family: var(--font-display); font-size: clamp(18px, 1.4vw, 22px);
+      text-align: center; width: 100%; padding: 2px 4px; border-radius: 8px;
     }
     .team-name-input:hover, .team-name-input:focus { background: #f5e5c7; border-color: var(--butter-gold-deep); outline: none; }
-    .team-members-sub { font-size: 13.5px; color: var(--ink-cinnamon); font-weight: 700; margin-top: -4px; text-align: center; }
-    .team-score { font-family: var(--font-display); font-size: clamp(46px, 4.4vw, 68px); color: var(--santa-red-dark); line-height: 1; margin: 4px 0; }
-    .score-btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .team-members-sub { font-size: 12px; color: var(--ink-cinnamon); font-weight: 700; margin-top: -4px; text-align: center; }
+    .team-score { font-family: var(--font-display); font-size: clamp(40px, 3.6vw, 58px); color: var(--santa-red-dark); line-height: 1; margin: 2px 0; }
+    .score-btns { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; }
+
+    .quick-award-bar {
+      margin-top: 14px;
+      background: #f6e7ca;
+      border: 2px dashed rgba(140, 74, 43, 0.35);
+      border-radius: 16px;
+      padding: 12px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
     .score-bottom-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; align-items: start; }
     .bg-scoring-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .bg-scoring-card { background: #fffdf7; border: 2px solid #ecd8b3; border-radius: 14px; padding: 12px 14px; }
     .bg-scoring-card strong { display: block; font-family: var(--font-display); font-size: 17px; color: var(--santa-red-dark); margin-bottom: 4px; }
     .bg-scoring-card span { font-size: 13px; color: var(--ink-cinnamon); font-weight: 600; line-height: 1.45; display: block; }
-    .score-log-list { display: flex; flex-direction: column; gap: 7px; max-height: 210px; overflow-y: auto; }
+    .score-log-list { display: flex; flex-direction: column; gap: 7px; max-height: 215px; overflow-y: auto; }
     .score-log-item {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       background: #fffdf7; border: 1.5px solid #ead4ae; border-radius: 10px; padding: 8px 12px;
       font-size: 13.5px; font-weight: 700; color: var(--ink-brown);
     }
+
+    /* ======================================================================
+       TAB 4: SNAIL GRAND PRIX & GIFT PICK ORDER!
+    ====================================================================== */
+    .snail-top-banner {
+      background: linear-gradient(135deg, #3c1e15, #572b1d);
+      color: #fff9ec;
+      border: 2.5px dashed var(--butter-gold);
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .scout-order-chips { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .scout-chip {
+      background: rgba(255, 247, 230, 0.14);
+      border: 1.5px solid rgba(255, 212, 82, 0.45);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff7e6;
+    }
+    .scout-chip.first { background: var(--butter-gold); color: var(--ink-brown); border-color: #fff; }
+
+    .snail-layout { display: grid; grid-template-columns: 1.05fr 1.1fr; gap: 18px; align-items: start; }
+
+    .snail-scout-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
+    .snail-card {
+      background: #fffdf7;
+      border: 2px solid #e6cfa6;
+      border-radius: 16px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+    .snail-card.picked { border-color: var(--santa-red); background: #fff8e6; box-shadow: 0 5px 14px rgba(201, 36, 45, 0.12); }
+    .snail-card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .snail-name { font-family: var(--font-display); font-size: 18px; color: var(--santa-red-dark); display: flex; align-items: center; gap: 6px; }
+    .snail-hint {
+      font-size: 12.5px;
+      color: var(--ink-cinnamon);
+      font-weight: 700;
+      line-height: 1.45;
+      background: #f8ecd5;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border-left: 3px solid var(--butter-gold-deep);
+      word-break: keep-all;
+    }
+
+    /* Live Snail Race Track */
+    .snail-track {
+      background: linear-gradient(180deg, #3c1e15, #4f281c);
+      border: 3px dashed var(--butter-gold);
+      border-radius: 20px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      position: relative;
+      overflow: hidden;
+    }
+    .finish-line {
+      position: absolute;
+      top: 0; bottom: 0; right: 34px;
+      width: 11px;
+      background: repeating-linear-gradient(180deg, #fff7e6 0px, #fff7e6 8px, #c9242d 8px, #c9242d 16px);
+      opacity: 0.9;
+    }
+    .snail-lane {
+      display: grid;
+      grid-template-columns: 128px 1fr;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 247, 230, 0.09);
+      border-radius: 13px;
+      padding: 8px 11px;
+      position: relative;
+      z-index: 2;
+    }
+    .snail-lane-label { display: flex; flex-direction: column; }
+    .snail-lane-title { font-family: var(--font-display); font-size: 15.5px; color: var(--butter-gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .snail-lane-owner { font-size: 12px; color: #f6e2c4; font-weight: 700; }
+    .lane-bar {
+      position: relative;
+      height: 36px;
+      background: rgba(0, 0, 0, 0.28);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .lane-trail {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      border-radius: 999px;
+      opacity: 0.4;
+      transition: width 0.14s linear;
+    }
+    .snail-token {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%) scaleX(-1);
+      font-size: 28px;
+      transition: left 0.14s linear;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.5));
+      user-select: none;
+    }
+    .race-commentary {
+      background: #fff2cf;
+      border: 2.5px dashed var(--santa-red);
+      border-radius: 14px;
+      padding: 12px 15px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: clamp(17px, 1.35vw, 21px);
+      color: var(--santa-red-dark);
+      margin-top: 12px;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .podium-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-top: 12px;
+    }
+    .podium-slot {
+      background: #f5e6c8;
+      border: 2px dashed rgba(140, 74, 43, 0.35);
+      border-radius: 13px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .podium-slot.filled { border-style: solid; border-color: var(--santa-red); background: #fffdf7; }
+    .podium-slot.rank1 { border-color: var(--butter-gold-deep); background: #fff3cf; }
 
     /* MODALS & OVERLAYS */
     .modal-backdrop {
@@ -680,15 +766,11 @@
       width: min(640px, 95vw); max-height: 90vh; overflow-y: auto;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); color: var(--ink-brown);
     }
-    .modal-title {
-      font-family: var(--font-display); font-size: 25px; color: var(--santa-red-dark);
-      margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between;
-    }
+    .modal-title { font-family: var(--font-display); font-size: 25px; color: var(--santa-red-dark); margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; }
     .form-row { display: grid; grid-template-columns: 140px 1fr 1fr; gap: 10px; align-items: center; margin-bottom: 10px; }
     .text-input {
       background: #fffdf7; border: 2px solid #e2c598; color: var(--ink-brown);
-      padding: 10px 12px; border-radius: 11px; font-size: 14px; font-weight: 700;
-      font-family: inherit; width: 100%;
+      padding: 10px 12px; border-radius: 11px; font-size: 14px; font-weight: 700; font-family: inherit; width: 100%;
     }
     .text-input:focus { outline: none; border-color: var(--santa-red); }
 
@@ -705,10 +787,7 @@
       gap: 24px; padding: 30px; text-align: center; color: #fff9ec;
     }
     .big-timer-overlay.open { display: flex; }
-    .big-timer-number {
-      font-family: var(--font-display); font-size: clamp(100px, 22vw, 230px);
-      color: var(--butter-gold); line-height: 1; text-shadow: 0 10px 0 #5b140d;
-    }
+    .big-timer-number { font-family: var(--font-display); font-size: clamp(100px, 22vw, 230px); color: var(--butter-gold); line-height: 1; text-shadow: 0 10px 0 #5b140d; }
     .big-timer-number.urgent { color: #fff; }
 
     .winner-overlay {
@@ -719,7 +798,7 @@
     .winner-overlay.open { display: flex; }
 
     @media (max-width: 1180px) {
-      .welcome-grid, .grid-t1, .grid-bg, .rule-visual-hero, .score-bottom-grid { grid-template-columns: 1fr; }
+      .welcome-grid, .grid-t1, .grid-bg, .rule-visual-hero, .score-bottom-grid, .snail-layout { grid-template-columns: 1fr; }
       .rule-steps, .rule-tips-grid, .rank-grid { grid-template-columns: 1fr; }
       .playlist-grid { grid-template-columns: repeat(2, 1fr); }
       .poster-frame { max-width: 400px; margin: 0 auto; }
@@ -727,7 +806,7 @@
       .hero-info-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 720px) {
-      .timeline-item, .bg-scoring-cards, .playlist-grid { grid-template-columns: 1fr; }
+      .timeline-item, .bg-scoring-cards, .playlist-grid, .snail-scout-grid, .podium-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -758,16 +837,16 @@
         <button class="nav-tab active" data-tab="tab0"><span>🐶 웰컴</span><span class="kbd-badge">0</span></button>
         <button class="nav-tab" data-tab="tab1"><span>🍷 타임테이블 & BGM</span><span class="kbd-badge">1</span></button>
         <button class="nav-tab" data-tab="tab2"><span>🎲 보드게임 규칙</span><span class="kbd-badge">2</span></button>
-        <button class="nav-tab" data-tab="tab3"><span>🏆 보드게임 점수판</span><span class="kbd-badge">3</span></button>
+        <button class="nav-tab" data-tab="tab3"><span>🏆 점수판</span><span class="kbd-badge">3</span></button>
+        <button class="nav-tab" data-tab="tab4"><span>🐌 달팽이 경주 & 선물</span><span class="kbd-badge">4</span></button>
       </nav>
 
       <div class="top-actions">
         <button class="icon-btn" id="btnBgmToggle" title="크리스마스 캐럴 BGM 켜기/끄기 (B)">🎵 캐럴 BGM</button>
-        <button class="icon-btn" id="btnBgmNext" title="다음 캐럴 곡으로 넘기기">⏭️</button>
+        <button class="icon-btn" id="btnBgmNext" title="다음 캐럴 곡">⏭️</button>
         <button class="icon-btn" id="btnEditPlayers">👥 참가자</button>
         <button class="icon-btn active" id="btnSnow">✨ 반짝임</button>
         <button class="icon-btn active" id="btnSound">🔊 효과음</button>
-        <button class="icon-btn" id="btnTvTest">📺 TV</button>
         <button class="icon-btn" id="btnFullscreen">⛶ 전체화면</button>
       </div>
     </header>
@@ -787,7 +866,7 @@
 
             <div class="hero-info-box">
               <div style="font-family:var(--font-display); font-size:clamp(19px, 1.7vw, 25px); color:var(--santa-red-dark);">
-                🎁 1만원 이하의 선물 준비해주세요, 랜덤 교환식 예정입니다 ❤️
+                🎁 1만원 이하 선물 준비해주세요 · 보드게임 3경기 + 🐌 달팽이 경주!
               </div>
               <div class="hero-info-grid">
                 <div class="hero-mini-tile">
@@ -795,12 +874,12 @@
                   <span>트리 와인 2종 · 몬테스 알파 · 글렌드로낙 12년</span>
                 </div>
                 <div class="hero-mini-tile">
-                  <strong>🎲 보드게임 4종</strong>
-                  <span>텔레스트레이션 · 코드네임 · 달무티 · 라이어 게임</span>
+                  <strong>🎲 보드게임 3경기</strong>
+                  <span>텔레스트레이션(2:2:2) · 코드네임(남녀 3:3) · 달무티(개인전)</span>
                 </div>
                 <div class="hero-mini-tile">
-                  <strong>🔥 식사 & 캐럴</strong>
-                  <span>크리스마스 벽난로 재즈 플레이리스트 & 자체 BGM</span>
+                  <strong>🐌 달팽이 그랑프리</strong>
+                  <span>점수 순으로 달팽이 스카우트 → 결승 순으로 선물 픽!</span>
                 </div>
               </div>
             </div>
@@ -810,17 +889,13 @@
             <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:2px;">
               <button class="btn btn-gold" onclick="switchTab('tab1')">🍷 타임테이블 & 플레이리스트</button>
               <button class="btn btn-primary" onclick="switchTab('tab2')">🎲 보드게임 그림 규칙서</button>
-              <button class="btn btn-green" onclick="switchTab('tab3')">🏆 보드게임 점수판</button>
-              <a class="btn btn-ghost" target="_blank" rel="noopener"
-                 href="https://www.youtube.com/results?search_query=%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4+%EC%9E%AC%EC%A6%88+%EB%B2%BD%EB%82%9C%EB%A1%9C+%ED%94%8C%EB%A0%88%EC%9D%B4%EB%A6%AC%EC%8A%A4%ED%8A%B8">
-                🔥 유튜브 벽난로 캐럴 열기 ↗
-              </a>
+              <button class="btn btn-green" onclick="switchTab('tab4')">🐌 달팽이 경주</button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 1: TIMETABLE, DRINKS & DINNER CHRISTMAS PLAYLIST LOUNGE -->
+      <!-- TAB 1: TIMETABLE, DRINKS & DINNER PLAYLIST -->
       <section class="tab-panel" id="tab1">
         <div class="grid-t1">
           <div class="card">
@@ -862,7 +937,6 @@
           </div>
         </div>
 
-        <!-- Christmas BGM & Dinner YouTube Playlist Lounge -->
         <div class="bgm-lounge-card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
             <div>
@@ -870,7 +944,7 @@
                 🔥 밥 먹으면서 틀어놓는 크리스마스 BGM & 유튜브 플레이리스트
               </div>
               <div style="font-size:13.5px; color:#f4dec1; font-weight:600; margin-top:2px;">
-                자체 무광고 오르골 캐럴 BGM을 바로 틀거나, 식사 중엔 아래 유튜브 벽난로·재즈 플레이리스트를 TV 전체화면으로 즐기세요!
+                자체 무광고 오르골 캐럴 BGM을 바로 틀거나, 식사 중엔 아래 유튜브 벽난로·재즈 플레이리스트를 TV로 즐기세요!
               </div>
             </div>
             <span class="pill pill-gold" id="bgmNowPlayingPill">🎵 대기 중 (상단 🎵 버튼 또는 B키)</span>
@@ -891,60 +965,45 @@
           <div class="playlist-grid">
             <a class="playlist-link-card" target="_blank" rel="noopener"
                href="https://www.youtube.com/results?search_query=%EB%B2%BD%EB%82%9C%EB%A1%9C+%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4+%EC%9E%AC%EC%A6%88+%EC%BA%90%EB%A1%A4+%ED%94%8C%EB%A0%88%EC%9D%B4%EB%A6%AC%EC%8A%A4%ED%8A%B8">
-              <div>
-                <span class="pill pill-red" style="margin-bottom:5px;">🔥 식사·와인 1티어</span>
-                <strong>벽난로 장작소리 + 크리스마스 재즈 캐럴</strong>
-              </div>
+              <div><span class="pill pill-red" style="margin-bottom:5px;">🔥 식사·와인 1티어</span><strong>벽난로 장작소리 + 크리스마스 재즈 캐럴</strong></div>
               <span>타닥타닥 불멍 영상 + 포근한 재즈 피아노 · 3시간 연속 ↗</span>
             </a>
-
             <a class="playlist-link-card" target="_blank" rel="noopener"
                href="https://www.youtube.com/results?search_query=%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4+%EC%BA%90%EB%A1%A4+%ED%8C%9D%EC%86%A1+%ED%94%8C%EB%A0%88%EC%9D%B4%EB%A6%AC%EC%8A%A4%ED%8A%B8+Santa+Tell+Me">
-              <div>
-                <span class="pill pill-gold" style="margin-bottom:5px;">🎤 98·99 국룰</span>
-                <strong>신나는 연말 팝송 & 케이팝 캐럴 믹스</strong>
-              </div>
+              <div><span class="pill pill-gold" style="margin-bottom:5px;">🎤 98·99 국룰</span><strong>신나는 연말 팝송 & 케이팝 캐럴 믹스</strong></div>
               <span>Santa Tell Me · 미리 메리 크리스마스 · 첫 눈 등 텐션업 ↗</span>
             </a>
-
             <a class="playlist-link-card" target="_blank" rel="noopener"
                href="https://www.youtube.com/results?search_query=cozy+christmas+coffee+shop+ambience+jazz+4k+fireplace">
-              <div>
-                <span class="pill pill-green" style="margin-bottom:5px;">❄️ 4K 뷰 맛집</span>
-                <strong>눈 내리는 크리스마스 카페 4K 감성</strong>
-              </div>
+              <div><span class="pill pill-green" style="margin-bottom:5px;">❄️ 4K 뷰 맛집</span><strong>눈 내리는 크리스마스 카페 4K 감성</strong></div>
               <span>TV에 틀어놓으면 집이 바로 연말 호텔 라운지 분위기 ↗</span>
             </a>
-
             <a class="playlist-link-card" target="_blank" rel="noopener"
                href="https://www.youtube.com/results?search_query=%EC%9C%84%EC%8A%A4%ED%82%A4+%EB%B0%94+%EC%9E%AC%EC%A6%88+%EC%97%B0%EB%A7%90+%ED%94%8C%EB%A0%88%EC%9D%B4%EB%A6%AC%EC%8A%A4%ED%8A%B8">
-              <div>
-                <span class="pill pill-blue" style="margin-bottom:5px;">🥃 후반 위스키용</span>
-                <strong>글렌드로낙 타임 · 딥 재즈 & 위스키 바</strong>
-              </div>
+              <div><span class="pill pill-blue" style="margin-bottom:5px;">🥃 후반 위스키용</span><strong>글렌드로낙 타임 · 딥 재즈 & 위스키 바</strong></div>
               <span>밤 9시 이후 위스키 한 잔 하며 수다 떨 때 찰떡 분위기 ↗</span>
             </a>
           </div>
         </div>
       </section>
 
-      <!-- TAB 2: BOARDGAME RULES & TEAM SHUFFLER -->
+      <!-- TAB 2: BOARDGAME RULES & MATCH FORMATS -->
       <section class="tab-panel" id="tab2">
         <div class="grid-bg">
           <div class="card">
             <div class="card-header" style="margin-bottom:10px;">
               <div>
-                <h2 class="card-title">🎲 보드게임 그림으로 10초 만에 이해하기!</h2>
+                <h2 class="card-title">🎲 보드게임 3경기 그림 규칙서</h2>
                 <div class="card-subtitle">그림을 클릭하면 TV 전체화면으로 크게 확대해서 볼 수 있어요 🔍</div>
               </div>
               <button class="btn btn-gold btn-sm" id="btnBgTimer60">⏱️ 60초 라운드 타이머</button>
             </div>
 
             <div class="bg-tabs" id="bgRuleTabs">
-              <button class="bg-tab-btn active" data-game="telestrations">🎨 텔레스트레이션</button>
-              <button class="bg-tab-btn" data-game="codenames">🕵️ 코드네임 픽처스</button>
-              <button class="bg-tab-btn" data-game="dalmuti">👑 달무티</button>
-              <button class="bg-tab-btn" data-game="liar">🤥 라이어 게임</button>
+              <button class="bg-tab-btn active" data-game="telestrations">1경기 🎨 텔레스트레이션 (2:2:2)</button>
+              <button class="bg-tab-btn" data-game="codenames">2경기 🕵️ 코드네임 (남녀 3:3)</button>
+              <button class="bg-tab-btn" data-game="dalmuti">3경기 👑 달무티 (개인전)</button>
+              <button class="bg-tab-btn" data-game="liar">번외 🤥 라이어 게임</button>
             </div>
 
             <div id="bgRuleStage"></div>
@@ -953,96 +1012,158 @@
           <div class="card">
             <div class="card-header" style="margin-bottom:10px;">
               <div>
-                <h2 class="card-title">⚡ 보드게임 팀 나누기</h2>
-                <div class="card-subtitle">애인끼리 같은 팀? 아니면 강제 해체 3:3?!</div>
+                <h2 class="card-title">⚡ 오늘의 경기 대진표</h2>
+                <div class="card-subtitle">참가자(👥) 이름 넣으면 자동 세팅!</div>
               </div>
             </div>
 
-            <div style="display:flex; flex-direction:column; gap:8px;">
-              <button class="btn btn-primary" id="btnShuffleSplit">💔 커플 강제 해체! 랜덤 3:3 (강추🔥)</button>
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                <button class="btn btn-gold btn-sm" id="btnShuffleCouples">💑 커플 대항전 (2:2:2)</button>
-                <button class="btn btn-green btn-sm" id="btnShuffleFullRandom">🎲 완전 랜덤 3:3</button>
-              </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+              <button class="btn btn-gold btn-sm" id="btnShowCouples">1경기 💑 커플 2:2:2</button>
+              <button class="btn btn-primary btn-sm" id="btnShowGender">2경기 ⚡ 남녀 3:3</button>
             </div>
+            <button class="btn btn-ghost btn-sm" style="width:100%;" id="btnShowSplit">🎲 (옵션) 랜덤 믹스 3:3 섞기</button>
 
             <div class="team-display-box" id="teamDisplayBox"></div>
 
-            <button class="btn btn-primary" style="width:100%;" id="btnApplyTeamsToScore">
-              🏆 이 팀으로 점수판 바로 연동하기 →
+            <button class="btn btn-green" style="width:100%;" onclick="switchTab('tab3')">
+              🏆 6인 개인 누적 점수판으로 이동 →
             </button>
 
-            <div style="margin-top:14px; background:#f7e7c8; border:1.5px dashed rgba(140,74,43,0.35); border-radius:14px; padding:12px 14px; font-size:13px; line-height:1.55; font-weight:700; color:var(--ink-brown);">
-              <strong style="color:var(--santa-red-dark); display:block; margin-bottom:4px;">💡 3커플 추천 조합</strong>
-              • <b>코드네임</b> → <span style="color:var(--santa-red);">💔 커플 해체 3:3</span><br>
-              • <b>텔레스트레이션</b> → <span style="color:var(--holly-green);">💑 커플 2:2:2</span><br>
-              • <b>달무티</b> → <span style="color:#a16207;">💑 커플 2:2:2 (계급 합산!)</span><br>
-              • <b>라이어 게임</b> → 개인전 / 커플 심리전
+            <div style="margin-top:14px; background:#f7e7c8; border:1.5px dashed rgba(140,74,43,0.35); border-radius:14px; padding:12px 14px; font-size:13px; line-height:1.6; font-weight:700; color:var(--ink-brown);">
+              <strong style="color:var(--santa-red-dark); display:block; margin-bottom:4px;">🏆 최종 우승 & 벌칙 규칙</strong>
+              • <b>1~3경기 개인 누적 점수</b>로 1등~6등 확정!<br>
+              • <b>👑 상위권 혜택</b>: 1등부터 <b>달팽이 경주 선수 우선 스카우트</b> + <b>1등 전용 '선물 스틸(맞교환) 1회 보험권'</b>!<br>
+              • <b>🍑 꼴찌 2명 벌칙</b>: 나란히 서서 <b>엉덩이로 애인(본인) 이름 쓰기!</b> 🤣
             </div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 3: BOARDGAME SCOREBOARD -->
+      <!-- TAB 3: INDIVIDUAL SCOREBOARD -->
       <section class="tab-panel" id="tab3">
         <div class="card scoreboard-wrap">
-          <div class="card-header" style="margin-bottom: 8px;">
+          <div class="card-header" style="margin-bottom: 6px;">
             <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-              <h2 class="card-title">🏆 원빈이네 보드게임 종합 점수판</h2>
+              <h2 class="card-title">🏆 6인 개인 누적 점수판</h2>
               <div class="mode-switch" id="scoreModeSwitch">
-                <button class="active" data-mode="couples">💑 커플 대항전 (2:2:2)</button>
-                <button data-mode="teams3v3">⚡ 팀전 (3:3)</button>
-                <button data-mode="solo">👤 개인전 (6인)</button>
+                <button class="active" data-mode="solo">👤 6인 개인 누적 (추천!)</button>
+                <button data-mode="couples">💑 커플 2:2:2</button>
+                <button data-mode="teams3v3">⚡ 남녀 3:3</button>
               </div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn btn-green btn-sm" onclick="switchTab('tab2')">🎲 규칙 & 팀 나누기</button>
-              <button class="btn btn-primary btn-sm" id="btnScoreTimer60">⏱️ 60초 타이머</button>
-              <button class="btn btn-gold btn-sm" id="btnAnnounceWinner">🎉 최종 우승 발표</button>
-              <button class="btn btn-ghost btn-sm" id="btnResetScores">↺ 점수 초기화</button>
+              <button class="btn btn-primary btn-sm" id="btnGoSnailWithRank">🐌 이 순위로 달팽이 경주 →</button>
+              <button class="btn btn-gold btn-sm" id="btnAnnounceWinner">🎉 최종 우승 & 벌칙 발표</button>
+              <button class="btn btn-ghost btn-sm" id="btnResetScores">↺ 초기화</button>
             </div>
           </div>
 
-          <div class="scoreboard-grid cols-3" id="scoreboardGrid"></div>
+          <div class="scoreboard-grid cols-6" id="scoreboardGrid"></div>
+
+          <!-- Quick Group Award Buttons (for 1경기 2:2:2 & 2경기 남녀 3:3!) -->
+          <div class="quick-award-bar" id="quickAwardBar"></div>
         </div>
 
         <div class="score-bottom-grid">
           <div class="card">
-            <div class="card-header" style="margin-bottom: 12px;">
+            <div class="card-header" style="margin-bottom: 10px;">
               <div>
-                <h2 class="card-title" style="font-size:21px;">🎲 보드게임별 추천 배점 가이드</h2>
-                <div class="card-subtitle">게임 끝날 때마다 위 점수판 버튼으로 바로 점수 추가!</div>
+                <h2 class="card-title" style="font-size:21px;">🎲 3경기 통합 배점표</h2>
+                <div class="card-subtitle">모든 점수는 개인에게 누적되어 마지막에 1등 & 꼴찌 2명이 가려집니다!</div>
               </div>
             </div>
             <div class="bg-scoring-cards">
               <div class="bg-scoring-card">
-                <strong>🎨 텔레스트레이션</strong>
-                <span>원래 단어 끝까지 성공 +2점 · 다수결 '베스트 짤상(최악의 화백)' +2점!</span>
+                <strong>1경기 🎨 텔레스트레이션 (2:2:2)</strong>
+                <span>• 원래 단어 끝까지 생존 → 해당 커플 <b>각자 +2점</b><br>• 다수결 <b>가장 잘 그린 금손 1명 → 보너스 +2점!</b></span>
               </div>
               <div class="bg-scoring-card">
-                <strong>🕵️ 코드네임 픽처스 (3:3)</strong>
-                <span>승리 팀 +3점 · 상대가 암살자(X) 밟고 자폭 시 +4점!</span>
+                <strong>2경기 🕵️ 코드네임 (남녀 3:3)</strong>
+                <span>• 승리 팀 3명 <b>각자 +3점!</b> (위 빠른 버튼으로 한 방에 지급)<br>• 2판 진행 추천!</span>
               </div>
               <div class="bg-scoring-card">
-                <strong>👑 달무티 (계급전)</strong>
-                <span>대왕 6점 → 대농노 1점 (2번 탭 계급판에서 커플 합산 자동 반영 가능!)</span>
+                <strong>3경기 👑 달무티 (6인 개인전)</strong>
+                <span>• 👑 1등 +5 · 2등 +4 · 3등 +3 · 4등 +2 · 5등 +1 · 6등 0점<br>• 2번 탭 달무티 계급판에서 자동 반영!</span>
               </div>
               <div class="bg-scoring-card">
-                <strong>🤥 라이어 게임</strong>
-                <span>라이어 승리 시 본인/커플 +3점 · 시민 승리 시 라이어 제외 전원 +1점!</span>
+                <strong>🎁 보상 & 🍑 꼴찌 벌칙</strong>
+                <span>• 1등~6등 순으로 <b>달팽이 우선 선택</b> + 1등 <b>스틸 보험권 1회</b><br>• 꼴찌 2명: <b>엉덩이로 이름 쓰기!</b></span>
               </div>
             </div>
           </div>
 
           <div class="card">
-            <div class="card-header" style="margin-bottom: 12px;">
+            <div class="card-header" style="margin-bottom: 10px;">
               <div>
                 <h2 class="card-title" style="font-size:21px;">📝 최근 점수 기록</h2>
-                <div class="card-subtitle">방금 점수를 누가 받았는지 한눈에 확인</div>
+                <div class="card-subtitle">방금 점수를 누가 받았는지 실시간 로그</div>
               </div>
               <button class="btn btn-ghost btn-xs" id="btnClearScoreLog">기록 지우기</button>
             </div>
             <div class="score-log-list" id="scoreLogList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SNAIL GRAND PRIX & GIFT PICK ORDER -->
+      <section class="tab-panel" id="tab4">
+        <div class="snail-top-banner">
+          <div>
+            <div style="font-family:var(--font-display); font-size:clamp(20px, 1.7vw, 27px); color:var(--butter-gold);">
+              🐌 원빈이네 달팽이 그랑프리 → 🎁 선물 선택 순서 결정전!
+            </div>
+            <div style="font-size:13px; color:#f4dec1; font-weight:700; margin-top:3px;">
+              ① 보드게임 <b>1등부터 순서대로</b> 힌트를 보고 달팽이 1마리 선택! → ② 경주 <b>1등 골인 순으로 테이블 위 선물 자유 선택!</b> (포장 안 되어도 꿀잼!)
+            </div>
+          </div>
+          <div class="scout-order-chips" id="scoutOrderChips"></div>
+        </div>
+
+        <div class="snail-layout">
+          <!-- Left: 6 Snail Scout Profiles (Subtle Non-Obvious Hints!) -->
+          <div class="card">
+            <div class="card-header" style="margin-bottom: 10px;">
+              <div>
+                <h2 class="card-title" style="font-size:22px;">📋 6마리 달팽이 출주표 (힌트 보고 픽!)</h2>
+                <div class="card-subtitle">※ 모든 달팽이의 평균 실력은 비밀리에 비등합니다! 직감을 믿어보세요 👀</div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-gold btn-xs" id="btnRandomAssignSnails">⚡ 랜덤 배정</button>
+                <button class="btn btn-ghost btn-xs" id="btnClearSnails">↺ 비우기</button>
+              </div>
+            </div>
+            <div class="snail-scout-grid" id="snailScoutGrid"></div>
+          </div>
+
+          <!-- Right: Live Snail Race Track & Gift Pick Podium -->
+          <div class="card">
+            <div class="card-header" style="margin-bottom: 10px;">
+              <div>
+                <h2 class="card-title" style="font-size:22px;">🏁 실시간 달팽이 경기장</h2>
+                <div class="card-subtitle">결승선을 통과하는 순서대로 1번 → 6번 선물을 먼저 고릅니다!</div>
+              </div>
+              <span class="pill pill-gold">👑 보드게임 1등: 스틸 보험 1회!</span>
+            </div>
+
+            <div class="snail-track" id="snailTrack">
+              <div class="finish-line"></div>
+            </div>
+
+            <div class="race-commentary" id="raceCommentary">
+              🐌 왼쪽에서 6명이 각자 달팽이를 고른 뒤 [🏁 그랑프리 출발!!]을 눌러주세요!
+            </div>
+
+            <div style="display:flex; gap:10px; justify-content:center; margin-top:12px; flex-wrap:wrap;">
+              <button class="btn btn-primary" id="btnStartSnailRace" style="font-size:17px; padding:12px 30px;">🏁 달팽이 그랑프리 출발!!</button>
+              <button class="btn btn-ghost btn-sm" id="btnResetSnailRace">↺ 출발선 재정렬</button>
+            </div>
+
+            <div style="margin-top:14px;">
+              <div style="font-family:var(--font-display); font-size:18px; color:var(--santa-red-dark); margin-bottom:4px;">
+                🎁 확정 선물 선택 순서 (포장 없어도 1순위부터 원하는 선물 픽! 본인 선물 제외)
+              </div>
+              <div class="podium-grid" id="podiumGrid"></div>
+            </div>
           </div>
         </div>
       </section>
@@ -1057,38 +1178,15 @@
         <button class="btn btn-ghost btn-xs" onclick="closeModal('playersModal')">✕</button>
       </div>
       <p style="font-size:13.5px; color:var(--ink-cinnamon); font-weight:600; margin-bottom:14px;">
-        실제 이름을 입력하면 <b>보드게임 팀 나누기, 달무티 계급판, 보드게임 점수판</b>에 모두 자동 반영됩니다.
+        <b>왼쪽 칸 = 남자 멤버, 오른쪽 칸 = 여자 멤버</b>로 적어두면 <b>2경기 코드네임(남녀 3:3)</b> 대진표가 자동으로 딱 맞춰집니다!
       </p>
+      <div style="display:grid; grid-template-columns:140px 1fr 1fr; gap:10px; font-size:12px; font-weight:800; color:var(--santa-red-dark); margin-bottom:6px; padding:0 4px;">
+        <span>커플명</span><span>👨 남자 멤버</span><span>👩 여자 멤버</span>
+      </div>
       <div id="playersFormBody"></div>
       <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:18px;">
         <button class="btn btn-ghost" onclick="closeModal('playersModal')">닫기</button>
         <button class="btn btn-primary" id="btnSavePlayers">💾 저장하고 반영하기</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="tvTestModal">
-    <div class="modal-card">
-      <div class="modal-title">
-        <span>📺 32인치 TV HDMI & 사운드 출력 테스트</span>
-        <button class="btn btn-ghost btn-xs" onclick="closeModal('tvTestModal')">✕</button>
-      </div>
-      <div style="display:grid; grid-template-columns:repeat(4,1fr); height:42px; border-radius:10px; overflow:hidden; margin-bottom:14px;">
-        <div style="background:#c9242d; color:#fff; display:grid; place-items:center; font-size:12px; font-weight:800;">SANTA RED</div>
-        <div style="background:#ffd452; color:#3e1911; display:grid; place-items:center; font-size:12px; font-weight:800;">GOLD</div>
-        <div style="background:#fff7e6; color:#3e1911; border:1px solid #e2c598; display:grid; place-items:center; font-size:12px; font-weight:800;">CREAM</div>
-        <div style="background:#3e2118; color:#fff; display:grid; place-items:center; font-size:12px; font-weight:800;">COCOA</div>
-      </div>
-      <div style="background:#3e2118; color:#fff7e6; padding:18px; border-radius:16px; border:2px dashed var(--butter-gold); text-align:center; margin-bottom:14px;">
-        <div style="font-family:var(--font-display); font-size:30px; color:var(--butter-gold); margin-bottom:6px;">
-          🐾 원빈이네 연말파티 · 소파에서 잘 보이나요?
-        </div>
-        <div style="font-size:14px; color:#f4dec1;">권장 설정: TV 화면비 16:9 · 브라우저 <b>F11 전체화면</b> · 윈도우 소리 출력 → HDMI TV 선택</div>
-      </div>
-      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-        <button class="btn btn-primary" id="btnTestChime">🔔 캐럴 테스트음 재생</button>
-        <button class="btn btn-gold" id="btnTestFanfare">🎺 팡파레 & 폭죽 테스트</button>
-        <button class="btn btn-ghost" onclick="closeModal('tvTestModal')">테스트 완료</button>
       </div>
     </div>
   </div>
@@ -1125,24 +1223,30 @@
     </div>
   </div>
 
-  <!-- WINNER OVERLAY -->
+  <!-- WINNER & PENALTY OVERLAY -->
   <div class="winner-overlay" id="winnerOverlay">
-    <div style="font-size: 76px;">🏆🐾✨</div>
-    <div style="font-family:var(--font-display); font-size: clamp(26px, 2.7vw, 38px); color: var(--butter-gold);">
-      원빈이네 연말파티 최종 챔피언!
+    <div style="font-size: 72px;">🏆🐾✨</div>
+    <div style="font-family:var(--font-display); font-size: clamp(24px, 2.5vw, 36px); color: var(--butter-gold);">
+      원빈이네 보드게임 종합 우승!
     </div>
-    <div id="winnerNamesText" style="font-family:var(--font-display); font-size: clamp(40px, 5.2vw, 78px); color:#fff; text-shadow:0 6px 0 #631116;"></div>
-    <div id="winnerScoreText" style="font-size: clamp(20px, 2vw, 30px); font-weight:800; color: #ffe8a8;"></div>
-    <button class="btn btn-gold" style="margin-top:16px; font-size:18px; padding:14px 30px;" onclick="document.getElementById('winnerOverlay').classList.remove('open')">
-      축하합니다! 돌아가기
-    </button>
+    <div id="winnerNamesText" style="font-family:var(--font-display); font-size: clamp(38px, 5vw, 74px); color:#fff; text-shadow:0 6px 0 #631116;"></div>
+    <div id="winnerScoreText" style="font-size: clamp(19px, 1.9vw, 28px); font-weight:800; color: #ffe8a8;"></div>
+    <div id="penaltyBannerText" style="background:rgba(0,0,0,0.35); border:2px dashed var(--butter-gold); border-radius:16px; padding:12px 24px; font-family:var(--font-display); font-size:clamp(18px, 1.8vw, 26px); color:#ffd452;"></div>
+    <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:8px;">
+      <button class="btn btn-gold" style="font-size:18px; padding:13px 26px;" onclick="document.getElementById('winnerOverlay').classList.remove('open'); switchTab('tab4');">
+        🐌 1등부터 달팽이 고르러 가기 →
+      </button>
+      <button class="btn btn-ghost" style="font-size:16px; padding:13px 22px;" onclick="document.getElementById('winnerOverlay').classList.remove('open')">
+        닫기
+      </button>
+    </div>
   </div>
 
   <script>
     /* ======================================================================
        STATE & PERSISTENCE
     ====================================================================== */
-    const STORAGE_KEY = "xmas_3couples_party_2026_v5";
+    const STORAGE_KEY = "xmas_3couples_party_2026_v6";
 
     const DEFAULT_STATE = {
       activeTab: "tab0",
@@ -1151,33 +1255,29 @@
       activeTimelineIndex: 0,
       openedDrinks: {},
       couples: [
-        { id: "c1", name: "원빈이네 커플", members: ["원빈", "지연"] },
-        { id: "c2", name: "B 커플", members: ["준호", "서연"] },
-        { id: "c3", name: "C 커플", members: ["도윤", "하은"] }
+        { id: "c1", name: "원빈이네 커플", members: ["원빈", "여자1"] },
+        { id: "c2", name: "B 커플", members: ["남자2", "여자2"] },
+        { id: "c3", name: "C 커플", members: ["남자3", "여자3"] }
       ],
       activeBoardgame: "telestrations",
       dalmutiRanks: ["", "", "", "", "", ""],
-      shuffledTeams: {
-        mode: "split3v3",
-        teams: [
-          { name: "❤️ 산타 레드팀 (커플 해체!)", color: "red", members: ["원빈", "서연", "도윤"] },
-          { name: "💚 트리 그린팀 (커플 해체!)", color: "green", members: ["지연", "준호", "하은"] }
-        ]
-      },
-      scoreMode: "couples",
+      teamPreviewMode: "couples",
+      customSplitTeams: null,
+      scoreMode: "solo", // Default to 6인 개인 누적!
       scores: {
         couples: [0, 0, 0],
         teams3v3: [0, 0],
-        teams3v3Names: ["❤️ 산타 레드팀", "💚 트리 그린팀"],
-        teams3v3Sub: ["원빈 · 서연 · 도윤", "지연 · 준호 · 하은"],
+        teams3v3Names: ["👨 남자팀 (3명)", "👩 여자팀 (3명)"],
         solo: [0, 0, 0, 0, 0, 0]
       },
-      scoreLog: []
+      scoreLog: [],
+      snailOwners: ["", "", "", "", "", ""],
+      snailFinishOrder: [] // array of { snailIdx, owner }
     };
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("xmas_3couples_party_2026_v4");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("xmas_3couples_party_2026_v5");
         if (!raw) return structuredClone(DEFAULT_STATE);
         const parsed = JSON.parse(raw);
         return {
@@ -1185,7 +1285,8 @@
           ...parsed,
           scores: { ...structuredClone(DEFAULT_STATE.scores), ...(parsed.scores || {}) },
           scoreLog: Array.isArray(parsed.scoreLog) ? parsed.scoreLog : [],
-          shuffledTeams: parsed.shuffledTeams || structuredClone(DEFAULT_STATE.shuffledTeams)
+          snailOwners: Array.isArray(parsed.snailOwners) && parsed.snailOwners.length === 6 ? parsed.snailOwners : ["", "", "", "", "", ""],
+          snailFinishOrder: Array.isArray(parsed.snailFinishOrder) ? parsed.snailFinishOrder : []
         };
       } catch (e) {
         return structuredClone(DEFAULT_STATE);
@@ -1193,13 +1294,21 @@
     }
 
     let state = loadState();
-    if (!["tab0", "tab1", "tab2", "tab3"].includes(state.activeTab)) state.activeTab = "tab0";
+    if (!["tab0", "tab1", "tab2", "tab3", "tab4"].includes(state.activeTab)) state.activeTab = "tab0";
 
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
     function getAllPlayers() { return state.couples.flatMap(c => c.members); }
+    function getMenPlayers() { return state.couples.map(c => c.members[0]); }
+    function getWomenPlayers() { return state.couples.map(c => c.members[1]); }
+
+    function getSortedPlayersByScore() {
+      return getAllPlayers()
+        .map((name, idx) => ({ name, idx, score: state.scores.solo[idx] || 0 }))
+        .sort((a, b) => b.score - a.score || a.idx - b.idx);
+    }
 
     function escapeHtml(str) {
       return String(str ?? "")
@@ -1210,7 +1319,7 @@
     }
 
     /* ======================================================================
-       WEB AUDIO SYNTHESIZER (SFX + WARM MUSIC-BOX CHRISTMAS CAROL BGM!)
+       WEB AUDIO SYNTHESIZER (SFX + WARM CHRISTMAS CAROL BGM)
     ====================================================================== */
     let audioCtx = null;
     function getAudioCtx() {
@@ -1244,6 +1353,8 @@
       tick: () => playTone(880, 0.045, "triangle", 0.08),
       beep: () => playTone(660, 0.11, "sine", 0.15),
       urgentBeep: () => playTone(980, 0.14, "square", 0.12),
+      boost: () => { playTone(523, 0.08, "triangle", 0.12, 0); playTone(784, 0.12, "triangle", 0.12, 0.07); },
+      slip: () => { playTone(380, 0.09, "sawtooth", 0.1, 0); playTone(210, 0.14, "sawtooth", 0.1, 0.07); },
       timeUp: () => {
         playTone(523.25, 0.16, "sawtooth", 0.14, 0);
         playTone(659.25, 0.16, "sawtooth", 0.14, 0.14);
@@ -1258,18 +1369,9 @@
       },
       fanfare: () => {
         [523.25, 659.25, 783.99, 1046.5].forEach((n, idx) => playTone(n, idx === 3 ? 0.55 : 0.14, "triangle", 0.16, idx * 0.1));
-      },
-      jingle: () => {
-        [
-          [659.25, 0.15, 0.00], [659.25, 0.15, 0.18], [659.25, 0.30, 0.36],
-          [659.25, 0.15, 0.72], [659.25, 0.15, 0.90], [659.25, 0.30, 1.08],
-          [659.25, 0.15, 1.44], [783.99, 0.15, 1.62], [523.25, 0.22, 1.80],
-          [587.33, 0.12, 2.04], [659.25, 0.48, 2.18]
-        ].forEach(([f, d, t]) => playTone(f, d, "triangle", 0.14, t));
       }
     };
 
-    /* --- Cozy Polyphonic Music-Box Christmas BGM Engine --- */
     const NOTE_FREQ = {
       C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, B3: 246.94,
       C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
@@ -1278,31 +1380,24 @@
 
     const BGM_TRACKS = [
       {
-        title: "🎄 Jingle Bells (Warm Music Box)",
-        tempoMs: 280,
+        title: "🎄 Jingle Bells (Warm Music Box)", tempoMs: 280,
         notes: [
-          ["E5", 1, "C4"], ["E5", 1], ["E5", 2, "G3"],
-          ["E5", 1, "C4"], ["E5", 1], ["E5", 2, "G3"],
+          ["E5", 1, "C4"], ["E5", 1], ["E5", 2, "G3"], ["E5", 1, "C4"], ["E5", 1], ["E5", 2, "G3"],
           ["E5", 1, "C4"], ["G5", 1], ["C5", 1.5, "E4"], ["D5", 0.5], ["E5", 4, "C4"],
-          ["F5", 1, "F3"], ["F5", 1], ["F5", 1.5, "A3"], ["F5", 0.5],
-          ["F5", 1, "C4"], ["E5", 1], ["E5", 1, "G3"], ["E5", 1],
+          ["F5", 1, "F3"], ["F5", 1], ["F5", 1.5, "A3"], ["F5", 0.5], ["F5", 1, "C4"], ["E5", 1], ["E5", 1, "G3"], ["E5", 1],
           ["E5", 1, "D3"], ["D5", 1], ["D5", 1, "G3"], ["E5", 1], ["D5", 2, "B3"], ["G5", 2, "G3"],
-          ["E5", 1, "C4"], ["E5", 1], ["E5", 2, "G3"],
-          ["E5", 1, "C4"], ["E5", 1], ["E5", 2, "G3"],
+          ["E5", 1, "C4"], ["E5", 1], ["E5", 2, "G3"], ["E5", 1, "C4"], ["E5", 1], ["E5", 2, "G3"],
           ["E5", 1, "C4"], ["G5", 1], ["C5", 1.5, "E4"], ["D5", 0.5], ["E5", 4, "C4"],
-          ["F5", 1, "F3"], ["F5", 1], ["F5", 1.5, "A3"], ["F5", 0.5],
-          ["F5", 1, "C4"], ["E5", 1], ["E5", 1, "G3"], ["E5", 1],
+          ["F5", 1, "F3"], ["F5", 1], ["F5", 1.5, "A3"], ["F5", 0.5], ["F5", 1, "C4"], ["E5", 1], ["E5", 1, "G3"], ["E5", 1],
           ["G5", 1, "G3"], ["G5", 1], ["F5", 1, "B3"], ["D5", 1], ["C5", 4, "C4"]
         ]
       },
       {
-        title: "⭐ Silent Night (Cozy Piano)",
-        tempoMs: 360,
+        title: "⭐ Silent Night (Cozy Piano)", tempoMs: 360,
         notes: [
           ["G4", 1.5, "C3"], ["A4", 0.5], ["G4", 1, "E3"], ["E4", 3, "G3"],
           ["G4", 1.5, "C3"], ["A4", 0.5], ["G4", 1, "E3"], ["E4", 3, "G3"],
-          ["D5", 2, "G3"], ["D5", 1], ["B4", 3, "D4"],
-          ["C5", 2, "C3"], ["C5", 1], ["G4", 3, "E3"],
+          ["D5", 2, "G3"], ["D5", 1], ["B4", 3, "D4"], ["C5", 2, "C3"], ["C5", 1], ["G4", 3, "E3"],
           ["A4", 2, "F3"], ["A4", 1], ["C5", 1.5, "A3"], ["B4", 0.5], ["A4", 1],
           ["G4", 1.5, "C3"], ["A4", 0.5], ["G4", 1, "E3"], ["E4", 3, "G3"],
           ["D5", 2, "G3"], ["D5", 1], ["F5", 1.5, "B3"], ["D5", 0.5], ["B4", 1],
@@ -1311,8 +1406,7 @@
         ]
       },
       {
-        title: "🎁 We Wish You a Merry Christmas",
-        tempoMs: 280,
+        title: "🎁 We Wish You a Merry Christmas", tempoMs: 280,
         notes: [
           ["G4", 1, "C3"], ["C5", 1, "E3"], ["C5", 0.5], ["D5", 0.5], ["C5", 0.5], ["B4", 0.5],
           ["A4", 1, "F3"], ["A4", 1], ["A4", 1, "A3"],
@@ -1325,11 +1419,7 @@
       }
     ];
 
-    let bgmPlaying = false;
-    let bgmTrackIdx = 0;
-    let bgmStepIdx = 0;
-    let bgmTimeout = null;
-    let bgmVolume = 0.45;
+    let bgmPlaying = false, bgmTrackIdx = 0, bgmStepIdx = 0, bgmTimeout = null, bgmVolume = 0.45;
 
     function playWarmBellNote(freq, durSec, vol) {
       const ctx = getAudioCtx();
@@ -1338,35 +1428,18 @@
       const filter = ctx.createBiquadFilter();
       filter.type = "lowpass";
       filter.frequency.setValueAtTime(1450, now);
-
-      const osc1 = ctx.createOscillator();
-      const osc2 = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc1.type = "sine";
-      osc2.type = "triangle";
-      osc1.frequency.setValueAtTime(freq, now);
-      osc2.frequency.setValueAtTime(freq * 2, now);
-
-      const g2 = ctx.createGain();
+      const osc1 = ctx.createOscillator(), osc2 = ctx.createOscillator(), gain = ctx.createGain(), g2 = ctx.createGain();
+      osc1.type = "sine"; osc2.type = "triangle";
+      osc1.frequency.setValueAtTime(freq, now); osc2.frequency.setValueAtTime(freq * 2, now);
       g2.gain.setValueAtTime(0.18, now);
-
       const peak = Math.max(0.001, vol * 0.14);
       gain.gain.setValueAtTime(0.0001, now);
       gain.gain.linearRampToValueAtTime(peak, now + 0.025);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.35, durSec * 1.35));
-
-      osc1.connect(filter);
-      osc2.connect(g2);
-      g2.connect(filter);
-      filter.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc1.start(now);
-      osc2.start(now);
+      osc1.connect(filter); osc2.connect(g2); g2.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+      osc1.start(now); osc2.start(now);
       const stopAt = now + Math.max(0.4, durSec * 1.45);
-      osc1.stop(stopAt);
-      osc2.stop(stopAt);
+      osc1.stop(stopAt); osc2.stop(stopAt);
     }
 
     function scheduleBgmStep() {
@@ -1374,16 +1447,11 @@
       const track = BGM_TRACKS[bgmTrackIdx];
       const [mel, beats, bass] = track.notes[bgmStepIdx];
       const durMs = beats * track.tempoMs;
-      const durSec = durMs / 1000;
-
-      if (mel && NOTE_FREQ[mel]) playWarmBellNote(NOTE_FREQ[mel], durSec, bgmVolume);
-      if (bass && NOTE_FREQ[bass]) playWarmBellNote(NOTE_FREQ[bass], durSec * 1.6, bgmVolume * 0.55);
-
+      if (mel && NOTE_FREQ[mel]) playWarmBellNote(NOTE_FREQ[mel], durMs / 1000, bgmVolume);
+      if (bass && NOTE_FREQ[bass]) playWarmBellNote(NOTE_FREQ[bass], (durMs / 1000) * 1.6, bgmVolume * 0.55);
       bgmStepIdx++;
       if (bgmStepIdx >= track.notes.length) {
-        bgmStepIdx = 0;
-        bgmTrackIdx = (bgmTrackIdx + 1) % BGM_TRACKS.length;
-        updateBgmUI();
+        bgmStepIdx = 0; bgmTrackIdx = (bgmTrackIdx + 1) % BGM_TRACKS.length; updateBgmUI();
       }
       bgmTimeout = setTimeout(scheduleBgmStep, durMs);
     }
@@ -1391,15 +1459,11 @@
     function updateBgmUI() {
       const track = BGM_TRACKS[bgmTrackIdx];
       const topBtn = document.getElementById("btnBgmToggle");
-      const cardBtn = document.getElementById("btnBgmPlayCard");
-      const pill = document.getElementById("bgmNowPlayingPill");
-      const nameEl = document.getElementById("bgmTrackName");
-
       topBtn.classList.toggle("playing", bgmPlaying);
       topBtn.textContent = bgmPlaying ? "🎵 BGM 재생중" : "🎵 캐럴 BGM";
-      cardBtn.textContent = bgmPlaying ? "⏸ BGM 일시정지" : "▶ 자체 캐럴 BGM 재생";
-      nameEl.textContent = track.title;
-      pill.textContent = bgmPlaying ? `🎶 재생 중: ${track.title}` : "🎵 대기 중 (상단 🎵 버튼 또는 B키)";
+      document.getElementById("btnBgmPlayCard").textContent = bgmPlaying ? "⏸ BGM 일시정지" : "▶ 자체 캐럴 BGM 재생";
+      document.getElementById("bgmTrackName").textContent = track.title;
+      document.getElementById("bgmNowPlayingPill").textContent = bgmPlaying ? `🎶 재생 중: ${track.title}` : "🎵 대기 중 (상단 🎵 버튼 또는 B키)";
     }
 
     function toggleBgm() {
@@ -1408,46 +1472,32 @@
       updateBgmUI();
       if (bgmPlaying) scheduleBgmStep();
     }
-
     function nextBgmTrack() {
-      bgmTrackIdx = (bgmTrackIdx + 1) % BGM_TRACKS.length;
-      bgmStepIdx = 0;
+      bgmTrackIdx = (bgmTrackIdx + 1) % BGM_TRACKS.length; bgmStepIdx = 0;
       if (bgmTimeout) { clearTimeout(bgmTimeout); bgmTimeout = null; }
-      bgmPlaying = true;
-      updateBgmUI();
-      scheduleBgmStep();
+      bgmPlaying = true; updateBgmUI(); scheduleBgmStep();
     }
-
     document.getElementById("btnBgmToggle").addEventListener("click", toggleBgm);
     document.getElementById("btnBgmPlayCard").addEventListener("click", toggleBgm);
     document.getElementById("btnBgmNext").addEventListener("click", nextBgmTrack);
     document.getElementById("btnBgmNextCard").addEventListener("click", nextBgmTrack);
-    document.getElementById("bgmVolumeSlider").addEventListener("input", e => {
-      bgmVolume = Number(e.target.value) / 100;
-    });
+    document.getElementById("bgmVolumeSlider").addEventListener("input", e => { bgmVolume = Number(e.target.value) / 100; });
 
     /* ======================================================================
-       WARM BOKEH SPARKLES & CONFETTI
+       BOKEH SPARKLES & CONFETTI
     ====================================================================== */
-    const snowCanvas = document.getElementById("snowCanvas");
-    const snowCtx = snowCanvas.getContext("2d");
-    const confettiCanvas = document.getElementById("confettiCanvas");
-    const confCtx = confettiCanvas.getContext("2d");
-
-    let sparkles = [];
-    let confettiParticles = [];
+    const snowCanvas = document.getElementById("snowCanvas"), snowCtx = snowCanvas.getContext("2d");
+    const confettiCanvas = document.getElementById("confettiCanvas"), confCtx = confettiCanvas.getContext("2d");
+    let sparkles = [], confettiParticles = [];
 
     function resizeCanvases() {
-      snowCanvas.width = window.innerWidth;
-      snowCanvas.height = window.innerHeight;
-      confettiCanvas.width = window.innerWidth;
-      confettiCanvas.height = window.innerHeight;
+      snowCanvas.width = window.innerWidth; snowCanvas.height = window.innerHeight;
+      confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight;
       if (sparkles.length === 0) {
         for (let i = 0; i < 55; i++) {
           const isBokeh = i < 16;
           sparkles.push({
-            x: Math.random() * snowCanvas.width,
-            y: Math.random() * snowCanvas.height,
+            x: Math.random() * snowCanvas.width, y: Math.random() * snowCanvas.height,
             r: isBokeh ? (Math.random() * 14 + 8) : (Math.random() * 2.5 + 1.2),
             vy: isBokeh ? (Math.random() * 0.22 + 0.08) : (Math.random() * 0.65 + 0.25),
             vx: (Math.random() - 0.5) * 0.3,
@@ -1465,15 +1515,10 @@
       const colors = ["#ffd452", "#e43b44", "#fff7e6", "#37995e", "#ff9f43", "#f8a5c2"];
       for (let i = 0; i < count; i++) {
         confettiParticles.push({
-          x: window.innerWidth * (0.2 + Math.random() * 0.6),
-          y: window.innerHeight * 0.25,
-          vx: (Math.random() - 0.5) * 14,
-          vy: (Math.random() - 0.85) * 14,
-          size: Math.random() * 9 + 5,
-          rot: Math.random() * Math.PI * 2,
-          vrot: (Math.random() - 0.5) * 0.24,
-          color: colors[i % colors.length],
-          life: 120 + Math.random() * 50
+          x: window.innerWidth * (0.2 + Math.random() * 0.6), y: window.innerHeight * 0.25,
+          vx: (Math.random() - 0.5) * 14, vy: (Math.random() - 0.85) * 14,
+          size: Math.random() * 9 + 5, rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.24,
+          color: colors[i % colors.length], life: 120 + Math.random() * 50
         });
       }
     }
@@ -1482,33 +1527,24 @@
       snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
       if (state.snowOn) {
         for (const f of sparkles) {
-          f.y -= f.vy;
-          f.x += f.vx + Math.sin((ts * 0.0008) + f.phase) * 0.25;
+          f.y -= f.vy; f.x += f.vx + Math.sin((ts * 0.0008) + f.phase) * 0.25;
           if (f.y < -25) { f.y = snowCanvas.height + 25; f.x = Math.random() * snowCanvas.width; }
           if (f.x > snowCanvas.width + 25) f.x = -25;
           if (f.x < -25) f.x = snowCanvas.width + 25;
-          const twinkle = 0.72 + 0.28 * Math.sin(ts * 0.002 + f.phase);
-          snowCtx.globalAlpha = f.a * twinkle;
+          snowCtx.globalAlpha = f.a * (0.72 + 0.28 * Math.sin(ts * 0.002 + f.phase));
           snowCtx.fillStyle = f.color;
-          snowCtx.beginPath();
-          snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          snowCtx.fill();
+          snowCtx.beginPath(); snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2); snowCtx.fill();
         }
         snowCtx.globalAlpha = 1;
       }
-
       confCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
       for (let i = confettiParticles.length - 1; i >= 0; i--) {
         const p = confettiParticles[i];
         p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.vx *= 0.99; p.rot += p.vrot; p.life--;
         if (p.life <= 0 || p.y > confettiCanvas.height + 40) { confettiParticles.splice(i, 1); continue; }
-        confCtx.save();
-        confCtx.translate(p.x, p.y);
-        confCtx.rotate(p.rot);
-        confCtx.globalAlpha = Math.min(1, p.life / 35);
-        confCtx.fillStyle = p.color;
-        confCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
-        confCtx.restore();
+        confCtx.save(); confCtx.translate(p.x, p.y); confCtx.rotate(p.rot);
+        confCtx.globalAlpha = Math.min(1, p.life / 35); confCtx.fillStyle = p.color;
+        confCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2); confCtx.restore();
       }
       requestAnimationFrame(animateVisuals);
     }
@@ -1522,6 +1558,7 @@
       saveState();
       document.querySelectorAll(".nav-tab").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tabId));
       document.querySelectorAll(".tab-panel").forEach(panel => panel.classList.toggle("active", panel.id === tabId));
+      if (tabId === "tab4") renderSnailTab();
     }
 
     document.querySelectorAll(".nav-tab").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
@@ -1547,9 +1584,6 @@
       if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
       else document.exitFullscreen?.().catch(() => {});
     }
-    document.getElementById("btnTvTest").addEventListener("click", () => openModal("tvTestModal"));
-    document.getElementById("btnTestChime").addEventListener("click", () => SFX.jingle());
-    document.getElementById("btnTestFanfare").addEventListener("click", () => { SFX.fanfare(); launchConfetti(110); });
 
     /* ======================================================================
        PARTICIPANTS MODAL
@@ -1559,8 +1593,8 @@
       body.innerHTML = state.couples.map((c, idx) => `
         <div class="form-row">
           <input type="text" class="text-input" id="cName_${idx}" value="${escapeHtml(c.name)}" placeholder="커플명" />
-          <input type="text" class="text-input" id="m1_${idx}" value="${escapeHtml(c.members[0])}" placeholder="멤버 1" />
-          <input type="text" class="text-input" id="m2_${idx}" value="${escapeHtml(c.members[1])}" placeholder="멤버 2" />
+          <input type="text" class="text-input" id="m1_${idx}" value="${escapeHtml(c.members[0])}" placeholder="남자 멤버" />
+          <input type="text" class="text-input" id="m2_${idx}" value="${escapeHtml(c.members[1])}" placeholder="여자 멤버" />
         </div>
       `).join("");
       openModal("playersModal");
@@ -1580,8 +1614,7 @@
       const map = {};
       oldPlayers.forEach((oldName, i) => { map[oldName] = newPlayers[i]; });
       state.dalmutiRanks = state.dalmutiRanks.map(n => map[n] || n);
-      shuffleTeams("split3v3", true);
-
+      state.snailOwners = state.snailOwners.map(n => map[n] || n);
       saveState();
       renderAll();
       closeModal("playersModal");
@@ -1594,14 +1627,14 @@
     const TIMELINE_ITEMS = [
       { time: "18:00 ~ 18:30", title: "🥂 웰컴 드링크 & 인사", desc: "일 소뇨 디 나탈레 트리 와인(화이트) 건배 · 가벼운 근황 토크 · 선물 한 곳에 모으기", jumpTab: null },
       { time: "18:30 ~ 19:30", title: "🍽️ 저녁 식사 & 벽난로 캐럴", desc: "몬테스 알파 레드 와인 · 배달 메인 & 핑거푸드 · 아래 크리스마스 플레이리스트 틀고 식사!", jumpTab: null },
-      { time: "19:30 ~ 20:30", title: "🎲 보드게임 빅매치 (팀전!)", desc: "텔레스트레이션 → 코드네임 픽처스(커플 해체 3:3!) → 달무티(계급전) / 라이어 게임", jumpTab: "tab2", jumpLabel: "규칙서 →" },
-      { time: "20:30 ~ 21:10", title: "🎁 1만 원 랜덤 선물 교환식", desc: "1만 원 이하 포장 선물 교환 타임! (보너스: 개봉 후 10초 홈쇼핑 영업 멘트)", jumpTab: null },
+      { time: "19:30 ~ 20:30", title: "🎲 보드게임 3경기 (개인 누적전)", desc: "1경기 텔레스트레이션(2:2:2) → 2경기 코드네임(남녀 3:3) → 3경기 달무티(개인전)", jumpTab: "tab2", jumpLabel: "규칙서 →" },
+      { time: "20:30 ~ 21:10", title: "🐌 달팽이 경주 & 선물 픽!", desc: "점수 순으로 달팽이 스카우트 → 경주 골인 순으로 테이블 위 1만 원 선물 선택! (+꼴찌 벌칙)", jumpTab: "tab4", jumpLabel: "달팽이 경주 →" },
       { time: "21:10 ~ END", title: "🥃 위스키 타임 & 자유 술자리", desc: "글렌드로낙 12년 셰리 싱글몰트(니트·온더락·하이볼) + 핑거푸드와 편안한 마무리 수다", jumpTab: null }
     ];
 
     const DRINKS = [
-      { id: "d1", emoji: "🍾", bg: "#fff1c7", name: "일 소뇨 디 나탈레 트리 와인 (화이트 스위트)", role: "오프닝 건배주 · 달콤하고 상쾌한 시작", tip: "❄️ 3~4시간 전 냉장 (오후 2~3시)", pillClass: "pill-blue" },
-      { id: "d2", emoji: "🥂", bg: "#fde2e3", name: "일 소뇨 디 나탈레 트리 와인 (로제)", role: "초반 달달한 와인 · 핑거푸드·과일 찰떡", tip: "❄️ 3~4시간 전 냉장 (오후 2~3시)", pillClass: "pill-red" },
+      { id: "d1", emoji: "🍾", bg: "#fff1c7", name: "일 소뇨 디 나탈레 트리 와인 (화이트 스위트)", role: "오프닝 건배주 · 달콤하고 상쾌한 시작", tip: "❄️ 3~4시간 전 냉장 (오후 1~2시)", pillClass: "pill-blue" },
+      { id: "d2", emoji: "🥂", bg: "#fde2e3", name: "일 소뇨 디 나탈레 트리 와인 (로제)", role: "초반 달달한 와인 · 핑거푸드·과일 찰떡", tip: "❄️ 3~4시간 전 냉장 (오후 1~2시)", pillClass: "pill-red" },
       { id: "d3", emoji: "🍷", bg: "#f6d7d9", name: "몬테스 알파 카베르네 소비뇽 (레드)", role: "저녁 식사 메인 페어링 · 치킨·피자·치즈 추천", tip: "🍷 30분~1시간 전 코르크 개봉(오후 5시)", pillClass: "pill-gold" },
       { id: "d4", emoji: "🥃", bg: "#f5e1bf", name: "글렌드로낙 12년 (셰리 싱글몰트 위스키)", role: "후반부 보드게임 & 자유 술자리 피날레", tip: "🧊 니트 · 온더락 · 무가당 탄산수 하이볼", pillClass: "pill-green" }
     ];
@@ -1622,9 +1655,7 @@
               </div>
               <div class="tl-desc">${item.desc}</div>
             </div>
-            <div>
-              ${item.jumpTab ? `<button class="btn btn-gold btn-xs jump-btn" data-tab="${item.jumpTab}">${item.jumpLabel}</button>` : ""}
-            </div>
+            <div>${item.jumpTab ? `<button class="btn btn-gold btn-xs jump-btn" data-tab="${item.jumpTab}">${item.jumpLabel}</button>` : ""}</div>
           </div>
         `;
       }).join("");
@@ -1636,9 +1667,7 @@
           saveState(); renderTab1(); SFX.tick();
         });
       });
-      tlContainer.querySelectorAll(".jump-btn").forEach(btn => {
-        btn.addEventListener("click", e => { e.stopPropagation(); switchTab(btn.dataset.tab); });
-      });
+      tlContainer.querySelectorAll(".jump-btn").forEach(btn => btn.addEventListener("click", e => { e.stopPropagation(); switchTab(btn.dataset.tab); }));
 
       const drinkContainer = document.getElementById("drinkList");
       drinkContainer.innerHTML = DRINKS.map(d => {
@@ -1651,9 +1680,7 @@
               <div class="drink-meta">${d.role}</div>
               <span class="pill ${d.pillClass}">${d.tip}</span>
             </div>
-            <button class="btn ${opened ? "btn-green" : "btn-ghost"} btn-xs drink-open-btn" data-id="${d.id}">
-              ${opened ? "오픈 완료 ✓" : "오픈 체크"}
-            </button>
+            <button class="btn ${opened ? "btn-green" : "btn-ghost"} btn-xs drink-open-btn" data-id="${d.id}">${opened ? "오픈 완료 ✓" : "오픈 체크"}</button>
           </div>
         `;
       }).join("");
@@ -1696,56 +1723,56 @@
     });
 
     /* ======================================================================
-       TAB 2: ILLUSTRATED BOARDGAME RULES & TEAM SHUFFLER
+       TAB 2: BOARDGAME RULES (CUSTOMIZED TO USER'S EXACT 3-GAME FORMAT!)
     ====================================================================== */
     const BOARDGAME_RULES = {
       telestrations: {
-        name: "🎨 텔레스트레이션 (Telestrations)",
+        name: "1경기 🎨 텔레스트레이션 (2:2:2 커플 나란히 페어전!)",
         img: "./img/bg_telestrations.jpg",
-        badges: ["6인 개인/커플전", "약 20분", "난이도 ★☆☆ (초간단)"],
-        tagline: "그림으로 하는 '고요 속의 외침'!\n못 그릴수록 레전드 탄생 😂",
-        oneliner: "고양이 그렸는데 옆 사람은 선인장으로 알아듣는 대환장 릴레이! 한 바퀴 돌고 돌아온 내 스케치북을 다 같이 공개하며 오열합니다.",
+        badges: ["1경기 · 2:2:2 커플전", "커플 나란히 앉기!", "금손 보너스 +2점"],
+        tagline: "커플 나란히 앉아서 콤보 플레이!\n앞사람 그림 유추 ↔ 애인이 바로 그리기 😂",
+        oneliner: "커플이 한 조가 되어 나란히 앉습니다! 한 명은 앞사람 그림을 보고 정답을 유추해 적고, 바로 옆 애인은 그 단어를 보고 60초 안에 그립니다!",
         steps: [
-          { num: "STEP 1", emoji: "✏️", title: "단어 보고 60초 그리기!", body: "제시어 1개를 몰래 적고 다음 장에 그림을 그립니다. (글자·초성·숫자 쓰기 절대 금지! 🚫)" },
-          { num: "STEP 2", emoji: "🔄", title: "넘겨서 단어 추측 → 또 그리기!", body: "왼쪽 사람에게 패스! 받은 사람은 앞장 그림만 보고 단어 추측 → 다음 사람은 또 그리기!" },
-          { num: "STEP 3", emoji: "🤣", title: "한 장씩 공개 & 범인 색출!", body: "내 스케치북이 돌아오면 첫 단어부터 마지막 그림까지 공개! 어디서 망했는지 범인을 찾으세요!" }
+          { num: "STEP 1 · 자리 배치", emoji: "💑", title: "커플 나란히! [유추] ↔ [그리기]", body: "커플끼리 옆에 앉아 역할을 나눕니다. 첫 제시어를 그려서 넘기면, 다음 커플의 [유추 담당]이 답을 적고 옆 [그림 담당] 애인이 그걸 그립니다!" },
+          { num: "STEP 2 · 60초 릴레이", emoji: "✏️", title: "글자·초성 금지! 오직 그림만!", body: "60초 타이머에 맞춰 스피디하게 그려서 옆 커플에게 넘깁니다. 애인이 이상하게 유추해도 묵묵히 그려내야 하는 게 포인트 🤣" },
+          { num: "STEP 3 · 공개 & 시상", emoji: "🎨", title: "원래 단어 생존 + 금손 화백 투표!", body: "한 바퀴 돌아오면 다 같이 공개! 끝까지 원래 단어를 살린 책의 커플 +2점씩, 그리고 '가장 잘 그린 금손 1명'에게 보너스 +2점!" }
         ],
-        teamTip: "💑 커플 2:2:2 / ⚡ 3:3 릴레이 점수 룰!\n• 원래 단어가 끝까지 살아남으면 +2점!\n• 다수결로 뽑은 '오늘의 최악의 화백(베스트 짤상)'에게 보너스 +2점!",
-        watchOut: "⚠️ 6인(짝수) 핵심 팁!\n• 첫 번째에 바로 [그리기]부터 시작해야 자기 책이 돌아왔을 때 딱 맞아요!\n• 고민하지 말고 60초 타이머로 스피디하게 넘겨야 100배 웃깁니다!"
+        teamTip: "🏆 1경기 공식 배점 (개인 누적 점수판 연동)\n• 원래 단어가 끝까지 살아남은 책 → 해당 커플 각자 +2점!\n• 다수결 투표 '가장 잘 그린 사람 (금손 화백상) 1명' → 보너스 +2점!",
+        watchOut: "⚠️ 이것만 지키면 꿀잼!\n• 글자, 숫자, 초성, 화살표로 힌트 쓰기 절대 금지! 🚫\n• 2라운드 진행 시 커플끼리 [유추 ↔ 그리기] 역할을 서로 바꿔서 한 판 더 하면 완벽!"
       },
       codenames: {
-        name: "🕵️ 코드네임 픽처스 (Codenames Pictures)",
+        name: "2경기 🕵️ 코드네임 픽처스 (3:3 남자팀 vs 여자팀!)",
         img: "./img/bg_codenames.jpg",
-        badges: ["3:3 팀전 필수!", "약 20분", "난이도 ★★☆ (꿀잼 두뇌전)"],
-        tagline: "단어 딱 1개로 그림 여러 장 연결!\n검정 해골(X) 찍으면 그 즉시 패배 💣",
-        oneliner: "바닥에 깔린 그림 20장 중 우리 팀 그림을 먼저 다 찾으면 승리! 팀장 1명이 힌트를 주고 요원 2명이 추리합니다.",
+        badges: ["2경기 · 3:3 남녀 팀전", "승리 팀 각자 +3점", "2판 추천!"],
+        tagline: "남자팀 vs 여자팀 자존심 대결!\n단어 1개로 그림 묶기 · 해골(X) 찍으면 폭사 💣",
+        oneliner: "바닥에 깔린 그림 20장 중 우리 팀 그림을 먼저 다 찾으면 승리! 남자 팀장 vs 여자 팀장이 단어 1개+숫자로 힌트를 줍니다.",
         steps: [
-          { num: "STEP 1", emoji: "🗺️", title: "팀장 1명 vs 요원 2명!", body: "3:3으로 나누고, 양 팀 팀장 2명만 정답 지도를 몰래 봅니다. (우리 팀 7~8장, 회색 4장, 암살자 X 1장!)" },
-          { num: "STEP 2", emoji: "🗣️", title: "'단어 1개 + 숫자' 힌트!", body: "팀장이 우리 팀 그림 여러 개를 묶는 단어 1개와 개수를 외칩니다! (예: '바다, 3!' / '겨울, 2!')" },
-          { num: "STEP 3", emoji: "👆", title: "맞히면 계속! 암살자는 즉사!", body: "우리 그림이면 계속 도전! 회색이면 턴 종료, 상대 그림이면 이적 😱, 검정 해골(X) 찍으면 즉시 패배!" }
+          { num: "STEP 1 · 팀장 vs 요원", emoji: "🗺️", title: "남자팀(1+2) vs 여자팀(1+2)!", body: "양 팀에서 팀장 1명씩 뽑아 정답 지도를 몰래 같이 봅니다. (우리 팀 그림 7~8장, 회색 시민 4장, 검정 암살자 X 1장!)" },
+          { num: "STEP 2 · 힌트 & 추리", emoji: "🗣️", title: "'단어 1개 + 숫자' 힌트!", body: "팀장이 우리 팀 그림 여러 개를 묶는 단어 1개와 개수를 외칩니다! (예: '바다, 3!' / '겨울, 2!') 요원 2명이 상의해서 터치!" },
+          { num: "STEP 3 · 맞히면 계속!", emoji: "👆", title: "회색은 종료, 해골(X)은 즉시 패배!", body: "우리 그림이면 계속 찍기! 회색이면 턴 종료, 상대 그림 찍으면 이적 😱, 검정 해골(X) 찍으면 그 즉시 상대팀 승리!" }
         ],
-        teamTip: "💔 '커플 강제 해체 3:3' 모드 강력 추천!\n• 애인이 상대팀일 때 토론 방해하고 눈치싸움하는 재미가 200%!\n• 승리 팀 +3점! (상대가 암살자 밟고 자폭하면 +4점!)",
-        watchOut: "⚠️ 팀장(스파이마스터) 절대 금지!\n• 요원이 틀린 그림을 짚으려 해도 한숨·눈짓·웃음 절대 금지! (철저한 포커페이스!)\n• 힌트는 무조건 1단어만! ('빨간 사과' ❌ → '사과' ⭕)"
+        teamTip: "🏆 2경기 공식 배점 (남녀 팀전)\n• 승리한 팀 3명 각자 +3점! (점수판에서 [👨 남자팀 +3] / [👩 여자팀 +3] 원클릭!)\n• 2판 진행 시 1승 1패가 되면 3경기 달무티가 완전 결승전!",
+        watchOut: "⚠️ 팀장(스파이마스터) 절대 금지!\n• 요원이 틀린 그림 짚으려 해도 한숨·눈짓·웃음 절대 금지! (포커페이스 필수)\n• 힌트는 무조건 1단어만! ('빨간 사과' ❌ → '사과' ⭕)"
       },
       dalmuti: {
-        name: "👑 달무티 (The Great Dalmuti)",
+        name: "3경기 👑 달무티 (6인 개인전 · 대역전 파이널!)",
         img: "./img/bg_dalmuti.jpg",
-        badges: ["6인 계급전", "약 15분", "난이도 ★☆☆ (중독성 최강)"],
-        tagline: "1등은 '대왕' 👑, 꼴찌는 '대농노' 😭!\n매 판 시작 전 세금 2장 상납!",
+        badges: ["3경기 · 6인 개인전", "1등 +5 ~ 6등 0점", "막판 대역전!"],
+        tagline: "1등은 '대왕' 👑(+5점), 꼴찌는 '대농노' 😭(0점)!\n매 판 시작 전 세금 2장 상납!",
         oneliner: "숫자가 낮을수록 최강! (1번=1장, 12번=12장) 같은 숫자 여러 장으로 이전 사람보다 낮은 숫자를 덮어 손패를 먼저 다 털면 대왕!",
         steps: [
-          { num: "STEP 1", emoji: "🃏", title: "1번 최강! 12번 최약!", body: "80장을 6명이 똑같이 나눠 가집니다. 숫자 1이 제일 세고(1장), 12가 제일 약합니다(12장). 광대 2장은 만능 조커!" },
-          { num: "STEP 2", emoji: "⬇️", title: "같은 장수 + 더 낮은 숫자!", body: "앞사람이 '9번 3장'을 내면, 다음 사람은 똑같이 '3장'이면서 9보다 낮은 숫자(예: 5번 3장)로 덮거나 패스!" },
-          { num: "STEP 3", emoji: "💰", title: "계급 이동 & 피눈물 세금!", body: "손패를 다 턴 순서대로 1등(대왕)~6등(대농노)! 다음 판 전, 6등은 제일 좋은 카드 2장을 1등에게 바칩니다 😂" }
+          { num: "STEP 1 · 카드 분배", emoji: "🃏", title: "1번 최강! 12번 최약!", body: "80장을 6명이 나눠 가집니다. 숫자 1이 제일 세고(1장), 12가 제일 약합니다(12장). 광대(조커) 2장은 만능 카드!" },
+          { num: "STEP 2 · 장수 맞춰 덮기", emoji: "⬇️", title: "같은 장수 + 더 낮은 숫자!", body: "앞사람이 '9번 3장'을 내면, 다음 사람은 똑같이 '3장'이면서 9보다 낮은 숫자(예: 5번 3장)로 덮거나 패스!" },
+          { num: "STEP 3 · 계급 & 세금!", emoji: "💰", title: "순위별 개인 점수 + 세금 2장!", body: "손패를 다 턴 순서대로 1등(+5점)~6등(0점)! 다음 판 시작 전, 6등은 제일 좋은 카드 2장을 1등에게 바칩니다 😂" }
         ],
-        teamTip: "💑 커플 2:2:2 합산 점수제!\n• 아래 계급판에 순위만 넣으면 대왕(6점)~대농노(1점) 커플 점수 자동 합산!\n• 보너스 룰: 대왕은 다음 판 끝날 때까지 대농노에게 물/얼음 심부름 1회 가능 👑",
-        watchOut: "🔥 대농노 희망편: '광대 2장 혁명!'\n• 시작할 때 손패에 어릿광대(조커) 2장이 모두 있으면 '혁명!!' 선언!\n• 평민~소농노 혁명 = 세금 면제! 대농노 혁명 = 계급 전체가 뒤집혀 꼴찌가 대왕 등극!!",
+        teamTip: "🏆 3경기 공식 배점 (개인전 직행!)\n• 1등(대왕) +5 · 2등 +4 · 3등 +3 · 4등 +2 · 5등 +1 · 6등 0점!\n• 매 판 끝날 때마다 아래 [계급판]에 이름 선택 → 버튼 한 번에 6인 개인 점수판 자동 합산!",
+        watchOut: "🔥 대농노 희망편: '광대 2장 혁명!'\n• 손패에 어릿광대(조커) 2장이 모두 있으면 '혁명!!' 선언 가능!\n• 평민~소농노 혁명 = 세금 면제! 대농노 혁명 = 계급 전체가 뒤집혀 꼴찌가 대왕 등극!!",
         hasDalmutiBoard: true
       },
       liar: {
-        name: "🤥 라이어 게임 (스마트폰 앱)",
+        name: "번외 🤥 라이어 게임 (스마트폰 앱)",
         img: "./img/bg_liar.jpg",
-        badges: ["6인 심리전", "약 10분", "난이도 ★☆☆ (준비물 제로)"],
+        badges: ["번외 · 6인 심리전", "시간 남을 때 한 판!", "바보 모드 강추"],
         tagline: "5명은 피자 🍕, 1명만 '???' 💦\n뻔뻔하게 연기해서 라이어를 찾아라!",
         oneliner: "우리 6명 중 딱 1명(라이어)만 제시어를 모릅니다! 한 줄씩 애매하게 설명한 뒤 땀 흘리는 거짓말쟁이를 지목하세요!",
         steps: [
@@ -1753,8 +1780,8 @@
           { num: "STEP 2", emoji: "💬", title: "한 줄씩 애매하게 설명!", body: "너무 쉬우면 라이어가 눈치채고, 너무 애매하면 시민인데 라이어로 몰립니다! 절묘한 수위 조절 필수!" },
           { num: "STEP 3", emoji: "👉", title: "지목 & 라이어 역전 찬스!", body: "하나·둘·셋에 라이어 동시 지목! 들킨 라이어가 제시어를 맞히면 극적 역전승! 못 맞히면 시민 전원 승리!" }
         ],
-        teamTip: "💘 앱에 [바보 모드]가 있다면 강력 추천!\n• 바보 모드 = 1명만 살짝 다른 단어(예: '피자' vs '치킨')를 받아서 자기가 라이어인 줄도 모르고 당당하게 헛소리 😂\n• 라이어 승리 +3점 / 시민 승리 시 전원 +1점!",
-        watchOut: "👀 3커플 심리전 꿀잼 포인트!\n• 자기 애인이 평소와 다르게 눈 피하거나 말 더듬으면 100% 라이어!\n• 애인 감싸주다간 '너네 둘이 짰지?!' 하고 커플 동반 의심받으니 냉정하게 배신하세요!"
+        teamTip: "💘 앱에 [바보 모드]가 있다면 강력 추천!\n• 바보 모드 = 1명만 살짝 다른 단어(예: '피자' vs '치킨')를 받아서 자기가 라이어인 줄도 모르고 당당하게 헛소리 😂",
+        watchOut: "👀 3커플 심리전 꿀잼 포인트!\n• 자기 애인이 평소와 다르게 눈 피하거나 말 더듬으면 100% 라이어!\n• 애인 감싸주다간 둘 다 의심받으니 냉정하게 배신하세요!"
       }
     };
 
@@ -1771,12 +1798,12 @@
 
       const players = getAllPlayers();
       const dalmutiTitles = [
-        { label: "👑 1등 대왕 (+6)", cls: "king" },
-        { label: "🎩 2등 소왕 (+5)", cls: "" },
-        { label: "🧑 3등 평민 (+4)", cls: "" },
-        { label: "🧑 4등 평민 (+3)", cls: "" },
-        { label: "🧹 5등 소농노 (+2)", cls: "" },
-        { label: "😭 6등 대농노 (+1)", cls: "peon" }
+        { label: "👑 1등 대왕 (+5)", cls: "king" },
+        { label: "🎩 2등 소왕 (+4)", cls: "" },
+        { label: "🧑 3등 평민 (+3)", cls: "" },
+        { label: "🧑 4등 평민 (+2)", cls: "" },
+        { label: "🧹 5등 소농노 (+1)", cls: "" },
+        { label: "😭 6등 대농노 (0)", cls: "peon" }
       ];
 
       let dalmutiHtml = "";
@@ -1784,8 +1811,8 @@
         dalmutiHtml = `
           <div class="dalmuti-ranks">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-              <strong style="font-family:var(--font-display); font-size:18px; color:var(--santa-red-dark);">👑 달무티 실시간 계급판 (커플 점수 자동 합산!)</strong>
-              <button class="btn btn-primary btn-xs" id="btnAwardDalmuti">🏆 계급 점수 점수판에 더하기!</button>
+              <strong style="font-family:var(--font-display); font-size:18px; color:var(--santa-red-dark);">👑 달무티 실시간 계급판 (6인 개인 점수 자동 합산!)</strong>
+              <button class="btn btn-primary btn-xs" id="btnAwardDalmuti">🏆 계급 점수 개인 점수판에 더하기!</button>
             </div>
             <div class="rank-grid">
               ${dalmutiTitles.map((r, i) => `
@@ -1832,7 +1859,7 @@
 
         <div class="rule-tips-grid">
           <div class="rule-tip-box team-variant">
-            <strong>🔥 팀전 / 파티 변형 꿀팁</strong>
+            <strong>🏆 공식 배점 & 진행 팁</strong>
             <div>${escapeHtml(g.teamTip).replace(/\n/g, "<br>")}</div>
           </div>
           <div class="rule-tip-box warning-box">
@@ -1843,10 +1870,7 @@
         ${dalmutiHtml}
       `;
 
-      document.getElementById("btnZoomRuleImg").addEventListener("click", () => {
-        openLightbox(g.img, g.name);
-        SFX.tick();
-      });
+      document.getElementById("btnZoomRuleImg").addEventListener("click", () => { openLightbox(g.img, g.name); SFX.tick(); });
 
       document.querySelectorAll(".dalmuti-sel").forEach(sel => {
         sel.addEventListener("change", e => {
@@ -1858,29 +1882,27 @@
       const awardBtn = document.getElementById("btnAwardDalmuti");
       if (awardBtn) {
         awardBtn.addEventListener("click", () => {
-          const ptsArr = [6, 5, 4, 3, 2, 1];
-          let awarded = 0;
+          const ptsArr = [5, 4, 3, 2, 1, 0];
+          const allP = getAllPlayers();
           const timeStr = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false });
-          const coupleGain = [0, 0, 0];
+          let awarded = 0;
           state.dalmutiRanks.forEach((playerName, rankIdx) => {
             if (!playerName) return;
-            const cIdx = state.couples.findIndex(c => c.members.includes(playerName));
-            if (cIdx >= 0) {
-              state.scores.couples[cIdx] = (state.scores.couples[cIdx] || 0) + ptsArr[rankIdx];
-              coupleGain[cIdx] += ptsArr[rankIdx];
+            const pIdx = allP.indexOf(playerName);
+            if (pIdx >= 0) {
+              const pts = ptsArr[rankIdx];
+              state.scores.solo[pIdx] = (state.scores.solo[pIdx] || 0) + pts;
+              if (pts > 0) state.scoreLog.unshift({ time: timeStr, name: `👑 달무티 ${rankIdx + 1}등 · ${playerName}`, delta: pts });
               awarded++;
             }
           });
           if (awarded === 0) return;
-          coupleGain.forEach((gPts, ci) => {
-            if (gPts > 0) state.scoreLog.unshift({ time: timeStr, name: `👑 달무티 · ${state.couples[ci].name}`, delta: gPts });
-          });
-          if (state.scoreLog.length > 15) state.scoreLog.length = 15;
-          state.scoreMode = "couples";
+          if (state.scoreLog.length > 20) state.scoreLog.length = 20;
+          state.scoreMode = "solo";
           saveState(); renderScoreboard(); renderScoreLog();
           SFX.fanfare(); launchConfetti(60);
-          awardBtn.textContent = "✅ 커플 점수판에 반영 완료!";
-          setTimeout(() => { awardBtn.textContent = "🏆 계급 점수 점수판에 더하기!"; }, 2000);
+          awardBtn.textContent = "✅ 6인 개인 점수판에 반영 완료!";
+          setTimeout(() => { awardBtn.textContent = "🏆 계급 점수 개인 점수판에 더하기!"; }, 2200);
         });
       }
     }
@@ -1888,7 +1910,9 @@
     document.querySelectorAll("#bgRuleTabs .bg-tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         state.activeBoardgame = btn.dataset.game;
-        saveState(); renderBoardgameStage(); SFX.tick();
+        if (btn.dataset.game === "telestrations") state.teamPreviewMode = "couples";
+        else if (btn.dataset.game === "codenames") state.teamPreviewMode = "gender";
+        saveState(); renderBoardgameStage(); renderTeamDisplay(); SFX.tick();
       });
     });
 
@@ -1899,40 +1923,25 @@
       toggleBigTimer();
     });
 
-    function shuffleTeams(mode, silent = false) {
+    function renderTeamDisplay() {
+      const box = document.getElementById("teamDisplayBox");
       let teams = [];
-      if (mode === "couples") {
+      if (state.teamPreviewMode === "gender") {
+        teams = [
+          { name: "👨 남자팀 (코드네임 3인)", color: "blue", members: getMenPlayers() },
+          { name: "👩 여자팀 (코드네임 3인)", color: "red", members: getWomenPlayers() }
+        ];
+      } else if (state.teamPreviewMode === "split" && state.customSplitTeams) {
+        teams = state.customSplitTeams;
+      } else {
         teams = state.couples.map((c, idx) => ({
-          name: `${["❤️", "💛", "💚"][idx]} ${c.name}`,
+          name: `${["❤️", "💛", "💚"][idx]} ${c.name} (유추 ↔ 그리기)`,
           color: ["red", "gold", "green"][idx],
           members: [...c.members]
         }));
-      } else if (mode === "split3v3") {
-        const red = [], green = [];
-        state.couples.forEach(c => {
-          if (Math.random() < 0.5) { red.push(c.members[0]); green.push(c.members[1]); }
-          else { red.push(c.members[1]); green.push(c.members[0]); }
-        });
-        teams = [
-          { name: "❤️ 산타 레드팀 (커플 해체!)", color: "red", members: red },
-          { name: "💚 트리 그린팀 (커플 해체!)", color: "green", members: green }
-        ];
-      } else {
-        const all = [...getAllPlayers()].sort(() => Math.random() - 0.5);
-        teams = [
-          { name: "❤️ 산타 레드팀 (완전 랜덤)", color: "red", members: all.slice(0, 3) },
-          { name: "💚 트리 그린팀 (완전 랜덤)", color: "green", members: all.slice(3, 6) }
-        ];
       }
-      state.shuffledTeams = { mode, teams };
-      saveState();
-      renderTeamDisplay();
-      if (!silent) { SFX.fanfare(); launchConfetti(55); }
-    }
 
-    function renderTeamDisplay() {
-      const box = document.getElementById("teamDisplayBox");
-      box.innerHTML = state.shuffledTeams.teams.map(t => `
+      box.innerHTML = teams.map(t => `
         <div class="team-roster-card ${t.color}">
           <div class="team-roster-title">
             <span>${escapeHtml(t.name)}</span>
@@ -1945,20 +1954,20 @@
       `).join("");
     }
 
-    document.getElementById("btnShuffleSplit").addEventListener("click", () => shuffleTeams("split3v3"));
-    document.getElementById("btnShuffleCouples").addEventListener("click", () => shuffleTeams("couples"));
-    document.getElementById("btnShuffleFullRandom").addEventListener("click", () => shuffleTeams("random3v3"));
-
-    document.getElementById("btnApplyTeamsToScore").addEventListener("click", () => {
-      const { mode, teams } = state.shuffledTeams;
-      if (mode === "couples") {
-        state.scoreMode = "couples";
-      } else {
-        state.scoreMode = "teams3v3";
-        state.scores.teams3v3Names = [teams[0].name, teams[1].name];
-        state.scores.teams3v3Sub = [teams[0].members.join(" · "), teams[1].members.join(" · ")];
-      }
-      saveState(); renderScoreboard(); switchTab("tab3"); SFX.reveal();
+    document.getElementById("btnShowCouples").addEventListener("click", () => { state.teamPreviewMode = "couples"; saveState(); renderTeamDisplay(); SFX.tick(); });
+    document.getElementById("btnShowGender").addEventListener("click", () => { state.teamPreviewMode = "gender"; saveState(); renderTeamDisplay(); SFX.tick(); });
+    document.getElementById("btnShowSplit").addEventListener("click", () => {
+      const red = [], green = [];
+      state.couples.forEach(c => {
+        if (Math.random() < 0.5) { red.push(c.members[0]); green.push(c.members[1]); }
+        else { red.push(c.members[1]); green.push(c.members[0]); }
+      });
+      state.customSplitTeams = [
+        { name: "❤️ 랜덤 레드팀 (커플 해체)", color: "red", members: red },
+        { name: "💚 랜덤 그린팀 (커플 해체)", color: "green", members: green }
+      ];
+      state.teamPreviewMode = "split";
+      saveState(); renderTeamDisplay(); SFX.fanfare(); launchConfetti(45);
     });
 
     /* ======================================================================
@@ -2017,26 +2026,38 @@
     });
 
     /* ======================================================================
-       TAB 3: BOARDGAME SCOREBOARD
+       TAB 3: INDIVIDUAL SCOREBOARD + QUICK GROUP AWARD
     ====================================================================== */
-    function addScoreByIndex(idx, delta) {
+    function addScoreByIndex(idx, delta, customLabel) {
       const mode = state.scoreMode;
-      let targetName = "";
+      let targetName = customLabel || "";
       if (mode === "couples") {
         state.scores.couples[idx] = (state.scores.couples[idx] || 0) + delta;
-        targetName = state.couples[idx].name;
+        if (!targetName) targetName = state.couples[idx].name;
       } else if (mode === "teams3v3") {
         state.scores.teams3v3[idx] = (state.scores.teams3v3[idx] || 0) + delta;
-        targetName = state.scores.teams3v3Names[idx];
+        if (!targetName) targetName = state.scores.teams3v3Names[idx];
       } else {
         state.scores.solo[idx] = (state.scores.solo[idx] || 0) + delta;
-        targetName = getAllPlayers()[idx];
+        if (!targetName) targetName = getAllPlayers()[idx];
       }
       const timeStr = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false });
       state.scoreLog.unshift({ time: timeStr, name: targetName, delta });
-      if (state.scoreLog.length > 15) state.scoreLog.length = 15;
+      if (state.scoreLog.length > 20) state.scoreLog.length = 20;
       saveState(); renderScoreboard(); renderScoreLog();
       if (delta > 0) SFX.scoreUp(); else SFX.scoreDown();
+    }
+
+    function awardGroupSolo(memberIndices, delta, label) {
+      state.scoreMode = "solo";
+      memberIndices.forEach(idx => {
+        state.scores.solo[idx] = (state.scores.solo[idx] || 0) + delta;
+      });
+      const timeStr = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false });
+      state.scoreLog.unshift({ time: timeStr, name: label, delta });
+      if (state.scoreLog.length > 20) state.scoreLog.length = 20;
+      saveState(); renderScoreboard(); renderScoreLog();
+      SFX.fanfare();
     }
 
     function renderScoreboard() {
@@ -2050,25 +2071,32 @@
         entries = state.couples.map((c, idx) => ({ idx, name: c.name, sub: c.members.join(" · "), score: state.scores.couples[idx] || 0 }));
       } else if (mode === "teams3v3") {
         grid.className = "scoreboard-grid cols-2";
-        entries = [0, 1].map(idx => ({
-          idx,
-          name: state.scores.teams3v3Names[idx],
-          sub: state.scores.teams3v3Sub[idx] || "3인 팀",
-          score: state.scores.teams3v3[idx] || 0
-        }));
+        entries = [
+          { idx: 0, name: state.scores.teams3v3Names[0], sub: getMenPlayers().join(" · "), score: state.scores.teams3v3[0] || 0 },
+          { idx: 1, name: state.scores.teams3v3Names[1], sub: getWomenPlayers().join(" · "), score: state.scores.teams3v3[1] || 0 }
+        ];
       } else {
         grid.className = "scoreboard-grid cols-6";
-        entries = getAllPlayers().map((p, idx) => ({ idx, name: p, sub: state.couples[Math.floor(idx / 2)].name, score: state.scores.solo[idx] || 0 }));
+        entries = getAllPlayers().map((p, idx) => ({
+          idx,
+          name: p,
+          sub: `${state.couples[Math.floor(idx / 2)].name} · ${idx % 2 === 0 ? "👨" : "👩"}`,
+          score: state.scores.solo[idx] || 0
+        }));
       }
 
-      const maxScore = Math.max(...entries.map(e => e.score));
-      const hasLeader = maxScore > 0;
+      const sortedScores = [...entries].map(e => e.score).sort((a, b) => b - a);
+      const maxScore = sortedScores[0];
+      const hasAnyScore = maxScore > 0;
+      const bottomCutoff = mode === "solo" && hasAnyScore ? sortedScores[4] : -99999;
 
       grid.innerHTML = entries.map(e => {
-        const isLeader = hasLeader && e.score === maxScore;
+        const isLeader = hasAnyScore && e.score === maxScore;
+        const isPenalty = mode === "solo" && hasAnyScore && !isLeader && e.score <= bottomCutoff;
         return `
-          <div class="team-card ${isLeader ? "leader" : ""}">
-            ${isLeader ? `<div class="leader-crown">👑</div>` : ""}
+          <div class="team-card ${isLeader ? "leader" : ""} ${isPenalty ? "penalty-zone" : ""}">
+            ${isLeader ? `<div class="rank-float-badge gold">👑 1등</div>` : ""}
+            ${isPenalty ? `<div class="rank-float-badge peach">🍑 벌칙권</div>` : ""}
             <input type="text" class="team-name-input" data-idx="${e.idx}" value="${escapeHtml(e.name)}" />
             <div class="team-members-sub">${escapeHtml(e.sub)}</div>
             <div class="team-score tabular">${e.score}</div>
@@ -2077,7 +2105,6 @@
               <button class="btn btn-green btn-xs sc-btn" data-idx="${e.idx}" data-delta="1">+1</button>
               <button class="btn btn-gold btn-xs sc-btn" data-idx="${e.idx}" data-delta="2">+2</button>
               <button class="btn btn-primary btn-xs sc-btn" data-idx="${e.idx}" data-delta="3">+3</button>
-              <button class="btn btn-primary btn-xs sc-btn" data-idx="${e.idx}" data-delta="5">+5</button>
             </div>
           </div>
         `;
@@ -2097,12 +2124,34 @@
           saveState(); renderAll();
         });
       });
+
+      // Quick Group Award Bar (adds straight into 6인 개인 누적!)
+      const quickBar = document.getElementById("quickAwardBar");
+      quickBar.style.display = mode === "solo" ? "flex" : "none";
+      quickBar.innerHTML = `
+        <div style="font-size:13px; font-weight:800; color:var(--santa-red-dark);">⚡ 단체전 점수 한 번에 주기 (개인 누적 자동 합산):</div>
+        <div style="display:flex; gap:7px; flex-wrap:wrap;">
+          ${state.couples.map((c, ci) => `
+            <button class="btn btn-gold btn-xs qa-couple" data-ci="${ci}">🎨 ${escapeHtml(c.name)} 각자 +2</button>
+          `).join("")}
+          <button class="btn btn-green btn-xs" id="qaMenWin">🕵️ 남자팀 각자 +3</button>
+          <button class="btn btn-primary btn-xs" id="qaWomenWin">🕵️ 여자팀 각자 +3</button>
+        </div>
+      `;
+      quickBar.querySelectorAll(".qa-couple").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const ci = Number(btn.dataset.ci);
+          awardGroupSolo([ci * 2, ci * 2 + 1], 2, `🎨 텔레스트레이션 · ${state.couples[ci].name} 전원`);
+        });
+      });
+      document.getElementById("qaMenWin")?.addEventListener("click", () => awardGroupSolo([0, 2, 4], 3, "🕵️ 코드네임 승 · 남자팀 전원"));
+      document.getElementById("qaWomenWin")?.addEventListener("click", () => awardGroupSolo([1, 3, 5], 3, "🕵️ 코드네임 승 · 여자팀 전원"));
     }
 
     function renderScoreLog() {
       const box = document.getElementById("scoreLogList");
       if (!state.scoreLog || state.scoreLog.length === 0) {
-        box.innerHTML = `<div style="text-align:center; padding:22px 10px; color:var(--ink-muted); font-size:13.5px; font-weight:700;">아직 기록이 없습니다. 보드게임이 끝나면 위에서 점수를 눌러주세요! 🎲</div>`;
+        box.innerHTML = `<div style="text-align:center; padding:22px 10px; color:var(--ink-muted); font-size:13.5px; font-weight:700;">아직 기록이 없습니다. 1경기부터 점수를 추가해 보세요! 🎲</div>`;
         return;
       }
       box.innerHTML = state.scoreLog.map(item => `
@@ -2114,12 +2163,7 @@
     }
 
     document.getElementById("btnClearScoreLog").addEventListener("click", () => { state.scoreLog = []; saveState(); renderScoreLog(); });
-    document.getElementById("btnScoreTimer60").addEventListener("click", () => {
-      document.getElementById("bigTimerTitle").textContent = "🎲 보드게임 60초 라운드 타이머!";
-      resetBigTimer(60);
-      document.getElementById("bigTimerOverlay").classList.add("open");
-      toggleBigTimer();
-    });
+    document.getElementById("btnGoSnailWithRank").addEventListener("click", () => switchTab("tab4"));
     document.querySelectorAll("#scoreModeSwitch button").forEach(btn => btn.addEventListener("click", () => {
       state.scoreMode = btn.dataset.mode; saveState(); renderScoreboard(); SFX.tick();
     }));
@@ -2130,17 +2174,288 @@
       saveState(); renderScoreboard();
     });
     document.getElementById("btnAnnounceWinner").addEventListener("click", () => {
-      const mode = state.scoreMode;
-      let items = [];
-      if (mode === "couples") items = state.couples.map((c, i) => ({ name: `${c.name} (${c.members.join("·")})`, score: state.scores.couples[i] || 0 }));
-      else if (mode === "teams3v3") items = [0, 1].map(i => ({ name: state.scores.teams3v3Names[i], score: state.scores.teams3v3[i] || 0 }));
-      else items = getAllPlayers().map((p, i) => ({ name: p, score: state.scores.solo[i] || 0 }));
-      const maxS = Math.max(...items.map(x => x.score));
-      const winners = items.filter(x => x.score === maxS);
+      const ranked = getSortedPlayersByScore();
+      const topScore = ranked[0].score;
+      const winners = ranked.filter(r => r.score === topScore);
+      const bottomTwo = ranked.slice(-2);
       document.getElementById("winnerNamesText").textContent = winners.map(w => w.name).join(" & ");
-      document.getElementById("winnerScoreText").textContent = `최종 점수: ${maxS}점 🎉`;
+      document.getElementById("winnerScoreText").textContent = `종합 1등 (${topScore}점) · 달팽이 1순위 선택권 + 선물 스틸 보험 1회! 👑`;
+      document.getElementById("penaltyBannerText").textContent = `🍑 꼴찌 2명 벌칙 당첨: [ ${bottomTwo.map(b => b.name).join(" & ")} ] — 엉덩이로 애인(본인) 이름 쓰기!! 🤣`;
       document.getElementById("winnerOverlay").classList.add("open");
       SFX.fanfare(); launchConfetti(150);
+    });
+
+    /* ======================================================================
+       TAB 4: SNAIL GRAND PRIX (6 BALANCED PERSONALITIES + SUBTLE HINTS!)
+    ====================================================================== */
+    const SNAILS = [
+      {
+        id: 0,
+        name: "1번 · 번개 껍질",
+        color: "#e43b44",
+        tag: "초반 승부사?",
+        hint: "출발 총소리만 울리면 무섭게 튀어나간다는 소문. 다만 중반에 당이 좀 떨어질 수도...",
+        style: "early"
+      },
+      {
+        id: 1,
+        name: "2번 · 뚝심 마라토너",
+        color: "#f2a922",
+        tag: "정속 주행",
+        hint: "화려한 기술은 없지만 묵묵히 제 페이스를 지키는 교과서 타입. 이변만 없다면 무난한 편.",
+        style: "steady"
+      },
+      {
+        id: 2,
+        name: "3번 · 막판 역전왕",
+        color: "#2c7a4b",
+        tag: "슬로우 스타터",
+        hint: "초반엔 산책하듯 느긋하게 기어가다 결승선이 보이면 갑자기 눈빛이 바뀐다고 함.",
+        style: "late"
+      },
+      {
+        id: 3,
+        name: "4번 · 야수의 심장",
+        color: "#8b5cf6",
+        tag: "하이리스크",
+        hint: "터지면 우주 1등, 안 터지면 소파에서 낮잠 행. 오늘 내 운세를 시험해보고 싶다면 픽!",
+        style: "gambler"
+      },
+      {
+        id: 4,
+        name: "5번 · 눈치 백단",
+        color: "#2563eb",
+        tag: "추월 본능",
+        hint: "남들 뒤꽁무니를 조용히 따라가다가 앞이 비면 슬쩍 치고 나가는 얌체 스타일.",
+        style: "rubberband"
+      },
+      {
+        id: 5,
+        name: "6번 · 럭키비키",
+        color: "#ec4899",
+        tag: "미스터리",
+        hint: "전적 데이터 없음. 이상하게 결정적인 순간마다 행운의 순풍이 불어온다는 제보가 있음.",
+        style: "lucky"
+      }
+    ];
+
+    let snailPos = [4, 4, 4, 4, 4, 4];
+    let snailRaceTimer = null;
+
+    function renderSnailTab() {
+      // Top Scout Order Banner (based on Boardgame 6인 개인 누적 score!)
+      const ranked = getSortedPlayersByScore();
+      const chipsEl = document.getElementById("scoutOrderChips");
+      chipsEl.innerHTML = `<span style="font-size:12.5px; color:#f4dec1; font-weight:800;">픽 순서:</span>` +
+        ranked.map((r, i) => `<span class="scout-chip ${i === 0 ? "first" : ""}">${i + 1}순위 ${escapeHtml(r.name)} (${r.score}점)</span>`).join("");
+
+      // 6 Snail Scout Cards
+      const players = getAllPlayers();
+      const scoutGrid = document.getElementById("snailScoutGrid");
+      scoutGrid.innerHTML = SNAILS.map((s, idx) => {
+        const owner = state.snailOwners[idx] || "";
+        return `
+          <div class="snail-card ${owner ? "picked" : ""}">
+            <div class="snail-card-head">
+              <div class="snail-name"><span style="color:${s.color};">🐌</span> ${s.name}</div>
+              <span class="pill pill-gold">${s.tag}</span>
+            </div>
+            <div class="snail-hint">💬 ${s.hint}</div>
+            <select class="gift-select snail-owner-sel" data-idx="${idx}">
+              <option value="">주인 선택 (1등부터 픽!)</option>
+              ${players.map(p => `<option value="${escapeHtml(p)}" ${owner === p ? "selected" : ""}>🐾 ${escapeHtml(p)}</option>`).join("")}
+            </select>
+          </div>
+        `;
+      }).join("");
+
+      scoutGrid.querySelectorAll(".snail-owner-sel").forEach(sel => {
+        sel.addEventListener("change", e => {
+          const idx = Number(e.target.dataset.idx);
+          const val = e.target.value;
+          // Prevent duplicate player picking two snails: clear previous slot if same player selected
+          if (val) {
+            state.snailOwners = state.snailOwners.map((o, i) => (i !== idx && o === val) ? "" : o);
+          }
+          state.snailOwners[idx] = val;
+          saveState();
+          renderSnailTab();
+          SFX.tick();
+        });
+      });
+
+      renderSnailTrack();
+      renderPodium();
+    }
+
+    function renderSnailTrack() {
+      const track = document.getElementById("snailTrack");
+      track.innerHTML = `<div class="finish-line"></div>` + SNAILS.map((s, idx) => {
+        const owner = state.snailOwners[idx] || "주인 미정";
+        const finIdx = state.snailFinishOrder.findIndex(f => f.snailIdx === idx);
+        const finBadge = finIdx >= 0 ? ` 🏆${finIdx + 1}등` : "";
+        return `
+          <div class="snail-lane">
+            <div class="snail-lane-label">
+              <div class="snail-lane-title">${s.name}${finBadge}</div>
+              <div class="snail-lane-owner">🐾 ${escapeHtml(owner)}</div>
+            </div>
+            <div class="lane-bar">
+              <div class="lane-trail" style="width:${snailPos[idx]}%; background:${s.color};"></div>
+              <div class="snail-token" style="left:${snailPos[idx]}%;">🐌</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderPodium() {
+      const grid = document.getElementById("podiumGrid");
+      grid.innerHTML = [0, 1, 2, 3, 4, 5].map(i => {
+        const rec = state.snailFinishOrder[i];
+        const title = i === 0 ? "🥇 1순위 선물 픽!" : `${i + 1}순위 선물 픽`;
+        return `
+          <div class="podium-slot ${rec ? "filled" : ""} ${i === 0 && rec ? "rank1" : ""}">
+            <div style="font-size:12px; color:var(--ink-cinnamon); font-weight:800;">${title}</div>
+            <div style="font-family:var(--font-display); font-size:19px; color:var(--ink-brown); margin-top:3px;">
+              ${rec ? escapeHtml(rec.owner) : "—"}
+            </div>
+            ${rec ? `<div style="font-size:11.5px; color:var(--santa-red-dark); font-weight:700;">${SNAILS[rec.snailIdx].name}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function resetSnailRace() {
+      if (snailRaceTimer) { clearInterval(snailRaceTimer); snailRaceTimer = null; }
+      snailPos = [4, 4, 4, 4, 4, 4];
+      state.snailFinishOrder = [];
+      saveState();
+      document.getElementById("btnStartSnailRace").disabled = false;
+      document.getElementById("raceCommentary").textContent = "🐌 6마리 달팽이가 출발선에 정렬했습니다! [🏁 그랑프리 출발!!]을 눌러주세요!";
+      renderSnailTrack();
+      renderPodium();
+    }
+
+    document.getElementById("btnRandomAssignSnails").addEventListener("click", () => {
+      const shuffled = [...getAllPlayers()].sort(() => Math.random() - 0.5);
+      state.snailOwners = shuffled;
+      saveState(); renderSnailTab(); SFX.reveal();
+    });
+    document.getElementById("btnClearSnails").addEventListener("click", () => {
+      state.snailOwners = ["", "", "", "", "", ""];
+      saveState(); renderSnailTab();
+    });
+    document.getElementById("btnResetSnailRace").addEventListener("click", resetSnailRace);
+
+    document.getElementById("btnStartSnailRace").addEventListener("click", () => {
+      if (snailRaceTimer) return;
+      // Auto-fill unassigned snails with remaining players so race can always start cleanly
+      const allP = getAllPlayers();
+      const unassigned = allP.filter(p => !state.snailOwners.includes(p)).sort(() => Math.random() - 0.5);
+      state.snailOwners = state.snailOwners.map(o => o || unassigned.shift() || "게스트");
+
+      snailPos = [4, 4, 4, 4, 4, 4];
+      state.snailFinishOrder = [];
+      saveState();
+      renderSnailTab();
+
+      // Give every snail a hidden per-race luck jitter so EVERY race is genuinely unpredictable!
+      const raceLuck = SNAILS.map(() => 0.88 + Math.random() * 0.24);
+      document.getElementById("btnStartSnailRace").disabled = true;
+      document.getElementById("raceCommentary").textContent = "🏁 탕!! 6마리 달팽이가 1만 원 선물을 향해 출발했습니다!!";
+      SFX.fanfare();
+
+      let tick = 0;
+      snailRaceTimer = setInterval(() => {
+        tick++;
+        const maxPos = Math.max(...snailPos);
+        let eventPosted = false;
+
+        SNAILS.forEach((s, idx) => {
+          if (state.snailFinishOrder.some(f => f.snailIdx === idx)) return;
+          const pos = snailPos[idx];
+          const owner = state.snailOwners[idx];
+          let step = (0.7 + Math.random() * 1.9) * raceLuck[idx];
+
+          // Balanced personality curves (roughly equal expected speed, super dramatic swings!)
+          if (s.style === "early") {
+            step *= pos < 45 ? 1.24 : (pos < 75 ? 0.80 : 1.02);
+          } else if (s.style === "steady") {
+            step = (1.28 + Math.random() * 0.72) * raceLuck[idx];
+          } else if (s.style === "late") {
+            step *= pos < 45 ? 0.76 : (pos < 65 ? 1.05 : 1.38);
+            if (!eventPosted && pos > 62 && pos < 72 && Math.random() < 0.25) {
+              document.getElementById("raceCommentary").textContent = `🔥 [${owner}]의 막판 역전왕, 눈빛이 돌변하며 폭풍 추격!!`;
+              SFX.boost(); eventPosted = true;
+            }
+          } else if (s.style === "gambler") {
+            const roll = Math.random();
+            if (roll < 0.14) {
+              step = 4.6;
+              if (!eventPosted) {
+                document.getElementById("raceCommentary").textContent = `⚡ [${owner}]의 야수의 심장! 대박 크리티컬 부스터 발동!!`;
+                SFX.boost(); eventPosted = true;
+              }
+            } else if (roll > 0.86) {
+              step = -0.3;
+              if (!eventPosted) {
+                document.getElementById("raceCommentary").textContent = `💤 [${owner}]의 야수의 심장, 갑자기 0.5초 낮잠 중... 어?!`;
+                SFX.slip(); eventPosted = true;
+              }
+            }
+          } else if (s.style === "rubberband") {
+            const gap = maxPos - pos;
+            step += gap > 8 ? 0.65 : -0.18;
+          } else if (s.style === "lucky") {
+            if (Math.random() < 0.16) {
+              step += 2.6;
+              if (!eventPosted) {
+                document.getElementById("raceCommentary").textContent = `🍀 [${owner}]의 럭키비키에게 정체불명의 순풍이 붑니다!!`;
+                SFX.boost(); eventPosted = true;
+              }
+            }
+          }
+
+          // Random fun mid-race slip/boost flavor
+          if (!eventPosted && tick % 14 === 0 && Math.random() < 0.35) {
+            if (Math.random() < 0.5) {
+              step += 2.2;
+              document.getElementById("raceCommentary").textContent = `🍷 [${owner}]의 ${s.name.split("· ")[1]}, 와인 향기 맡고 텐션 업!!`;
+              SFX.boost();
+            } else {
+              step -= 0.9;
+              document.getElementById("raceCommentary").textContent = `🍌 [${owner}]의 ${s.name.split("· ")[1]}, 감자칩 부스러기에 살짝 미끄러짐!`;
+              SFX.slip();
+            }
+            eventPosted = true;
+          }
+
+          snailPos[idx] = Math.max(4, Math.min(93, snailPos[idx] + step));
+
+          if (snailPos[idx] >= 93) {
+            state.snailFinishOrder.push({ snailIdx: idx, owner });
+            SFX.scoreUp();
+            if (state.snailFinishOrder.length === 1) {
+              document.getElementById("raceCommentary").textContent = `🏆 1등 골인!! [ ${owner} ] 1순위 선물 선택권 획득!! 🎉`;
+              launchConfetti(85);
+            }
+          }
+        });
+
+        renderSnailTrack();
+        renderPodium();
+
+        if (state.snailFinishOrder.length === SNAILS.length) {
+          clearInterval(snailRaceTimer);
+          snailRaceTimer = null;
+          document.getElementById("btnStartSnailRace").disabled = false;
+          saveState();
+          document.getElementById("raceCommentary").textContent = `🎉 경주 종료! 1등 [ ${state.snailFinishOrder[0].owner} ]부터 차례대로 원하는 선물을 골라주세요! 🎁`;
+          SFX.fanfare();
+          launchConfetti(120);
+        }
+      }, 150);
     });
 
     /* ======================================================================
@@ -2155,7 +2470,7 @@
         document.querySelectorAll(".modal-backdrop.open, .big-timer-overlay.open, .winner-overlay.open").forEach(el => el.classList.remove("open"));
         return;
       }
-      if (["0", "1", "2", "3"].includes(e.key)) switchTab("tab" + e.key);
+      if (["0", "1", "2", "3", "4"].includes(e.key)) switchTab("tab" + e.key);
       else if (e.key.toLowerCase() === "f") toggleFullscreen();
       else if (e.key.toLowerCase() === "m") toggleSound();
       else if (e.key.toLowerCase() === "b") toggleBgm();
@@ -2179,6 +2494,7 @@
       updateBigTimerUI();
       renderScoreboard();
       renderScoreLog();
+      renderSnailTab();
       switchTab(state.activeTab || "tab0");
     }
 
