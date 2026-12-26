@@ -797,6 +797,124 @@
     }
     .winner-overlay.open { display: flex; }
 
+    /* Fullscreen Snail Stadium Overlay */
+    .snail-fs-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 305;
+      background:
+        radial-gradient(circle at 18% 10%, rgba(255, 212, 82, 0.24), transparent 36%),
+        radial-gradient(circle at 82% 12%, rgba(201, 36, 45, 0.24), transparent 38%),
+        linear-gradient(160deg, #21100b 0%, #3a1e15 55%, #26130d 100%);
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px 32px 24px;
+      gap: 14px;
+    }
+    .snail-fs-overlay.open { display: flex; }
+    .snail-fs-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .snail-fs-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 2.6vw, 40px);
+      color: var(--butter-gold);
+      text-shadow: 0 3px 0 #5b140d;
+    }
+    .snail-fs-track {
+      flex: 1;
+      background: rgba(25, 11, 7, 0.55);
+      border: 3.5px dashed var(--butter-gold);
+      border-radius: 26px;
+      padding: 18px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.4);
+    }
+    .snail-fs-track .finish-line {
+      right: 48px;
+      width: 16px;
+    }
+    .snail-fs-lane {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      align-items: center;
+      gap: 18px;
+      background: rgba(255, 247, 230, 0.08);
+      border: 1.5px solid rgba(255, 212, 82, 0.22);
+      border-radius: 18px;
+      padding: 8px 18px;
+      position: relative;
+      z-index: 2;
+    }
+    .snail-fs-lane.finished {
+      background: rgba(255, 212, 82, 0.16);
+      border-color: var(--butter-gold);
+    }
+    .snail-fs-owner {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 1.8vw, 28px);
+      color: #fffaf0;
+      line-height: 1.15;
+    }
+    .snail-fs-sname {
+      font-size: clamp(13px, 1vw, 15px);
+      color: var(--butter-gold);
+      font-weight: 800;
+      margin-top: 2px;
+    }
+    .snail-fs-bar {
+      position: relative;
+      height: 54px;
+      background: rgba(0, 0, 0, 0.34);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .snail-fs-token {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%) scaleX(-1);
+      font-size: clamp(36px, 3.2vw, 48px);
+      transition: left 0.14s linear;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
+      user-select: none;
+    }
+    .snail-fs-commentary {
+      background: var(--cream);
+      border: 3px dashed var(--santa-red);
+      border-radius: 18px;
+      padding: 14px 22px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2vw, 32px);
+      color: var(--santa-red-dark);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+    }
+    .countdown-splash {
+      position: absolute;
+      inset: 0;
+      background: rgba(25, 10, 6, 0.72);
+      z-index: 20;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: clamp(90px, 18vw, 200px);
+      color: var(--butter-gold);
+      text-shadow: 0 10px 0 #701016, 0 20px 50px rgba(0,0,0,0.6);
+    }
+    .countdown-splash.show { display: flex; }
+
     @media (max-width: 1180px) {
       .welcome-grid, .grid-t1, .grid-bg, .rule-visual-hero, .score-bottom-grid, .snail-layout { grid-template-columns: 1fr; }
       .rule-steps, .rule-tips-grid, .rank-grid { grid-template-columns: 1fr; }
@@ -1032,7 +1150,7 @@
             <div style="margin-top:14px; background:#f7e7c8; border:1.5px dashed rgba(140,74,43,0.35); border-radius:14px; padding:12px 14px; font-size:13px; line-height:1.6; font-weight:700; color:var(--ink-brown);">
               <strong style="color:var(--santa-red-dark); display:block; margin-bottom:4px;">🏆 최종 우승 & 벌칙 규칙</strong>
               • <b>1~3경기 개인 누적 점수</b>로 1등~6등 확정!<br>
-              • <b>👑 상위권 혜택</b>: 1등부터 <b>달팽이 경주 선수 우선 스카우트</b> + <b>1등 전용 '선물 스틸(맞교환) 1회 보험권'</b>!<br>
+              • <b>👑 상위권 혜택</b>: <b>보드게임 점수 1등 → 6등 순서대로</b> 힌트를 보고 원하는 <b>달팽이를 먼저 선택!</b><br>
               • <b>🍑 꼴찌 2명 벌칙</b>: 나란히 서서 <b>엉덩이로 본인 이름 쓰기!</b> 🤣
             </div>
           </div>
@@ -1087,7 +1205,7 @@
               </div>
               <div class="bg-scoring-card">
                 <strong>🎁 보상 & 🍑 꼴찌 벌칙</strong>
-                <span>• 1등~6등 순으로 <b>달팽이 우선 선택</b> + 1등 <b>스틸 보험권 1회</b><br>• 꼴찌 2명: <b>엉덩이로 본인 이름 쓰기!</b></span>
+                <span>• 보드게임 <b>1등~6등 순으로 달팽이 먼저 선택!</b><br>• 꼴찌 2명: <b>엉덩이로 본인 이름 쓰기!</b></span>
               </div>
             </div>
           </div>
@@ -1142,7 +1260,7 @@
                 <h2 class="card-title" style="font-size:22px;">🏁 실시간 달팽이 경기장</h2>
                 <div class="card-subtitle">결승선을 통과하는 순서대로 1번 → 6번 선물을 먼저 고릅니다!</div>
               </div>
-              <span class="pill pill-gold">👑 보드게임 1등: 스틸 보험 1회!</span>
+              <button class="btn btn-gold btn-sm" id="btnOpenSnailFs">📺 경주장 전체화면</button>
             </div>
 
             <div class="snail-track" id="snailTrack">
@@ -1150,11 +1268,11 @@
             </div>
 
             <div class="race-commentary" id="raceCommentary">
-              🐌 왼쪽에서 6명이 각자 달팽이를 고른 뒤 [🏁 그랑프리 출발!!]을 눌러주세요!
+              🐌 왼쪽에서 점수 순서대로 달팽이를 고른 뒤 [🏁 전체화면 그랑프리 출발!!]을 눌러주세요!
             </div>
 
             <div style="display:flex; gap:10px; justify-content:center; margin-top:12px; flex-wrap:wrap;">
-              <button class="btn btn-primary" id="btnStartSnailRace" style="font-size:17px; padding:12px 30px;">🏁 달팽이 그랑프리 출발!!</button>
+              <button class="btn btn-primary" id="btnStartSnailRace" style="font-size:17px; padding:12px 28px;">🏁 전체화면 그랑프리 출발!!</button>
               <button class="btn btn-ghost btn-sm" id="btnResetSnailRace">↺ 출발선 재정렬</button>
             </div>
 
@@ -1220,6 +1338,28 @@
       <button class="btn btn-gold" style="font-size:18px; padding:14px 28px;" id="btnBigTimerToggle">▶ 시작 (Space)</button>
       <button class="btn btn-primary" style="font-size:18px; padding:14px 24px;" id="btnBigTimerReset">↺ 리셋</button>
       <button class="btn btn-ghost" style="font-size:18px; padding:14px 24px;" id="btnBigTimerClose">✕ 닫기 (ESC)</button>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN SNAIL STADIUM OVERLAY -->
+  <div class="snail-fs-overlay" id="snailRaceOverlay">
+    <div class="snail-fs-header">
+      <div class="snail-fs-title">🐌 원빈이네 달팽이 그랑프리 LIVE 🏁</div>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span class="pill pill-gold tabular" id="snailFsClock" style="font-size:17px; padding:6px 14px;">⏱️ 0.0초</span>
+        <button class="btn btn-primary" id="btnFsStartRace">🏁 출발!!</button>
+        <button class="btn btn-gold btn-sm" id="btnFsResetRace">↺ 재정렬</button>
+        <button class="btn btn-ghost btn-sm" id="btnFsCloseRace">✕ 닫기 (ESC)</button>
+      </div>
+    </div>
+
+    <div class="snail-fs-track" id="snailFsTrack">
+      <div class="finish-line"></div>
+      <div class="countdown-splash" id="snailCountdownSplash">3</div>
+    </div>
+
+    <div class="snail-fs-commentary" id="snailFsCommentary">
+      🐌 6마리 달팽이가 출발선에 섰습니다! [🏁 출발!!] 버튼을 눌러주세요!
     </div>
   </div>
 
@@ -2179,7 +2319,7 @@
       const winners = ranked.filter(r => r.score === topScore);
       const bottomTwo = ranked.slice(-2);
       document.getElementById("winnerNamesText").textContent = winners.map(w => w.name).join(" & ");
-      document.getElementById("winnerScoreText").textContent = `종합 1등 (${topScore}점) · 달팽이 1순위 선택권 + 선물 스틸 보험 1회! 👑`;
+      document.getElementById("winnerScoreText").textContent = `종합 1등 (${topScore}점) · 1순위 달팽이 선택권 획득! 👑`;
       document.getElementById("penaltyBannerText").textContent = `🍑 꼴찌 2명 벌칙 당첨: [ ${bottomTwo.map(b => b.name).join(" & ")} ] — 엉덩이로 본인 이름 쓰기!! 🤣`;
       document.getElementById("winnerOverlay").classList.add("open");
       SFX.fanfare(); launchConfetti(150);
@@ -2241,15 +2381,25 @@
 
     let snailPos = [4, 4, 4, 4, 4, 4];
     let snailRaceTimer = null;
+    let snailRaceStartTs = 0;
+    let snailCountdownRunning = false;
+
+    function setRaceCommentary(text) {
+      document.getElementById("raceCommentary").textContent = text;
+      document.getElementById("snailFsCommentary").textContent = text;
+    }
+
+    function setRaceStartDisabled(disabled) {
+      document.getElementById("btnStartSnailRace").disabled = disabled;
+      document.getElementById("btnFsStartRace").disabled = disabled;
+    }
 
     function renderSnailTab() {
-      // Top Scout Order Banner (based on Boardgame 6인 개인 누적 score!)
       const ranked = getSortedPlayersByScore();
       const chipsEl = document.getElementById("scoutOrderChips");
       chipsEl.innerHTML = `<span style="font-size:12.5px; color:#f4dec1; font-weight:800;">픽 순서:</span>` +
         ranked.map((r, i) => `<span class="scout-chip ${i === 0 ? "first" : ""}">${i + 1}순위 ${escapeHtml(r.name)} (${r.score}점)</span>`).join("");
 
-      // 6 Snail Scout Cards
       const players = getAllPlayers();
       const scoutGrid = document.getElementById("snailScoutGrid");
       scoutGrid.innerHTML = SNAILS.map((s, idx) => {
@@ -2273,10 +2423,7 @@
         sel.addEventListener("change", e => {
           const idx = Number(e.target.dataset.idx);
           const val = e.target.value;
-          // Prevent duplicate player picking two snails: clear previous slot if same player selected
-          if (val) {
-            state.snailOwners = state.snailOwners.map((o, i) => (i !== idx && o === val) ? "" : o);
-          }
+          if (val) state.snailOwners = state.snailOwners.map((o, i) => (i !== idx && o === val) ? "" : o);
           state.snailOwners[idx] = val;
           saveState();
           renderSnailTab();
@@ -2289,11 +2436,12 @@
     }
 
     function renderSnailTrack() {
+      const medals = ["🥇 1등!", "🥈 2등!", "🥉 3등!", "4등", "5등", "6등"];
       const track = document.getElementById("snailTrack");
       track.innerHTML = `<div class="finish-line"></div>` + SNAILS.map((s, idx) => {
         const owner = state.snailOwners[idx] || "주인 미정";
         const finIdx = state.snailFinishOrder.findIndex(f => f.snailIdx === idx);
-        const finBadge = finIdx >= 0 ? ` 🏆${finIdx + 1}등` : "";
+        const finBadge = finIdx >= 0 ? ` ${medals[finIdx]}` : "";
         return `
           <div class="snail-lane">
             <div class="snail-lane-label">
@@ -2307,6 +2455,30 @@
           </div>
         `;
       }).join("");
+
+      // Sync Fullscreen Stadium Track
+      const fsTrack = document.getElementById("snailFsTrack");
+      const splashEl = document.getElementById("snailCountdownSplash");
+      const lanesHtml = SNAILS.map((s, idx) => {
+        const owner = state.snailOwners[idx] || "주인 미정";
+        const finIdx = state.snailFinishOrder.findIndex(f => f.snailIdx === idx);
+        const finBadge = finIdx >= 0 ? `<span class="pill pill-gold" style="margin-left:6px;">${medals[finIdx]}</span>` : "";
+        return `
+          <div class="snail-fs-lane ${finIdx >= 0 ? "finished" : ""}">
+            <div>
+              <div class="snail-fs-owner">🐾 ${escapeHtml(owner)} ${finBadge}</div>
+              <div class="snail-fs-sname">${s.name} · ${s.tag}</div>
+            </div>
+            <div class="snail-fs-bar">
+              <div class="lane-trail" style="width:${snailPos[idx]}%; background:${s.color}; opacity:0.55;"></div>
+              <div class="snail-fs-token" style="left:${snailPos[idx]}%;">🐌</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      fsTrack.innerHTML = `<div class="finish-line"></div>` + lanesHtml;
+      fsTrack.appendChild(splashEl);
     }
 
     function renderPodium() {
@@ -2328,13 +2500,163 @@
 
     function resetSnailRace() {
       if (snailRaceTimer) { clearInterval(snailRaceTimer); snailRaceTimer = null; }
+      snailCountdownRunning = false;
+      document.getElementById("snailCountdownSplash").classList.remove("show");
       snailPos = [4, 4, 4, 4, 4, 4];
       state.snailFinishOrder = [];
       saveState();
-      document.getElementById("btnStartSnailRace").disabled = false;
-      document.getElementById("raceCommentary").textContent = "🐌 6마리 달팽이가 출발선에 정렬했습니다! [🏁 그랑프리 출발!!]을 눌러주세요!";
+      setRaceStartDisabled(false);
+      document.getElementById("snailFsClock").textContent = "⏱️ 0.0초";
+      setRaceCommentary("🐌 6마리 달팽이가 출발선에 정렬했습니다! [🏁 출발!!] 버튼을 눌러주세요!");
       renderSnailTrack();
       renderPodium();
+    }
+
+    function startSnailGrandPrix() {
+      if (snailRaceTimer || snailCountdownRunning) return;
+      const allP = getAllPlayers();
+      const unassigned = allP.filter(p => !state.snailOwners.includes(p)).sort(() => Math.random() - 0.5);
+      state.snailOwners = state.snailOwners.map(o => o || unassigned.shift() || "게스트");
+
+      snailPos = [4, 4, 4, 4, 4, 4];
+      state.snailFinishOrder = [];
+      saveState();
+      renderSnailTab();
+
+      // Open Fullscreen Stadium immediately!
+      document.getElementById("snailRaceOverlay").classList.add("open");
+      setRaceStartDisabled(true);
+      snailCountdownRunning = true;
+      document.getElementById("snailFsClock").textContent = "⏱️ 준비!";
+
+      const splash = document.getElementById("snailCountdownSplash");
+      const counts = ["3", "2", "1", "출발!! 🏁"];
+      counts.forEach((txt, i) => {
+        setTimeout(() => {
+          if (!snailCountdownRunning) return;
+          splash.textContent = txt;
+          splash.classList.add("show");
+          if (i < 3) {
+            SFX.beep();
+            setRaceCommentary(`🥁 카운트다운... ${txt}!`);
+          } else {
+            SFX.fanfare();
+            setRaceCommentary("🏁 탕!! 6마리 달팽이가 1만 원 선물을 향해 출발했습니다!!");
+            setTimeout(() => {
+              splash.classList.remove("show");
+              snailCountdownRunning = false;
+              runSnailRaceLoop();
+            }, 450);
+          }
+        }, i * 700);
+      });
+    }
+
+    function runSnailRaceLoop() {
+      // Balanced luck per race (~25–30 seconds dramatic duration!)
+      const raceLuck = SNAILS.map(() => 0.90 + Math.random() * 0.20);
+      snailRaceStartTs = performance.now();
+      let tick = 0;
+      let spurtAnnounced = false;
+
+      snailRaceTimer = setInterval(() => {
+        tick++;
+        const elapsed = ((performance.now() - snailRaceStartTs) / 1000).toFixed(1);
+        document.getElementById("snailFsClock").textContent = `⏱️ ${elapsed}초`;
+
+        const maxPos = Math.max(...snailPos);
+        let eventPosted = false;
+
+        if (!spurtAnnounced && maxPos >= 74) {
+          spurtAnnounced = true;
+          setRaceCommentary("🔥 마지막 스퍼트 구간 돌입!! 결승선이 눈앞입니다!! 누가 1등?! 🔥");
+          SFX.urgentBeep();
+          eventPosted = true;
+        }
+
+        SNAILS.forEach((s, idx) => {
+          if (state.snailFinishOrder.some(f => f.snailIdx === idx)) return;
+          const pos = snailPos[idx];
+          const owner = state.snailOwners[idx];
+          // Avg ~0.48 per 150ms tick → ~185 ticks → ~27 seconds!
+          let step = (0.22 + Math.random() * 0.72) * raceLuck[idx];
+
+          if (s.style === "early") {
+            step *= pos < 42 ? 1.24 : (pos < 74 ? 0.78 : 1.02);
+          } else if (s.style === "steady") {
+            step = (0.44 + Math.random() * 0.26) * raceLuck[idx];
+          } else if (s.style === "late") {
+            step *= pos < 45 ? 0.75 : (pos < 66 ? 1.05 : 1.40);
+            if (!eventPosted && pos > 62 && pos < 72 && Math.random() < 0.14) {
+              setRaceCommentary(`🔥 [${owner}]의 막판 역전왕, 눈빛이 돌변하며 폭풍 추격 시작!!`);
+              SFX.boost(); eventPosted = true;
+            }
+          } else if (s.style === "gambler") {
+            const roll = Math.random();
+            if (roll < 0.08) {
+              step = 2.4;
+              if (!eventPosted) {
+                setRaceCommentary(`⚡ [${owner}]의 야수의 심장! 대박 크리티컬 부스터 발동!!`);
+                SFX.boost(); eventPosted = true;
+              }
+            } else if (roll > 0.91) {
+              step = -0.2;
+              if (!eventPosted) {
+                setRaceCommentary(`💤 [${owner}]의 야수의 심장, 갑자기 소파 생각하며 낮잠 중... 어?!`);
+                SFX.slip(); eventPosted = true;
+              }
+            }
+          } else if (s.style === "rubberband") {
+            const gap = maxPos - pos;
+            step += gap > 8 ? 0.26 : -0.07;
+          } else if (s.style === "lucky") {
+            if (Math.random() < 0.09) {
+              step += 1.35;
+              if (!eventPosted) {
+                setRaceCommentary(`🍀 [${owner}]의 럭키비키에게 정체불명의 순풍이 붑니다!!`);
+                SFX.boost(); eventPosted = true;
+              }
+            }
+          }
+
+          if (!eventPosted && tick % 20 === 0 && Math.random() < 0.45) {
+            if (Math.random() < 0.5) {
+              step += 1.25;
+              setRaceCommentary(`🍷 [${owner}]의 ${s.name.split("· ")[1]}, 와인 향기 맡고 갑자기 텐션 업!!`);
+              SFX.boost();
+            } else {
+              step -= 0.45;
+              setRaceCommentary(`🍌 [${owner}]의 ${s.name.split("· ")[1]}, 감자칩 부스러기에 살짝 미끄러짐!`);
+              SFX.slip();
+            }
+            eventPosted = true;
+          }
+
+          snailPos[idx] = Math.max(4, Math.min(94, snailPos[idx] + step));
+
+          if (snailPos[idx] >= 94) {
+            state.snailFinishOrder.push({ snailIdx: idx, owner });
+            SFX.scoreUp();
+            if (state.snailFinishOrder.length === 1) {
+              setRaceCommentary(`🏆 1등 골인!! [ ${owner} ] 1순위 선물 선택권 획득!! 🎉`);
+              launchConfetti(90);
+            }
+          }
+        });
+
+        renderSnailTrack();
+        renderPodium();
+
+        if (state.snailFinishOrder.length === SNAILS.length) {
+          clearInterval(snailRaceTimer);
+          snailRaceTimer = null;
+          setRaceStartDisabled(false);
+          saveState();
+          setRaceCommentary(`🎉 경주 종료! 1등 [ ${state.snailFinishOrder[0].owner} ]부터 6등까지 순서대로 선물을 골라주세요! 🎁`);
+          SFX.fanfare();
+          launchConfetti(140);
+        }
+      }, 150);
     }
 
     document.getElementById("btnRandomAssignSnails").addEventListener("click", () => {
@@ -2347,115 +2669,15 @@
       saveState(); renderSnailTab();
     });
     document.getElementById("btnResetSnailRace").addEventListener("click", resetSnailRace);
-
-    document.getElementById("btnStartSnailRace").addEventListener("click", () => {
-      if (snailRaceTimer) return;
-      // Auto-fill unassigned snails with remaining players so race can always start cleanly
-      const allP = getAllPlayers();
-      const unassigned = allP.filter(p => !state.snailOwners.includes(p)).sort(() => Math.random() - 0.5);
-      state.snailOwners = state.snailOwners.map(o => o || unassigned.shift() || "게스트");
-
-      snailPos = [4, 4, 4, 4, 4, 4];
-      state.snailFinishOrder = [];
-      saveState();
-      renderSnailTab();
-
-      // Give every snail a hidden per-race luck jitter so EVERY race is genuinely unpredictable!
-      const raceLuck = SNAILS.map(() => 0.88 + Math.random() * 0.24);
-      document.getElementById("btnStartSnailRace").disabled = true;
-      document.getElementById("raceCommentary").textContent = "🏁 탕!! 6마리 달팽이가 1만 원 선물을 향해 출발했습니다!!";
-      SFX.fanfare();
-
-      let tick = 0;
-      snailRaceTimer = setInterval(() => {
-        tick++;
-        const maxPos = Math.max(...snailPos);
-        let eventPosted = false;
-
-        SNAILS.forEach((s, idx) => {
-          if (state.snailFinishOrder.some(f => f.snailIdx === idx)) return;
-          const pos = snailPos[idx];
-          const owner = state.snailOwners[idx];
-          let step = (0.7 + Math.random() * 1.9) * raceLuck[idx];
-
-          // Balanced personality curves (roughly equal expected speed, super dramatic swings!)
-          if (s.style === "early") {
-            step *= pos < 45 ? 1.24 : (pos < 75 ? 0.80 : 1.02);
-          } else if (s.style === "steady") {
-            step = (1.28 + Math.random() * 0.72) * raceLuck[idx];
-          } else if (s.style === "late") {
-            step *= pos < 45 ? 0.76 : (pos < 65 ? 1.05 : 1.38);
-            if (!eventPosted && pos > 62 && pos < 72 && Math.random() < 0.25) {
-              document.getElementById("raceCommentary").textContent = `🔥 [${owner}]의 막판 역전왕, 눈빛이 돌변하며 폭풍 추격!!`;
-              SFX.boost(); eventPosted = true;
-            }
-          } else if (s.style === "gambler") {
-            const roll = Math.random();
-            if (roll < 0.14) {
-              step = 4.6;
-              if (!eventPosted) {
-                document.getElementById("raceCommentary").textContent = `⚡ [${owner}]의 야수의 심장! 대박 크리티컬 부스터 발동!!`;
-                SFX.boost(); eventPosted = true;
-              }
-            } else if (roll > 0.86) {
-              step = -0.3;
-              if (!eventPosted) {
-                document.getElementById("raceCommentary").textContent = `💤 [${owner}]의 야수의 심장, 갑자기 0.5초 낮잠 중... 어?!`;
-                SFX.slip(); eventPosted = true;
-              }
-            }
-          } else if (s.style === "rubberband") {
-            const gap = maxPos - pos;
-            step += gap > 8 ? 0.65 : -0.18;
-          } else if (s.style === "lucky") {
-            if (Math.random() < 0.16) {
-              step += 2.6;
-              if (!eventPosted) {
-                document.getElementById("raceCommentary").textContent = `🍀 [${owner}]의 럭키비키에게 정체불명의 순풍이 붑니다!!`;
-                SFX.boost(); eventPosted = true;
-              }
-            }
-          }
-
-          // Random fun mid-race slip/boost flavor
-          if (!eventPosted && tick % 14 === 0 && Math.random() < 0.35) {
-            if (Math.random() < 0.5) {
-              step += 2.2;
-              document.getElementById("raceCommentary").textContent = `🍷 [${owner}]의 ${s.name.split("· ")[1]}, 와인 향기 맡고 텐션 업!!`;
-              SFX.boost();
-            } else {
-              step -= 0.9;
-              document.getElementById("raceCommentary").textContent = `🍌 [${owner}]의 ${s.name.split("· ")[1]}, 감자칩 부스러기에 살짝 미끄러짐!`;
-              SFX.slip();
-            }
-            eventPosted = true;
-          }
-
-          snailPos[idx] = Math.max(4, Math.min(93, snailPos[idx] + step));
-
-          if (snailPos[idx] >= 93) {
-            state.snailFinishOrder.push({ snailIdx: idx, owner });
-            SFX.scoreUp();
-            if (state.snailFinishOrder.length === 1) {
-              document.getElementById("raceCommentary").textContent = `🏆 1등 골인!! [ ${owner} ] 1순위 선물 선택권 획득!! 🎉`;
-              launchConfetti(85);
-            }
-          }
-        });
-
-        renderSnailTrack();
-        renderPodium();
-
-        if (state.snailFinishOrder.length === SNAILS.length) {
-          clearInterval(snailRaceTimer);
-          snailRaceTimer = null;
-          document.getElementById("btnStartSnailRace").disabled = false;
-          saveState();
-          document.getElementById("raceCommentary").textContent = `🎉 경주 종료! 1등 [ ${state.snailFinishOrder[0].owner} ]부터 차례대로 원하는 선물을 골라주세요! 🎁`;
-          SFX.fanfare();
-          launchConfetti(120);
-        }
-      }, 150);
+    document.getElementById("btnFsResetRace").addEventListener("click", resetSnailRace);
+    document.getElementById("btnStartSnailRace").addEventListener("click", startSnailGrandPrix);
+    document.getElementById("btnFsStartRace").addEventListener("click", startSnailGrandPrix);
+    document.getElementById("btnOpenSnailFs").addEventListener("click", () => {
+      renderSnailTrack();
+      document.getElementById("snailRaceOverlay").classList.add("open");
+    });
+    document.getElementById("btnFsCloseRace").addEventListener("click", () => {
+      document.getElementById("snailRaceOverlay").classList.remove("open");
     });
 
     /* ======================================================================
@@ -2467,7 +2689,7 @@
 
       if (e.key === "Escape") {
         timerRunning = false;
-        document.querySelectorAll(".modal-backdrop.open, .big-timer-overlay.open, .winner-overlay.open").forEach(el => el.classList.remove("open"));
+        document.querySelectorAll(".modal-backdrop.open, .big-timer-overlay.open, .winner-overlay.open, .snail-fs-overlay.open").forEach(el => el.classList.remove("open"));
         return;
       }
       if (["0", "1", "2", "3", "4"].includes(e.key)) switchTab("tab" + e.key);
